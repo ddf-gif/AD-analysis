@@ -1,4 +1,4 @@
-# AD Analysis · 180 个广告与产品拆解
+﻿# AD Analysis · 180 个广告与产品拆解
 
 > 用同一套框架,拆解 180 个值得研究的广告与产品。
 > 每天一篇,持续记录。
@@ -7,7 +7,7 @@
 
 ## 进度
 
-**18 / 180**
+**19 / 180**
 
 | # | 对象 | 赛道 | 日期 | 可视化 | 长文 |
 |:--:|---|---|---|:--:|:--:|
@@ -29,6 +29,7 @@
 | 016 | **红果短剧** | 免费短剧 / IAA | 2026-11-26 | [HTML](016-hongguo/index.html) · [预览图](016-hongguo/preview.png) | [analysis.md](016-hongguo/analysis.md) |
 | 017 | **退役动力电池回收** | 新能源 / 循环经济 | 2026-11-27 | [HTML](017-battery-recycle/index.html) · [预览图](017-battery-recycle/preview.png) | [analysis.md](017-battery-recycle/analysis.md) |
 | 018 | **三角洲行动** | 战术射击 / 搜打撤 | 2026-11-28 | [HTML](018-delta-force/index.html) · [预览图](018-delta-force/preview.png) | [analysis.md](018-delta-force/analysis.md) |
+| 019 | **古着(Vintage)** | 循环时尚 / 二手零售 | 2026-11-29 | [HTML](019-vintage/index.html) · [预览图](019-vintage/preview.png) | [analysis.md](019-vintage/analysis.md) |
 
 ## 每篇包含什么
 
