@@ -1,0 +1,522 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>古茗 · 一家「卖原料」的奶茶公司 | 020</title>
+<style>
+  :root{
+    --bg:#0B120E;
+    --card:#111A15;
+    --card2:#0D1511;
+    --line:#1F2C24;
+    --line2:#2C4034;
+    --ink:#EDF3EA;
+    --ink2:#A9BBAC;
+    --ink3:#6E8375;
+    --gold:#D6A34A;
+    --gold-d:#A87B2E;
+    --mint:#6FD3B8;
+    --cream:#F2E9D8;
+    --red:#E2553D;
+    --shadow:0 24px 50px -30px rgba(0,0,0,.9);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 500px at 85% -5%, rgba(214,163,74,.09), transparent 60%),
+      radial-gradient(700px 400px at 5% 40%, rgba(111,211,184,.05), transparent 60%);
+  }
+  .page{max-width:1180px;margin:0 auto;padding:34px 40px 80px;}
+
+  .hud{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.18em;color:var(--ink3);
+    text-transform:uppercase;padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:40px;}
+  .hud .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);}
+  .hud .sp{flex:1;}
+  .hud b{color:var(--ink2);}
+
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding-bottom:44px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;color:var(--gold);
+    font-weight:700;margin-bottom:18px;text-transform:uppercase;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);display:block;}
+  h1{font-size:clamp(36px,4.5vw,58px);line-height:1.06;letter-spacing:-.04em;font-weight:900;margin-bottom:14px;}
+  h1 .mark{color:var(--gold);}
+  .kicker{font-size:11.5px;letter-spacing:.28em;color:var(--ink3);margin-bottom:16px;font-weight:700;}
+  .subtitle{font-size:clamp(21px,2.3vw,28px);line-height:1.5;font-weight:600;margin-bottom:18px;}
+  .subtitle em{font-style:normal;color:var(--mint);border-bottom:2px solid rgba(111,211,184,.3);padding-bottom:2px;}
+  .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:590px;}
+  .lede strong{color:var(--ink);font-weight:700;border-bottom:2px solid rgba(214,163,74,.45);}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-tags span{font-size:10.5px;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--line2);
+    border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.02);}
+
+  /* cup visual */
+  .cup-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:360px;}
+  .cup{position:relative;width:170px;height:250px;margin-top:22px;
+    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01));
+    border:1px solid var(--line2);border-radius:8px 8px 64px 64px / 8px 8px 54px 54px;
+    overflow:hidden;box-shadow:var(--shadow);}
+  .cup .lay{position:absolute;left:0;right:0;}
+  .cup .l1{bottom:0;height:46%;background:linear-gradient(180deg,#8A5A2B,#5E3A1B);}
+  .cup .l2{bottom:46%;height:22%;background:linear-gradient(180deg,#F2D6A8,#D9B47C);}
+  .cup .l3{bottom:68%;height:16%;background:linear-gradient(180deg,#F7F1E4,#E9DCC4);}
+  .cup .l4{bottom:84%;height:16%;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.03));}
+  .cup .pearl{position:absolute;width:9px;height:9px;border-radius:50%;background:#2B1A10;bottom:8px;}
+  .lid{position:absolute;top:-14px;left:-8px;right:-8px;height:18px;border-radius:10px 10px 4px 4px;
+    background:linear-gradient(180deg,#2A3B30,#17241C);border:1px solid var(--line2);}
+  .straw{position:absolute;top:-72px;left:96px;width:12px;height:80px;border-radius:6px;
+    background:linear-gradient(90deg,#3E5A49,#24382C);transform:rotate(9deg);}
+  .cup-tag{position:absolute;background:rgba(11,18,14,.92);border:1px solid var(--line2);border-radius:8px;
+    padding:7px 10px;font-size:10px;color:var(--ink2);line-height:1.3;box-shadow:var(--shadow);white-space:nowrap;}
+  .cup-tag b{display:block;font-size:13px;color:var(--ink);font-weight:800;}
+  .t1{top:26px;left:-14px;border-color:rgba(214,163,74,.4);}
+  .t2{bottom:64px;right:-24px;border-color:rgba(111,211,184,.4);}
+  .t3{bottom:2px;left:-6px;border-color:rgba(226,85,61,.35);}
+
+  .metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--gold);border-bottom:1px solid var(--line);margin-bottom:60px;}
+  .metric{padding:20px 13px 18px;border-right:1px solid var(--line);}
+  .metric:last-child{border-right:none;}
+  .metric .v{font-size:23px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .metric .v small{font-size:11px;font-weight:600;margin-left:1px;color:var(--ink2);}
+  .metric .v .gd{color:var(--gold);}
+  .metric .v .mt{color:var(--mint);}
+  .metric .k{font-size:10.5px;color:var(--ink3);margin-top:6px;}
+
+  .sec{margin-bottom:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:11px;}
+  .sec-num{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#0B120E;background:var(--gold);border-radius:3px;padding:2px 7px;}
+  .sec-title{font-size:21px;font-weight:800;letter-spacing:-.01em;}
+  .sec-en{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-left:auto;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),transparent 70%);opacity:.6;}
+  .card .tag{display:inline-block;font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:9px;text-transform:uppercase;}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:7px;line-height:1.4;}
+  .card p{font-size:13px;line-height:1.8;color:var(--ink2);}
+  .card p + p{margin-top:7px;}
+  .card .big{font-size:26px;font-weight:900;color:var(--gold);letter-spacing:-.03em;line-height:1;}
+  .card .big small{font-size:11px;color:var(--ink3);font-weight:700;margin-left:4px;}
+
+  .quote{border-left:2px solid var(--gold);padding:3px 0 3px 15px;margin:18px 0;font-size:13.5px;color:var(--ink2);line-height:1.85;}
+  .quote b{color:var(--ink);}
+  .note{font-size:11.5px;color:var(--ink3);line-height:1.75;margin-top:10px;}
+  .warn{background:rgba(226,85,61,.08);border:1px solid rgba(226,85,61,.28);border-radius:8px;padding:12px 15px;
+    font-size:12px;color:#F0B4A6;line-height:1.75;margin-top:13px;}
+
+  .tbl-wrap{overflow-x:auto;}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tbl th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;text-transform:uppercase;
+    padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.6;}
+  .tbl td:first-child{color:var(--ink);font-weight:700;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl .hl{color:var(--gold);font-weight:800;}
+  .tbl .mt{color:var(--mint);font-weight:700;}
+  .tbl .neg{color:var(--red);font-weight:700;}
+
+  /* revenue split bar */
+  .split{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:14px 0 6px;border:1px solid var(--line2);}
+  .split .a{background:linear-gradient(90deg,var(--gold-d),var(--gold));display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:800;color:#1A1206;}
+  .split .b{background:linear-gradient(90deg,rgba(111,211,184,.35),rgba(111,211,184,.18));display:flex;align-items:center;
+    justify-content:center;font-size:10.5px;font-weight:700;color:var(--ink);}
+  .split-legend{display:flex;gap:18px;font-size:11px;color:var(--ink3);}
+  .split-legend b{color:var(--ink2);}
+
+  .tl{position:relative;padding-left:22px;}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line2);}
+  .tl-row{position:relative;display:grid;grid-template-columns:86px 1fr;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .tl-row:last-child{border-bottom:none;}
+  .tl-row::before{content:"";position:absolute;left:-21px;top:19px;width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:1.5px solid var(--line2);}
+  .tl-row.hot::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 10px rgba(214,163,74,.6);}
+  .tl-row .y{font-size:11.5px;color:var(--ink3);font-weight:700;padding-top:2px;}
+  .tl-row .w{font-size:13.5px;color:var(--ink);line-height:1.7;}
+
+  .pyr{display:flex;flex-direction:column;gap:7px;align-items:center;margin:6px 0 8px;}
+  .pyr div{background:linear-gradient(180deg,rgba(214,163,74,.16),rgba(214,163,74,.05));
+    border:1px solid rgba(214,163,74,.3);border-radius:6px;padding:10px 14px;text-align:center;
+    font-size:12.5px;font-weight:700;}
+  .pyr div span{display:block;font-size:10px;font-weight:500;color:var(--ink3);margin-top:2px;}
+  .pyr div.l1{width:44%;}
+  .pyr div.l2{width:58%;}
+  .pyr div.l3{width:72%;}
+  .pyr div.l4{width:86%;}
+  .pyr div.l5{width:100%;background:linear-gradient(180deg,var(--gold),var(--gold-d));border-color:var(--gold);color:#150F05;}
+  .pyr div.l5 span{color:#3A2A0C;font-weight:700;}
+
+  .econ{background:#0E1611;border:1px solid var(--line);border-radius:10px;padding:18px;font-family:"Consolas","Menlo",monospace;
+    font-size:12px;line-height:1.95;color:#D9E4D6;overflow-x:auto;}
+  .econ .k{color:var(--gold);}
+  .econ .v{color:var(--mint);}
+  .econ .c{color:#5F7364;}
+
+  .risk-row{display:grid;grid-template-columns:24px 116px 1fr 64px;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+  .risk-row:last-child{border-bottom:none;}
+  .risk-row .i{font-size:11px;color:var(--ink3);font-weight:700;}
+  .risk-row .n{font-size:13.5px;font-weight:800;}
+  .risk-row .d{font-size:12.5px;color:var(--ink2);line-height:1.65;}
+  .risk-row .lv{font-size:10px;letter-spacing:.1em;text-align:center;padding:3px 0;border:1px solid;border-radius:3px;}
+  .lv.h{color:#F09A86;border-color:rgba(226,85,61,.45);background:rgba(226,85,61,.1);}
+  .lv.m{color:#E3C07C;border-color:rgba(214,163,74,.4);background:rgba(214,163,74,.08);}
+
+  .judgments{background:linear-gradient(180deg,rgba(214,163,74,.07),rgba(214,163,74,.01));
+    border:1px solid rgba(214,163,74,.24);border-radius:14px;padding:30px 28px;margin-bottom:52px;}
+  .jh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .jh h2{font-size:22px;font-weight:900;letter-spacing:-.02em;}
+  .jh span{font-size:10px;letter-spacing:.2em;color:var(--ink3);margin-left:auto;}
+  .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;}
+  .jitem{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07);}
+  .jitem .jn{font-size:11px;font-weight:900;color:var(--gold);padding-top:2px;}
+  .jitem h4{font-size:14px;font-weight:800;margin-bottom:3px;line-height:1.4;}
+  .jitem p{font-size:12px;color:var(--ink2);line-height:1.7;}
+
+  .foot{border-top:1px solid var(--line);padding-top:22px;font-size:11px;color:var(--ink3);line-height:1.9;}
+  .foot .src{display:grid;grid-template-columns:1fr 1fr;gap:1px 28px;margin-bottom:16px;}
+  .foot .src span{font-size:10.5px;}
+  .foot .src b{color:var(--ink2);}
+  .foot a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(214,163,74,.35);}
+  .foot .disc{margin-top:10px;font-size:10.5px;color:#55685B;}
+
+  @media (max-width:980px){
+    .page{padding:24px 20px 60px;}
+    .hero{grid-template-columns:1fr;gap:26px;padding-bottom:30px;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(3,1fr);}
+    .metric:nth-child(3n){border-right:none;}
+    .metric:nth-child(-n+3){border-bottom:1px solid var(--line);}
+    .jgrid{grid-template-columns:1fr;}
+    .risk-row{grid-template-columns:22px 1fr 56px;gap:10px;}
+    .risk-row .d{grid-column:2 / span 2;font-size:12px;}
+    .tbl{min-width:560px;}
+    .sec-en{display:none;}
+    .cup-wrap{min-height:330px;}
+  }
+  @media (max-width:560px){
+    h1{font-size:34px;}
+    .metrics{grid-template-columns:1fr 1fr;}
+    .metric:nth-child(3n){border-right:1px solid var(--line);}
+    .metric:nth-child(2n){border-right:none;}
+    .metric:nth-child(-n+4){border-bottom:1px solid var(--line);}
+    .metric:nth-child(n+5){border-bottom:none;}
+    .hud .hide-s{display:none;}
+    .kicker{letter-spacing:.16em;font-size:10.5px;}
+    .tbl-wrap{overflow-x:visible;}
+    .tbl{min-width:0;font-size:11px;}
+    .tbl th,.tbl td{padding:8px 6px;}
+    .judgments{padding:22px 18px;}
+    .cup{width:150px;height:220px;}
+    .straw{left:86px;}
+  }
+  @media print{
+    html,body{background:#fff !important;color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .page{max-width:100%;padding:0;}
+    .sec{margin-bottom:32px;}
+    .card,.judgments{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hud">
+    <span class="dot"></span>
+    <span><b>AD ANALYSIS</b> / 020</span>
+    <span class="sp"></span>
+    <span>2026-11-30</span>
+    <span class="hide-s">· 现制茶饮</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">020 / 180 · 古茗控股 01364.HK</div>
+      <div class="kicker">A TEA COMPANY THAT SELLS INGREDIENTS</div>
+      <h1>一家<span class="mark">卖原料</span>的<br>奶茶公司</h1>
+      <p class="subtitle">古茗<br><em>它赚的不是一杯奶茶的钱,是 1.4 万家店的进货钱</em></p>
+      <p class="lede">
+        2025 年,古茗 <strong>79.5% 的收入来自向加盟商卖商品与设备</strong>,加盟管理服务只占 20.35%。
+        它不是奶茶公司,是一家<strong>披着奶茶外衣的冷链供应链公司</strong>。
+      </p>
+      <div class="hero-tags">
+        <span>1.4 万家门店</span>
+        <span>82% 在二线及以下</span>
+        <span>24 个仓库 · 两日一配</span>
+        <span>咖啡第二曲线</span>
+      </div>
+    </div>
+
+    <div class="cup-wrap">
+      <div class="cup">
+        <div class="lid"></div>
+        <div class="straw"></div>
+        <div class="lay l4"></div>
+        <div class="lay l3"></div>
+        <div class="lay l2"></div>
+        <div class="lay l1"></div>
+        <div class="pearl" style="left:30px"></div>
+        <div class="pearl" style="left:52px;bottom:20px"></div>
+        <div class="pearl" style="left:76px"></div>
+        <div class="pearl" style="left:104px;bottom:18px"></div>
+        <div class="pearl" style="left:64px;bottom:34px"></div>
+      </div>
+      <div class="cup-tag t1"><b>7,800 元</b>单店日均 GMV</div>
+      <div class="cup-tag t2"><b>45%</b>门店在乡镇</div>
+      <div class="cup-tag t3"><b>33.4%</b>2026H1 毛利率</div>
+    </div>
+  </header>
+
+  <!-- METRICS -->
+  <section class="metrics">
+    <div class="metric"><div class="v"><span class="gd">129.1</span><small>亿元</small></div><div class="k">2025 营收(+46.9%)</div></div>
+    <div class="metric"><div class="v"><span class="gd">31.1</span><small>亿元</small></div><div class="k">2025 归母净利(+110%)</div></div>
+    <div class="metric"><div class="v"><span class="gd">14,351</span><small>家</small></div><div class="k">门店(2026.6)</div></div>
+    <div class="metric"><div class="v"><span class="mt">79.5</span><small>%</small></div><div class="k">收入来自卖物料/设备</div></div>
+    <div class="metric"><div class="v"><span class="mt">20.35</span><small>%</small></div><div class="k">加盟管理服务收入</div></div>
+    <div class="metric"><div class="v"><span class="gd">3.4</span><small>%</small></div><div class="k">2026H1 单店 GMV 增速</div></div>
+  </section>
+
+  <!-- 01 市场 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">市场需求:3,600 亿的存量战场</h2><span class="sec-en">Market</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>指标</th><th>数据</th><th>口径</th></tr></thead>
+        <tbody>
+          <tr><td>2025 现制茶饮市场</td><td class="hl">约 3,600 亿元</td><td>行业测算(钛媒体/锦缎)</td></tr>
+          <tr><td>行业增速</td><td>17.8% → <span class="neg">15.8%</span></td><td>同上</td></tr>
+          <tr><td>2025 退出门店</td><td class="neg">超 15 万家</td><td>同上</td></tr>
+          <tr><td>古茗 2025 GMV</td><td class="hl">327.32 亿元(+46.1%)</td><td>公司年报</td></tr>
+          <tr><td>古茗门店</td><td>13,554(2025末)→ 14,351(2026.6)</td><td>公司财报</td></tr>
+          <tr><td>会员</td><td class="mt">2.3 亿</td><td>2026 中报</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">行业还在增长,但门店在出清——<b>增量向头部集中,腰部以下开始关店。</b></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Demand 01</span><h3>质价比</h3><p>10-16 元价格带,「新鲜好喝、高质平价」,比一线品牌低 30-50%。</p></div>
+      <div class="card"><span class="tag">Demand 02</span><h3>下沉</h3><p>82% 门店在二线及以下,45% 在乡镇(2026.6)——县城是基本盘。</p></div>
+      <div class="card"><span class="tag">Demand 03</span><h3>品类扩容</h3><p>果茶 → 咖啡 → 早餐,把「下午一杯」变成「一天两杯」。</p></div>
+    </div>
+  </section>
+
+  <!-- 02 是什么 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">它是什么:从台州小镇到万店</h2><span class="sec-en">Timeline</span></div>
+    <div class="tl">
+      <div class="tl-row"><div class="y">2010</div><div class="w">王云安在浙江台州温岭大溪镇开出第一家店</div></div>
+      <div class="tl-row"><div class="y">2015-2020</div><div class="w">自建冷链与仓储,「区域加密」打法成型</div></div>
+      <div class="tl-row"><div class="y">2024</div><div class="w">门店逼近万店,加盟政策开始「减负」</div></div>
+      <div class="tl-row"><div class="y">2025.02</div><div class="w">港股上市(01364.HK)</div></div>
+      <div class="tl-row hot"><div class="y">2025 末</div><div class="w">门店 <b>13,554</b> 家,营收 <b>129.14 亿</b>,净利 <b>31.09 亿</b></div></div>
+      <div class="tl-row hot"><div class="y">2026.06</div><div class="w">门店 <b>14,351</b> 家,会员 <b>2.3 亿</b>;单店 GMV 增速降至 <b>3.4%</b></div></div>
+      <div class="tl-row"><div class="y">2026.08</div><div class="w">南京首店:前三天单日最高流水 <b>16 万元</b>、9,000+ 杯</div></div>
+      <div class="tl-row"><div class="y">2026.09</div><div class="w">加盟费改为 <b>1.5 万元/年</b>(原 9.88 万元一次性)</div></div>
+    </div>
+  </section>
+
+  <!-- 03 人群 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">人群:五类人,五种「为什么是古茗」</h2><span class="sec-en">Audience</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01</span><h3>县城学生 / 年轻上班族</h3><p>15-25 岁,价格敏感、高频。要便宜、大杯、好喝、能拍照。</p><p><b>「10 块钱,喝到真水果。」</b></p></div>
+      <div class="card"><span class="tag">02</span><h3>小镇白领 / 宝妈</h3><p>25-40 岁,家庭消费决策者。要新鲜、干净、孩子能喝。</p><p><b>接孩子放学、周末逛街。</b></p></div>
+      <div class="card"><span class="tag">03</span><h3>「咖啡新客」</h3><p>原本不喝咖啡,因为 9.9 元第一次尝试。咖啡消费者过半是新客。</p><p><b>「不是爱咖啡,是爱便宜又顺路。」</b></p></div>
+      <div class="card"><span class="tag">04</span><h3>加盟商</h3><p>本地创业者、夫妻店、多店经营者。要回本快、总部靠谱。</p><p><b>7,153 名(2026.6)</b></p></div>
+      <div class="card"><span class="tag">05</span><h3>高线城市尝鲜客</h3><p>南京、上海等新市场。要新鲜感、联名、打卡。</p><p><b>南京首店单日 16 万元。</b></p></div>
+      <div class="card"><span class="tag">Insight</span><h3>共同点</h3><p>古茗的核心用户,不在陆家嘴,在县城最热闹的那条街。</p><p><b>顺路经济。</b></p></div>
+    </div>
+  </section>
+
+  <!-- 04 场景 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">场景:八个具体时刻</h2><span class="sec-en">Scenes</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">01</span><h3>放学路上</h3><p>学生党一人一杯,10 元以内。</p></div>
+      <div class="card"><span class="tag">02</span><h3>县城商业街</h3><p>逛街、约会、拍照。</p></div>
+      <div class="card"><span class="tag">03</span><h3>办公室下午茶</h3><p>外卖拼单,满减凑单。</p></div>
+      <div class="card"><span class="tag">04</span><h3>早餐时段</h3><p>新增:咖啡 + 烘焙,抢 9 点前的生意。</p></div>
+      <div class="card"><span class="tag">05</span><h3>家庭分享</h3><p>大杯/多杯,给孩子买。</p></div>
+      <div class="card"><span class="tag">06</span><h3>节日 / 联名</h3><p>时代少年团周边、人教社联名打卡。</p></div>
+      <div class="card"><span class="tag">07</span><h3>乡镇集市 / 庙会</h3><p>流动人口,现制现喝。</p></div>
+      <div class="card"><span class="tag">08</span><h3>深夜外卖</h3><p>加班、追剧。</p></div>
+    </div>
+    <p class="note">古茗的生意,本质是「顺路经济」:门店开在你每天必经的路上。</p>
+  </section>
+
+  <!-- 05 需求 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">需求:五层金字塔</h2><span class="sec-en">Needs</span></div>
+    <div class="pyr">
+      <div class="l1">价格<span>10 元出头</span></div>
+      <div class="l2">品质<span>真水果 / 鲜奶 / 冷链</span></div>
+      <div class="l3">社交<span>请客 / 打卡 / 分享</span></div>
+      <div class="l4">情绪<span>每天一杯的小确幸</span></div>
+      <div class="l5">本质:用便利店的价格,提供专门店的新鲜<span>不心疼的新鲜</span></div>
+    </div>
+    <div class="quote">蜜雪卖「极致便宜」,喜茶卖「灵感」,古茗卖的是<b>「不心疼的新鲜」</b>。</div>
+  </section>
+
+  <!-- 06 品牌文化 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">品牌文化:务实、下沉、产品主义</h2><span class="sec-en">Culture</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Key 01</span><h3>务实</h3><p>不急着进京沪,先把浙江、福建、江西、广东的县镇吃透。2010 年从台州温岭大溪镇起家。</p></div>
+      <div class="card"><span class="tag">Key 02</span><h3>下沉</h3><p>82% 门店在二线及以下,45% 在乡镇。用「一县多店」把配送成本摊到 GMV 的 1% 以下。</p></div>
+      <div class="card"><span class="tag">Key 03</span><h3>产品主义</h3><p>「新鲜好喝、高质平价」;自建冷链,损耗压到约 10%(行业约 20%);咖啡提出「30 天鲜豆」标准。</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card"><span class="tag">Model</span><h3>区域加密:一县多店</h3><p>同一个县开 5-10 家,共享仓储、配送、督导 → 配送成本被摊薄;代价是同品牌互相分流,单店 GMV 增速降到 3.4%。</p></div>
+      <div class="card"><span class="tag">Value</span><h3>加盟商必须「亲自在店」</h3><p>古茗明确拒绝纯投资型加盟商。2025 年关闭门店中约 1/3 是点位调改,2/3 主动退出,亏损闭店占比很低(公司口径)。</p></div>
+    </div>
+    <div class="quote">「先让店活得久,再让品牌走得远」——但 <b>2026 年,这句话正在接受考验</b>。</div>
+  </section>
+
+  <!-- 07 商业模式 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">商业模式:卖铲子,不卖奶茶</h2><span class="sec-en">Business Model</span></div>
+    <div class="split">
+      <div class="a" style="width:79.5%">销售商品及设备 · 79.5%</div>
+      <div class="b" style="width:20.5%">加盟服务 20.35%</div>
+    </div>
+    <div class="split-legend"><span><b>102.69 亿元</b> 物料与设备</span><span><b>约 26.3 亿元</b> 加盟管理服务</span><span>2025 年 · 公司财报</span></div>
+    <div class="warn"><b>这是全文最重要的一件事:</b>古茗不是靠「加盟费」赚钱,是靠把原料卖给 6,675 个加盟商赚钱。加盟费是筛选器,物料差价才是利润。</div>
+    <div class="grid-2" style="margin-top:16px;align-items:start">
+      <div class="econ">
+<div><span class="c">// 总部经济</span></div>
+<div><span class="k">收入</span> = Σ(门店数 × 单店进货额)</div>
+<div><span class="k">成本</span> = 采购 + 冷链 + 仓储 + 督导</div>
+<div><span class="k">毛利率</span> <span class="v">31.5% → 33.4%</span> <span class="c">(2026H1)</span></div>
+<div><span class="k">净利率</span> <span class="v">24.1%</span> <span class="c">(2025)</span></div>
+<div><span class="k">配送成本</span> <span class="v">&lt; GMV 1%</span></div>
+      </div>
+      <div class="card"><span class="tag">Unit Economics</span><h3>一家加盟店,一年赚多少</h3>
+        <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:6px">
+          <tr><td style="padding:6px 0;color:var(--ink2)">单店日均 GMV</td><td style="text-align:right;font-weight:800">7,800 元</td></tr>
+          <tr><td style="padding:6px 0;color:var(--ink2)">单店年 GMV</td><td style="text-align:right;font-weight:800">约 285 万元</td></tr>
+          <tr><td style="padding:6px 0;color:var(--ink2)">单店经营利润率</td><td style="text-align:right;font-weight:800">20.2%*</td></tr>
+          <tr><td style="padding:6px 0;color:var(--ink2)">单店年经营利润</td><td style="text-align:right;font-weight:800">37.6 万元*</td></tr>
+          <tr><td style="padding:6px 0;color:var(--ink2)">回本周期</td><td style="text-align:right;font-weight:800">约 1.5-2 年</td></tr>
+        </table>
+        <p style="margin-top:8px;font-size:10.5px;color:var(--ink3)">*2023 年招股书数据,此后未披露;2026 年实际大概率更低。</p>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-top:14px">
+      <div class="card"><span class="tag">Paradox 01</span><h3>总部的收入 = 加盟商开店</h3><p>门店越密,总部配送越便宜、收入越高;但单店客流被分流,加盟商越难赚钱。</p></div>
+      <div class="card"><span class="tag">Paradox 02</span><h3>加盟费越低,绑定越深</h3><p>9.88 万一次性 → 1.5 万/年:首年少掏 8.38 万,但开到第七年,累计超过原来的一次性费用。</p></div>
+      <div class="card"><span class="tag">Paradox 03</span><h3>规模效应 vs 单店效率</h3><p>2026H1 收入 +31.9%,单店 GMV +3.4%——增长靠开店,不靠同店。</p></div>
+    </div>
+  </section>
+
+  <!-- 08 开店成本 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">开店成本与加盟费:一笔一笔算</h2><span class="sec-en">Cost</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>项目</th><th>金额</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>加盟费</td><td class="hl">1.5 万元/年</td><td>2026.9 起;原 9.88 万元一次性</td></tr>
+          <tr><td>设备</td><td class="hl">约 21 万元</td><td>首付 65%,余 35% 分 24 期免息</td></tr>
+          <tr><td>装修</td><td>约 10-15 万元</td><td>六代店 72㎡+,装修补贴最高 5 万元</td></tr>
+          <tr><td>首批原料 / 保证金</td><td>约 5-8 万元</td><td>保证金可退</td></tr>
+          <tr><td>房租 / 押金 / 人工</td><td>视城市</td><td>县城约 3-8 万元/年</td></tr>
+          <tr><td><b>合计(行业测算)</b></td><td class="mt">40-50 万元</td><td>含装修、房租、押金</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn"><b>两个数字别混:</b>「首年 23.3 万元」(2025 政策)是<b>启动现金口径</b>;「40-50 万元」是<b>含装修、房租、押金的总投入</b>。加盟费只占其中很小一块。</div>
+    <div class="grid-4" style="margin-top:16px">
+      <div class="card"><span class="tag">2026.9</span><h3>年费制</h3><p>9.88 万 → 1.5 万/年,首年少掏 8.38 万。</p></div>
+      <div class="card"><span class="tag">2026.9</span><h3>设备分期</h3><p>首付 65%,余 35% 24 期免息。</p></div>
+      <div class="card"><span class="tag">2026.9</span><h3>闭店补贴</h3><p>半年内 5 万,半年-1 年 3.5 万。</p></div>
+      <div class="card"><span class="tag">2026.9</span><h3>二手设备管制</h3><p>仅公司撮合/审核通过可进店。</p></div>
+    </div>
+    <div class="quote">本质:<b>把「一次性入场费」改成「长期订阅费」,把「招商」做成「续费」。</b></div>
+  </section>
+
+  <!-- 09 营销 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">营销:把「便宜」做成「理由」</h2><span class="sec-en">Marketing</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01 · 代言人</span><h3>从「品质」到「流量」</h3><p>2025 吴彦祖「咖啡品质合伙人」建认知;2026.8 时代少年团「咖啡全球代言人」拉 Z 世代,23 城大屏 + 32 家主题店。</p></div>
+      <div class="card"><span class="tag">02 · 联名</span><h3>从「IP」到「情绪」</h3><p>人教社(童年课文)、米菲、Pingu;南京开店「古茗终于原谅南京了」用梗做城市营销。</p></div>
+      <div class="card"><span class="tag">03 · 价格</span><h3>9.9 元咖啡</h3><p>直接对标瑞幸/库迪;外卖占比从 60% 主动降到 50%,外卖单价比堂食高 3-4 元。</p></div>
+      <div class="card"><span class="tag">04 · 私域</span><h3>2.3 亿会员</h3><p>小程序会员是复购基本盘;早餐场景是新增量。</p></div>
+      <div class="card"><span class="tag">05 · 咖啡</span><h3>第二增长曲线</h3><p>2026 再投 4 亿元;1.35 万家店配咖啡机;咖啡收入占比 >20%,目标 25-30%。</p></div>
+      <div class="card"><span class="tag">06 · 问题</span><h3>品牌拉力不足</h3><p>靠渠道和价格,不靠「非它不可」;消费者早上想喝咖啡,先想到的不是古茗。</p></div>
+    </div>
+    <div class="quote">明星解决 <b>Attention</b> 和 <b>Trial</b>,<b>Repeat</b> 还得靠产品和价格——这是古茗自己承认的。</div>
+  </section>
+
+  <!-- 10 竞争 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">10</span><h2 class="sec-title">竞争:万店俱乐部的排位战</h2><span class="sec-en">Competition</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>品牌</th><th>门店(约)</th><th>定位</th><th>与古茗的关系</th></tr></thead>
+        <tbody>
+          <tr><td>蜜雪冰城</td><td>4 万+</td><td>极致便宜</td><td>价格带更低,下沉更狠</td></tr>
+          <tr><td>古茗</td><td class="hl">1.4 万</td><td>质价比鲜果茶</td><td>—</td></tr>
+          <tr><td>沪上阿姨</td><td>1.1 万</td><td>鲜果茶</td><td>最直接可比,北方更强</td></tr>
+          <tr><td>茶百道</td><td>8,000+</td><td>中价奶茶</td><td>产品重叠</td></tr>
+          <tr><td>霸王茶姬</td><td>6,000+</td><td>原叶鲜奶茶</td><td>品牌力更强,客单更高</td></tr>
+          <tr><td>瑞幸 / 库迪</td><td>数万</td><td>咖啡</td><td>古茗咖啡的直接对手</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">古茗的位置很微妙:<b>比蜜雪贵,比霸王便宜;比沪上会做供应链,比茶百道更下沉。</b></div>
+  </section>
+
+  <!-- 11 风险 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">11</span><h2 class="sec-title">隐忧:六个可能死掉的地方</h2><span class="sec-en">Risks</span></div>
+    <div class="risk-row"><div class="i">01</div><div class="n">单店失速</div><div class="d">2026H1 单店 GMV 增速 3.4%,收入靠新店撑;开店一慢,增长露底。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">02</div><div class="n">加密分流</div><div class="d">一县多店,自己抢自己;加盟商利润被摊薄。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">03</div><div class="n">利益背离</div><div class="d">总部卖铲子确定性赚钱,加盟商担经营风险。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">04</div><div class="n">高线未验证</div><div class="d">北京上海尚未大规模进入;南京首店火爆≠可持续。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">05</div><div class="n">咖啡跨界</div><div class="d">对手是瑞幸/库迪,9.9 价格战打到底。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">06</div><div class="n">食品安全</div><div class="d">万店规模,一次事故就是品牌危机。</div><div class="lv m">中</div></div>
+    <div class="quote">最危险的不是「不开店」,是<b>「开了店,单店不赚钱」</b>——加盟商会用脚投票。</div>
+  </section>
+
+  <!-- JUDGMENTS -->
+  <section class="judgments">
+    <div class="jh"><h2>六个判断</h2><span>JUDGMENTS</span></div>
+    <div class="jgrid">
+      <div class="jitem"><div class="jn">01</div><div><h4>古茗不是奶茶公司,是冷链供应链公司</h4><p>79.5% 收入来自卖物料;24 个仓库、99% 两日一配——核心竞争力在后台。</p></div></div>
+      <div class="jitem"><div class="jn">02</div><div><h4>加盟费不是利润中心</h4><p>20.35% 的加盟服务收入里还有持续服务、培训、督导;真正赚钱的是「物料差价 × 门店密度」。</p></div></div>
+      <div class="jitem"><div class="jn">03</div><div><h4>单店增速 3.4%,是警报不是噪音</h4><p>收入 +31.9% 靠 3,172 家新店填出来。开店一放缓,增长就露底。</p></div></div>
+      <div class="jitem"><div class="jn">04</div><div><h4>年费制是「绑定」,不是「让利」</h4><p>9.88 万 → 1.5 万/年,首年轻了,但开到第七年更贵。古茗要的是长期续费关系。</p></div></div>
+      <div class="jitem"><div class="jn">05</div><div><h4>咖啡是「时段生意」,不是「品类生意」</h4><p>做咖啡不是为了卖咖啡,是为了把门店生意从下午延伸到早上。</p></div></div>
+      <div class="jitem"><div class="jn">06</div><div><h4>效率决定下限,品牌决定上限</h4><p>供应链能把成本压到最低,但消费者不会因为「你冷链好」多喝一杯。古茗缺一个「非它不可」的理由。</p></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="src">
+      <span><b>古茗 2025 年报 / 证券之星 2026-03-25</b> · 营收 129.14 亿、净利 31.09 亿、门店 13,554</span>
+      <span><b>古茗 2026 中报 / 中国经济信息网 2026-08-31</b> · 营收 74.7 亿、门店 14,351、会员 2.3 亿</span>
+      <span><b>钛媒体·锦缎 2026-06-02</b> · 收入结构 79.5%/20.35%、单店杯数、行业 3,600 亿</span>
+      <span><b>红餐网 2026-09-03</b> · 加盟新政:1.5 万/年、设备分期、闭店补贴</span>
+      <span><b>虎嗅·食品内参 2026-09-04</b> · 单店 GMV 增速 3.4%、关店 521 家、2 万家目标</span>
+      <span><b>和讯 2025-08-14</b> · 古茗开店成本 46.18 万元起、设备约 21 万</span>
+      <span><b>SocialBeta 2026-08-31</b> · 时代少年团任咖啡全球代言人、23 城大屏</span>
+      <span><b>广告门 2026-09-01</b> · 咖啡收入占比 >20%、目标 25-30%、1.35 万店配咖啡机</span>
+      <span><b>赢商网 2025</b> · 首年成本 23.3 万元、设备减少 5 万</span>
+      <span><b>古茗招股书 2023</b> · 加盟商单店经营利润 37.6 万、利润率 20.2%</span>
+    </div>
+    配套长文:<a href="analysis.md">analysis.md</a> · 完整拆解(市场 / 人群 / 场景 / 文化 / 模式 / 成本 / 营销)
+    <span style="margin-left:12px">系列:<a href="../README.md">180 个广告 / 产品拆解</a></span>
+    <div class="disc">「首年 23.3 万」为启动现金口径,「40-50 万」为含装修房租总投入;单店利润 37.6 万为 2023 年招股书数据;行业规模 3,600 亿为第三方测算。个人研究记录,不构成投资建议。</div>
+  </footer>
+
+</div>
+</body>
+</html>

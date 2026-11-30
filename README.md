@@ -7,7 +7,7 @@
 
 ## 进度
 
-**19 / 180**
+**20 / 180**
 
 | # | 对象 | 赛道 | 日期 | 可视化 | 长文 |
 |:--:|---|---|---|:--:|:--:|
@@ -30,6 +30,7 @@
 | 017 | **退役动力电池回收** | 新能源 / 循环经济 | 2026-11-27 | [HTML](017-battery-recycle/index.html) · [预览图](017-battery-recycle/preview.png) | [analysis.md](017-battery-recycle/analysis.md) |
 | 018 | **三角洲行动** | 战术射击 / 搜打撤 | 2026-11-28 | [HTML](018-delta-force/index.html) · [预览图](018-delta-force/preview.png) | [analysis.md](018-delta-force/analysis.md) |
 | 019 | **古着(Vintage)** | 循环时尚 / 二手零售 | 2026-11-29 | [HTML](019-vintage/index.html) · [预览图](019-vintage/preview.png) | [analysis.md](019-vintage/analysis.md) |
+| 020 | **古茗** | 现制茶饮 / 加盟连锁 | 2026-11-30 | [HTML](020-guming/index.html) · [预览图](020-guming/preview.png) | [analysis.md](020-guming/analysis.md) |
 
 ## 每篇包含什么
 
