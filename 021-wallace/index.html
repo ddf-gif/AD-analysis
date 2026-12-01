@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>华莱士 · 两万家店的「6% 生意」 | 021</title>
+<style>
+  :root{
+    --bg:#FAF6EF;
+    --card:#FFFFFF;
+    --card2:#FDF9F1;
+    --ink:#1B1512;
+    --ink2:#5A4E45;
+    --ink3:#92857A;
+    --line:#E8DFD2;
+    --line2:#D9CCB9;
+    --red:#D0281C;
+    --red-d:#A81C12;
+    --red-soft:#FBE4DF;
+    --yellow:#F2B01E;
+    --yellow-soft:#FDF0D2;
+    --dark:#221A14;
+    --shadow:0 20px 38px -26px rgba(60,30,20,.5);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(208,40,28,.05), transparent 42%),
+      radial-gradient(circle at 88% 22%, rgba(242,176,30,.07), transparent 40%);
+  }
+  .page{max-width:1180px;margin:0 auto;padding:34px 40px 80px;}
+
+  .hud{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.18em;color:var(--ink3);
+    text-transform:uppercase;padding-bottom:13px;border-bottom:2px solid var(--ink);margin-bottom:40px;}
+  .hud .sp{flex:1;}
+  .hud b{color:var(--ink2);}
+  .hud .chip{background:var(--red);color:#fff;padding:2px 8px;font-size:9.5px;border-radius:2px;letter-spacing:.1em;}
+
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center;padding-bottom:44px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;color:var(--red);
+    font-weight:700;margin-bottom:18px;text-transform:uppercase;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--red);display:block;}
+  h1{font-size:clamp(38px,4.6vw,58px);line-height:1.06;letter-spacing:-.04em;font-weight:900;margin-bottom:14px;}
+  h1 .mark{color:var(--red);}
+  .kicker{font-size:11.5px;letter-spacing:.28em;color:var(--ink3);margin-bottom:16px;font-weight:700;}
+  .subtitle{font-size:clamp(21px,2.3vw,28px);line-height:1.5;font-weight:600;margin-bottom:18px;}
+  .subtitle em{font-style:normal;background:linear-gradient(transparent 62%, var(--yellow-soft) 62%);padding-bottom:2px;}
+  .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:590px;}
+  .lede strong{color:var(--ink);font-weight:700;box-shadow:inset 0 -8px 0 var(--yellow-soft);}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-tags span{font-size:10.5px;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--line2);
+    border-radius:999px;padding:4px 11px;background:#fff;}
+
+  /* receipt */
+  .receipt-wrap{display:flex;justify-content:center;}
+  .receipt{position:relative;width:300px;background:#fff;padding:26px 22px 30px;
+    box-shadow:var(--shadow);transform:rotate(-1.6deg);border-top:4px solid var(--red);}
+  .receipt::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;
+    background:
+      linear-gradient(135deg,#fff 50%,transparent 50%) 0 0/12px 12px repeat-x,
+      linear-gradient(45deg,#fff 50%,transparent 50%) 0 0/12px 12px repeat-x;
+    filter:drop-shadow(0 3px 2px rgba(0,0,0,.06));}
+  .receipt .rh{text-align:center;font-size:11px;letter-spacing:.3em;color:var(--ink3);font-weight:700;}
+  .receipt .rt{text-align:center;font-size:17px;font-weight:900;letter-spacing:.06em;margin:4px 0 2px;}
+  .receipt .rs{text-align:center;font-size:9.5px;color:var(--ink3);letter-spacing:.1em;margin-bottom:14px;}
+  .receipt .rline{display:flex;justify-content:space-between;font-size:12px;padding:6px 0;
+    border-bottom:1px dashed var(--line2);font-variant-numeric:tabular-nums;}
+  .receipt .rline span{color:var(--ink2);}
+  .receipt .rline b{font-weight:800;}
+  .receipt .rline b.rd{color:var(--red);}
+  .receipt .rsum{margin-top:12px;font-size:11px;color:var(--ink3);line-height:1.7;text-align:center;
+    padding-top:10px;border-top:1px dashed var(--line2);}
+  .stamp{position:absolute;right:16px;top:74px;border:2px solid rgba(208,40,28,.55);color:rgba(208,40,28,.7);
+    font-size:13px;font-weight:900;letter-spacing:.18em;padding:4px 8px;transform:rotate(-13deg);border-radius:3px;
+    opacity:.85;}
+
+  .metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:60px;}
+  .metric{padding:20px 13px 18px;border-right:1px solid var(--line);}
+  .metric:last-child{border-right:none;}
+  .metric .v{font-size:23px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .metric .v small{font-size:11px;font-weight:600;margin-left:1px;color:var(--ink2);}
+  .metric .v .rd{color:var(--red);}
+  .metric .v .yl{color:#B07A00;}
+  .metric .k{font-size:10.5px;color:var(--ink3);margin-top:6px;}
+
+  .sec{margin-bottom:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:22px;border-bottom:1px solid var(--line2);padding-bottom:10px;}
+  .sec-num{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#fff;background:var(--red);border-radius:2px;padding:2px 7px;}
+  .sec-title{font-size:21px;font-weight:800;letter-spacing:-.01em;}
+  .sec-en{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-left:auto;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--red);opacity:.85;}
+  .card .tag{display:inline-block;font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:9px;text-transform:uppercase;}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:7px;line-height:1.4;}
+  .card p{font-size:13px;line-height:1.8;color:var(--ink2);}
+  .card p + p{margin-top:7px;}
+
+  .quote{border-left:3px solid var(--red);padding:3px 0 3px 15px;margin:18px 0;font-size:13.5px;color:var(--ink2);line-height:1.85;}
+  .quote b{color:var(--ink);}
+  .note{font-size:11.5px;color:var(--ink3);line-height:1.75;margin-top:10px;}
+  .warn{background:var(--red-soft);border:1px dashed rgba(208,40,28,.35);padding:12px 15px;font-size:12px;
+    color:#7A241B;line-height:1.75;margin-top:13px;border-radius:6px;}
+
+  .tbl-wrap{overflow-x:auto;}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tbl th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;text-transform:uppercase;
+    padding:9px 10px;border-bottom:2px solid var(--ink);white-space:nowrap;}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.6;}
+  .tbl td:first-child{color:var(--ink);font-weight:700;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl .hl{color:var(--red);font-weight:800;}
+  .tbl .yl{color:#A87400;font-weight:700;}
+
+  .tl{position:relative;padding-left:22px;}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line2);}
+  .tl-row{position:relative;display:grid;grid-template-columns:92px 1fr;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .tl-row:last-child{border-bottom:none;}
+  .tl-row::before{content:"";position:absolute;left:-21px;top:19px;width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:1.5px solid var(--line2);}
+  .tl-row.hot::before{background:var(--red);border-color:var(--red);}
+  .tl-row .y{font-size:11.5px;color:var(--ink3);font-weight:700;padding-top:2px;}
+  .tl-row .w{font-size:13.5px;line-height:1.7;}
+
+  .pyr{display:flex;flex-direction:column;gap:7px;align-items:center;margin:6px 0 8px;}
+  .pyr div{background:#fff;border:1px solid var(--line2);border-radius:4px;padding:10px 14px;text-align:center;
+    font-size:12.5px;font-weight:700;box-shadow:0 6px 14px -12px rgba(0,0,0,.3);}
+  .pyr div span{display:block;font-size:10px;font-weight:500;color:var(--ink3);margin-top:2px;}
+  .pyr div.l1{width:44%;}
+  .pyr div.l2{width:58%;}
+  .pyr div.l3{width:72%;}
+  .pyr div.l4{width:86%;}
+  .pyr div.l5{width:100%;background:var(--red);border-color:var(--red);color:#fff;}
+  .pyr div.l5 span{color:#F8CFC8;}
+
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .flow .box{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:16px;}
+  .flow .box .n{font-size:10px;color:var(--red);font-weight:800;letter-spacing:.14em;margin-bottom:5px;}
+  .flow .box h4{font-size:13.5px;font-weight:800;margin-bottom:5px;}
+  .flow .box p{font-size:11.5px;color:var(--ink2);line-height:1.7;}
+
+  .risk-row{display:grid;grid-template-columns:24px 116px 1fr 64px;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+  .risk-row:last-child{border-bottom:none;}
+  .risk-row .i{font-size:11px;color:var(--ink3);font-weight:700;}
+  .risk-row .n{font-size:13.5px;font-weight:800;}
+  .risk-row .d{font-size:12.5px;color:var(--ink2);line-height:1.65;}
+  .risk-row .lv{font-size:10px;letter-spacing:.1em;text-align:center;padding:3px 0;border:1px solid;border-radius:3px;}
+  .lv.h{color:#9E1D13;border-color:rgba(208,40,28,.45);background:rgba(208,40,28,.08);}
+  .lv.m{color:#8A6400;border-color:rgba(242,176,30,.5);background:rgba(242,176,30,.12);}
+
+  .judgments{background:var(--dark);color:#F6EEE4;border-radius:14px;padding:30px 28px;margin-bottom:52px;}
+  .jh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .jh h2{font-size:22px;font-weight:900;letter-spacing:-.02em;}
+  .jh span{font-size:10px;letter-spacing:.2em;color:#9C8A79;margin-left:auto;}
+  .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;}
+  .jitem{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);}
+  .jitem .jn{font-size:11px;font-weight:900;color:var(--yellow);padding-top:2px;}
+  .jitem h4{font-size:14px;font-weight:800;margin-bottom:3px;line-height:1.4;}
+  .jitem p{font-size:12px;color:#B9A99A;line-height:1.7;}
+
+  .foot{border-top:2px solid var(--ink);padding-top:22px;font-size:11px;color:var(--ink3);line-height:1.9;}
+  .foot .src{display:grid;grid-template-columns:1fr 1fr;gap:1px 28px;margin-bottom:16px;}
+  .foot .src span{font-size:10.5px;}
+  .foot .src b{color:var(--ink2);}
+  .foot a{color:var(--red);text-decoration:none;border-bottom:1px solid rgba(208,40,28,.35);}
+  .foot .disc{margin-top:10px;font-size:10.5px;color:#9C8E80;}
+
+  @media (max-width:980px){
+    .page{padding:24px 20px 60px;}
+    .hero{grid-template-columns:1fr;gap:30px;padding-bottom:30px;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .flow{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(3,1fr);}
+    .metric:nth-child(3n){border-right:none;}
+    .metric:nth-child(-n+3){border-bottom:1px solid var(--line);}
+    .jgrid{grid-template-columns:1fr;}
+    .risk-row{grid-template-columns:22px 1fr 56px;gap:10px;}
+    .risk-row .d{grid-column:2 / span 2;font-size:12px;}
+    .tbl{min-width:560px;}
+    .sec-en{display:none;}
+    .receipt{transform:rotate(0);}
+  }
+  @media (max-width:560px){
+    h1{font-size:33px;}
+    .metrics{grid-template-columns:1fr 1fr;}
+    .metric:nth-child(3n){border-right:1px solid var(--line);}
+    .metric:nth-child(2n){border-right:none;}
+    .metric:nth-child(-n+4){border-bottom:1px solid var(--line);}
+    .metric:nth-child(n+5){border-bottom:none;}
+    .hud .hide-s{display:none;}
+    .tbl-wrap{overflow-x:visible;}
+    .tbl{min-width:0;font-size:11px;}
+    .tbl th,.tbl td{padding:8px 6px;}
+    .judgments{padding:22px 18px;}
+    .receipt{width:280px;}
+  }
+  @media print{
+    html,body{background:#fff !important;color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .page{max-width:100%;padding:0;}
+    .sec{margin-bottom:32px;}
+    .card,.judgments,.receipt{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hud">
+    <span><b>AD ANALYSIS</b> / 021</span>
+    <span class="chip">已退市</span>
+    <span class="sp"></span>
+    <span>2026-12-01</span>
+    <span class="hide-s">· 西式快餐</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">021 / 180 · 华莱士</div>
+      <div class="kicker">TWO BURGERS, SIX PERCENT</div>
+      <h1>两万家店的<br><span class="mark">6%</span> 生意</h1>
+      <p class="subtitle">华莱士<br><em>它卖的不是汉堡,是原料——和一张「10 万块当老板」的入场券</em></p>
+      <p class="lede">
+        毛利率只有 <strong>6.04%</strong>,负债 <strong>21 亿元</strong>,门店从 2 万家开始收缩。
+        但它仍然是中国门店最多的西式快餐品牌——<strong>因为它的生意,从来不在「卖汉堡」这一层。</strong>
+      </p>
+      <div class="hero-tags">
+        <span>19,494 家门店</span>
+        <span>门店众筹 · 员工合伙</span>
+        <span>客单价 18.9 元</span>
+        <span>9.9 元包月咖啡</span>
+      </div>
+    </div>
+
+    <div class="receipt-wrap">
+      <div class="receipt">
+        <div class="stamp">退 市</div>
+        <div class="rh">WALLACE · 021</div>
+        <div class="rt">华 莱 士</div>
+        <div class="rs">收银小票 / 2026-12-01</div>
+        <div class="rline"><span>门店总数</span><b>19,494</b></div>
+        <div class="rline"><span>2025H1 营收</span><b>46.25 亿</b></div>
+        <div class="rline"><span>毛利率</span><b class="rd">6.04%</b></div>
+        <div class="rline"><span>负债总额</span><b class="rd">21.08 亿</b></div>
+        <div class="rline"><span>客单价</span><b>18.9 元</b></div>
+        <div class="rline"><span>总部员工</span><b>75 人</b></div>
+        <div class="rsum">卖的是原料,不是汉堡<br>—— 谢谢惠顾,欢迎合伙 ——</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- METRICS -->
+  <section class="metrics">
+    <div class="metric"><div class="v"><span class="rd">19,494</span><small>家</small></div><div class="k">门店(2026.2)</div></div>
+    <div class="metric"><div class="v"><span class="rd">46.25</span><small>亿元</small></div><div class="k">2025H1 营收(-0.5%)</div></div>
+    <div class="metric"><div class="v"><span class="rd">6.04</span><small>%</small></div><div class="k">毛利率(行业约 20%)</div></div>
+    <div class="metric"><div class="v"><span class="rd">21.08</span><small>亿元</small></div><div class="k">负债总额</div></div>
+    <div class="metric"><div class="v"><span class="yl">18.9</span><small>元</small></div><div class="k">客单价</div></div>
+    <div class="metric"><div class="v"><span class="yl">75</span><small>人</small></div><div class="k">总部员工</div></div>
+  </section>
+
+  <!-- 01 时间线 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">从 3 元汉堡到退市</h2><span class="sec-en">Timeline</span></div>
+    <div class="tl">
+      <div class="tl-row"><div class="y">2001</div><div class="w">华怀余、华怀庆兄弟在福州师范大学门口开出第一家店</div></div>
+      <div class="tl-row"><div class="y">2002</div><div class="w">「特价 123」:可乐 1 元、鸡腿 2 元、汉堡 3 元——一战成名</div></div>
+      <div class="tl-row"><div class="y">2016.04</div><div class="w">登陆新三板(华莱士食品)</div></div>
+      <div class="tl-row"><div class="y">2019-2022</div><div class="w">每年新增 3,459 / 4,023 / 5,402 / 1,826 家</div></div>
+      <div class="tl-row hot"><div class="y">2023.06</div><div class="w">门店 <b>20,265 家</b>,超过肯德基、麦当劳、德克士、汉堡王门店总和</div></div>
+      <div class="tl-row"><div class="y">2025.03</div><div class="w">新京报暗访曝光食安问题,华莱士致歉、关停涉事门店</div></div>
+      <div class="tl-row"><div class="y">2025 底</div><div class="w">多地试点「9.9 元包月咖啡」</div></div>
+      <div class="tl-row hot"><div class="y">2026.02</div><div class="w"><b>终止新三板挂牌(退市)</b>;门店降至 <b>19,494 家</b></div></div>
+      <div class="tl-row"><div class="y">2026.03</div><div class="w">斥资 1 亿元收购山东新食州食品(年产 12 万吨鸡肉制品)</div></div>
+    </div>
+  </section>
+
+  <!-- 02 商业模式 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">商业模式:门店众筹 + 供应链差价</h2><span class="sec-en">Model</span></div>
+    <div class="flow">
+      <div class="box"><div class="n">01</div><h4>总部:卖原料</h4><p>冷冻鸡肉、汉堡胚、包装、设备,统一供货,赚差价。</p></div>
+      <div class="box"><div class="n">02</div><h4>门店:众筹合伙</h4><p>店长 + 员工 + 外部投资者共同出资,自负盈亏。</p></div>
+      <div class="box"><div class="n">03</div><h4>总部:轻资产</h4><p>不收高加盟费、不直营,靠 2 万家店的采购量赚钱。</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:15px">
+      <div class="card"><span class="tag">Why it works</span><h3>开店门槛极低</h3><p>单店投资约 <b>10 万元</b>,远低于肯德基/麦当劳的几十万甚至上百万。10 万块,就能当老板。</p></div>
+      <div class="card"><span class="tag">Why it breaks</span><h3>利益天然对立</h3><p>总部按原价把食材卖给门店——<b>食材过期、油反复用,省下的都是门店自己的钱</b>。</p></div>
+    </div>
+    <div class="quote">这是「古茗模式」的极端版:古茗毛利率 33%,华莱士只有 <b>6%</b>——同样的「卖铲子」,华莱士把铲子卖成了白菜价。</div>
+  </section>
+
+  <!-- 03 财务 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">财务真相:6% 的毛利率,21 亿的负债</h2><span class="sec-en">Financials</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>指标</th><th>数据</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>2025 H1 营收</td><td class="hl">46.25 亿元(-0.49%)</td><td>多年首次半年度负增长</td></tr>
+          <tr><td>毛利率</td><td class="hl">6.04%</td><td>2020 H1 为 6.57%,长期低位</td></tr>
+          <tr><td>负债总额</td><td class="hl">21.08 亿元</td><td>资产负债率 73.73%</td></tr>
+          <tr><td>新三板融资</td><td>近十年累计约 1,000 万元</td><td>挂牌合规成本却每年要付</td></tr>
+          <tr><td>营收增速</td><td>24.36%(2022)→ 18.2%(2023)→ 13.31%(2024)</td><td>逐年放缓</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-4" style="margin-top:15px">
+      <div class="card"><span class="tag">Cause 01</span><h3>低价定价</h3><p>客单价 18.9 元,「特价 123」的基因延续至今。</p></div>
+      <div class="card"><span class="tag">Cause 02</span><h3>让利门店</h3><p>原料接近成本价批发,总部只留薄利。</p></div>
+      <div class="card"><span class="tag">Cause 03</span><h3>规模换利润</h3><p>门店越多,供应链规模越大,单位毛利极薄。</p></div>
+      <div class="card"><span class="tag">Cause 04</span><h3>竞争压价</h3><p>肯德基 9.9 元、塔斯汀低价套餐,价格带被压死。</p></div>
+    </div>
+    <div class="quote">它不是不想赚钱,是<b>「低价」这个定位,从第一天就决定了它赚不了品牌的钱</b>。</div>
+  </section>
+
+  <!-- 04 开店与合伙 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">开店成本与合伙人账本</h2><span class="sec-en">Franchise</span></div>
+    <div class="grid-2">
+      <div class="card"><span class="tag">Cost</span><h3>开一家要多少钱</h3>
+        <table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px">
+          <tr><td style="padding:6px 0;color:var(--ink2)">单店总投资</td><td style="text-align:right;font-weight:800;color:var(--red)">约 10 万元</td></tr>
+          <tr><td style="padding:6px 0;color:var(--ink2)">出资方式</td><td style="text-align:right;font-weight:700">店长 + 员工 + 外部投资者</td></tr>
+          <tr><td style="padding:6px 0;color:var(--ink2)">总部收入</td><td style="text-align:right;font-weight:700">原料 / 设备差价</td></tr>
+          <tr><td style="padding:6px 0;color:var(--ink2)">回报方式</td><td style="text-align:right;font-weight:700">按出资比例分红</td></tr>
+        </table>
+      </div>
+      <div class="card"><span class="tag">Partner P&amp;L</span><h3>合伙人的真实账本</h3>
+        <p>有自媒体测算:<b>出资 9.4 万元合伙一家店,月到手约 2,921 元</b>。</p>
+        <p>按这个数,回本要 <b>32 个月(约 2.7 年)</b>——而关店、罚款、食安事故,都要合伙人自己扛。</p>
+        <p style="font-size:10.5px;color:var(--ink3)">口径:自媒体测算,样本不明,仅作量级参考。</p>
+      </div>
+    </div>
+    <div class="warn"><b>2026 年的新动作:</b>3 月 10 日,华莱士斥资 1 亿元收购山东新食州食品(年产 12 万吨鸡肉制品)。终端增长停了,总部开始向上游要利润——<b>从「卖原料」走向「造原料」。</b></div>
+  </section>
+
+  <!-- 05 人群 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">人群:五类人,五种「为什么是华莱士」</h2><span class="sec-en">Audience</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01</span><h3>县城学生 / 小镇青年</h3><p>12-22 岁,县城中学、职校。要便宜、管饱、有肉。</p><p><b>「10 块钱,吃到汉堡和可乐。」</b></p></div>
+      <div class="card"><span class="tag">02</span><h3>低收入家庭 / 务工者</h3><p>30-50 岁,工厂、工地、外卖骑手。要一顿热饭。</p><p><b>发薪日、加班后、带孩子。</b></p></div>
+      <div class="card"><span class="tag">03</span><h3>县城「平替一代」</h3><p>知道肯德基,但舍不得。要「一半价格的 KFC 味道」。</p><p><b>「不是吃不起,是华莱士更有性价比。」</b></p></div>
+      <div class="card"><span class="tag">04</span><h3>合伙人 / 店长</h3><p>本地小老板、前员工、夫妻店。10 万块当老板。</p><p><b>风险:月分红可能不如打工。</b></p></div>
+      <div class="card"><span class="tag">05</span><h3>猎奇 / 梗文化消费者</h3><p>被「喷射战士」梗吸引的年轻人。拍视频、玩梗。</p><p><b>「我是来验证传说的。」</b></p></div>
+      <div class="card"><span class="tag">Insight</span><h3>共同点</h3><p>华莱士的核心用户,是「价格敏感 + 品牌不敏感」的人。</p><p><b>他们要的是「吃得起」,不是「吃得好」。</b></p></div>
+    </div>
+  </section>
+
+  <!-- 06 场景 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">场景:八个具体时刻</h2><span class="sec-en">Scenes</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">01</span><h3>放学后</h3><p>学生三五成群,一人一个套餐。</p></div>
+      <div class="card"><span class="tag">02</span><h3>发薪日</h3><p>务工者带孩子「改善生活」。</p></div>
+      <div class="card"><span class="tag">03</span><h3>深夜加班</h3><p>外卖送到工厂、工地。</p></div>
+      <div class="card"><span class="tag">04</span><h3>县城逛街</h3><p>商场负一层、步行街。</p></div>
+      <div class="card"><span class="tag">05</span><h3>家庭聚餐</h3><p>一大桌,人均 20 元。</p></div>
+      <div class="card"><span class="tag">06</span><h3>宿舍夜宵</h3><p>外卖拼单,满减凑单。</p></div>
+      <div class="card"><span class="tag">07</span><h3>玩梗打卡</h3><p>拍「喷射战士」视频。</p></div>
+      <div class="card"><span class="tag">08</span><h3>旅游途中</h3><p>高速服务区、县城车站。</p></div>
+    </div>
+    <p class="note">华莱士的店,开的不是「商圈」,是「人流必经之路」。</p>
+  </section>
+
+  <!-- 07 需求 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">需求:五层金字塔</h2><span class="sec-en">Needs</span></div>
+    <div class="pyr">
+      <div class="l1">价格<span>10-20 元</span></div>
+      <div class="l2">品质<span>热、有肉、管饱</span></div>
+      <div class="l3">社交<span>请客 / 带孩子 / 聚会</span></div>
+      <div class="l4">情绪<span>我也吃得起</span></div>
+      <div class="l5">本质:用最低价格,吃一顿「像西餐的饭」<span>吃得起</span></div>
+    </div>
+    <div class="quote">肯德基卖「品牌」,麦当劳卖「标准」,华莱士卖<b>「吃得起」</b>。</div>
+  </section>
+
+  <!-- 08 品牌文化 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">品牌文化:低价、土味、与「喷射战士」</h2><span class="sec-en">Culture</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Key 01</span><h3>低价</h3><p>「特价 123」的基因,20 年没变。可乐 1 元、鸡腿 2 元、汉堡 3 元起家。</p></div>
+      <div class="card"><span class="tag">Key 02</span><h3>土味</h3><p>红黄招牌、县城门脸、不装。它是很多县城孩子的「第一顿西餐」。</p></div>
+      <div class="card"><span class="tag">Key 03</span><h3>合伙</h3><p>店长即股东,「自己给自己打工」。这是它扩张最快的引擎。</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:15px">
+      <div class="card"><span class="tag">Nickname</span><h3>「喷射战士」</h3><p>部分消费者食用后腹泻、呕吐,被网友戏称。黑猫投诉相关投诉 <b>超 1.4 万条</b>,高频词「拉肚子」「异物」「变质」。</p></div>
+      <div class="card"><span class="tag">2025.03</span><h3>暗访与道歉</h3><p>新京报暗访两家门店:使用过期鸡腿肉;炸油酸价 <b>超标 60%</b>;湖北经视 3·15 同期曝光。华莱士致歉,永久关停涉事门店。</p></div>
+    </div>
+    <div class="quote">这个梗的可怕之处:<b>它把「便宜」和「不安全」绑在了一起</b>——一旦绑定,低价就不再是优势,而是原罪。</div>
+    <div class="grid-4" style="margin-top:6px">
+      <div class="card"><span class="tag">Why 01</span><h3>低毛利</h3><p>食材过期、油反复用,是门店「省钱」的最短路径。</p></div>
+      <div class="card"><span class="tag">Why 02</span><h3>合伙制</h3><p>店长自负盈亏,省下的就是赚到的。</p></div>
+      <div class="card"><span class="tag">Why 03</span><h3>管理半径</h3><p>2 万家店 vs 75 个总部员工。</p></div>
+      <div class="card"><span class="tag">Why 04</span><h3>价格战</h3><p>肯德基 9.9 元、塔斯汀低价套餐,利润再被压。</p></div>
+    </div>
+    <div class="quote">这不是「某家店不小心」,是<b>「模式决定的概率」</b>。</div>
+  </section>
+
+  <!-- 09 营销 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">营销:9.9 元咖啡与流量自救</h2><span class="sec-en">Marketing</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01</span><h3>低价即营销</h3><p>几乎不做品牌广告,「便宜」本身就是最大的传播;抖音、快手团购,9.9 元套餐、1 元汉堡换流量。</p></div>
+      <div class="card"><span class="tag">02</span><h3>9.9 元包月咖啡</h3><p>30 天内每 2 小时领一杯美式,理论最多 210 杯;单杯成本约 3 元,门店还要买 2-3 万元咖啡机。</p></div>
+      <div class="card"><span class="tag">03</span><h3>问题</h3><p>没有品牌资产,只有价格标签;低价来的用户没有忠诚度;食安舆情一来,营销归零。</p></div>
+    </div>
+    <div class="quote">这是典型的「<b>总部请客,门店买单</b>」:流量归品牌,成本归合伙人。</div>
+  </section>
+
+  <!-- 10 竞争 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">10</span><h2 class="sec-title">竞争:肯德基下乡,塔斯汀崛起</h2><span class="sec-en">Competition</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>对手</th><th>规模</th><th>打法</th><th>威胁</th></tr></thead>
+        <tbody>
+          <tr><td>肯德基</td><td>近 <span class="hl">1.3 万家</span>(2025)</td><td>2025 净增 1,349 家;「双子星」小店投资 70-80 万</td><td>直接下乡,价格带下探到 9.9 元</td></tr>
+          <tr><td>麦当劳</td><td>7,000+</td><td>加速下沉</td><td>品牌力更强</td></tr>
+          <tr><td>塔斯汀</td><td class="hl">11,124 家</td><td>中式汉堡、现擀现烤</td><td>同为下沉,更年轻、更会营销</td></tr>
+          <tr><td>德克士</td><td>2,000+</td><td>县城市场</td><td>老对手</td></tr>
+          <tr><td>汉堡王</td><td>1,500+</td><td>中高端</td><td>影响有限</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">最致命的不是肯德基,是<b>「肯德基的价格 + 塔斯汀的产品」</b>——华莱士的「低价 + 西式」定位,正在被两头夹击。</div>
+  </section>
+
+  <!-- 11 风险 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">11</span><h2 class="sec-title">隐忧:六个可能死掉的地方</h2><span class="sec-en">Risks</span></div>
+    <div class="risk-row"><div class="i">01</div><div class="n">食品安全</div><div class="d">低毛利 + 合伙制 + 管理半径,是结构性问题,不是偶发事件。</div><div class="lv h">极高</div></div>
+    <div class="risk-row"><div class="i">02</div><div class="n">低毛利</div><div class="d">6% 毛利率,没有品牌投入空间,也无法给门店更多支持。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">03</div><div class="n">负债与融资</div><div class="d">21 亿负债,退市后融资渠道更窄。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">04</div><div class="n">合伙人流失</div><div class="d">月分红低、关店、罚款自担,合伙人用脚投票。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">05</div><div class="n">竞争夹击</div><div class="d">肯德基下乡 + 塔斯汀崛起,低价优势被抹平。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">06</div><div class="n">规模收缩</div><div class="d">门店从 20,265 降至 19,494,关店趋势未止。</div><div class="lv m">中</div></div>
+    <div class="quote">最危险的不是「不赚钱」,是<b>「消费者不敢吃、合伙人不敢开」</b>——信任和网络,一旦同时松动,两万家店就是两万个风险点。</div>
+  </section>
+
+  <!-- JUDGMENTS -->
+  <section class="judgments">
+    <div class="jh"><h2>六个判断</h2><span>JUDGMENTS</span></div>
+    <div class="jgrid">
+      <div class="jitem"><div class="jn">01</div><div><h4>它不是餐饮品牌,是「供应链 + 合伙网络」</h4><p>核心资产不是「华莱士」三个字,是 2 万家店的采购量和一套低门槛的合伙机制。</p></div></div>
+      <div class="jitem"><div class="jn">02</div><div><h4>6% 毛利率不是意外,是模式设计</h4><p>低价定位决定了它赚不了品牌溢价,只能赚供应链的辛苦钱。</p></div></div>
+      <div class="jitem"><div class="jn">03</div><div><h4>退市不是终点,是「收权」的开始</h4><p>摘牌后立刻收购鸡肉产能——从「卖原料」往「造原料」走,把利润留在集团内部。</p></div></div>
+      <div class="jitem"><div class="jn">04</div><div><h4>「喷射战士」是低毛利的必然</h4><p>当门店的利润薄到「省一桶油就是赚」,食安就是概率问题。</p></div></div>
+      <div class="jitem"><div class="jn">05</div><div><h4>真正的对手是塔斯汀,不是肯德基</h4><p>肯德基下乡是「降维」,塔斯汀崛起是「同维替代」——同样的下沉市场,更年轻的产品。</p></div></div>
+      <div class="jitem"><div class="jn">06</div><div><h4>终局:要么提价做品牌,要么彻底 to B</h4><p>两条路都难:提价会失去基本盘,to B 会失去「万店」的意义。</p></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="src">
+      <span><b>经济观察网 2026-03-13</b> · 退市、2025H1 营收 46.25 亿、毛利率 6.04%、负债 21.08 亿</span>
+      <span><b>36 氪 2026</b> · 退市、收权、21 亿负债、合伙人困境</span>
+      <span><b>新京报 2025-03</b> · 食安暗访、过期食材、炸油酸价超标</span>
+      <span><b>湖北经视 3·15 2025-03</b> · 卫生问题曝光</span>
+      <span><b>Barrons 巴伦中文网(转引)</b> · 单店投资约 10 万元</span>
+      <span><b>中国西式快餐品类发展报告 2023</b> · 客单价 18.9 元</span>
+      <span><b>天眼查 2024 工商年报</b> · 总部员工 75 人</span>
+      <span><b>窄门餐眼</b> · 门店 20,265(2023-06)→ 19,494(2026-02)</span>
+      <span><b>百胜中国 2025 财报</b> · 肯德基 1.3 万家、净增 1,349 家</span>
+      <span><b>塔斯汀官方 2025-11</b> · 在营门店 11,124 家</span>
+    </div>
+    配套长文:<a href="analysis.md">analysis.md</a> · 完整拆解(模式 / 财务 / 合伙 / 人群 / 文化 / 竞争 / 判断)
+    <span style="margin-left:12px">系列:<a href="../README.md">180 个广告 / 产品拆解</a></span>
+    <div class="disc">门店数为窄门餐眼第三方监测;「9.4 万元、月到手 2,921 元」为自媒体测算,仅作量级参考;毛利率/负债为摘牌前财报数据,退市后不再披露。个人研究记录,不构成投资建议。</div>
+  </footer>
+
+</div>
+</body>
+</html>
