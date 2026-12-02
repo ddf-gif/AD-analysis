@@ -7,7 +7,7 @@
 
 ## 进度
 
-**21 / 180**
+**22 / 180**
 
 | # | 对象 | 赛道 | 日期 | 可视化 | 长文 |
 |:--:|---|---|---|:--:|:--:|
@@ -32,6 +32,7 @@
 | 019 | **古着(Vintage)** | 循环时尚 / 二手零售 | 2026-11-29 | [HTML](019-vintage/index.html) · [预览图](019-vintage/preview.png) | [analysis.md](019-vintage/analysis.md) |
 | 020 | **古茗** | 现制茶饮 / 加盟连锁 | 2026-11-30 | [HTML](020-guming/index.html) · [预览图](020-guming/preview.png) | [analysis.md](020-guming/analysis.md) |
 | 021 | **华莱士** | 西式快餐 / 下沉连锁 | 2026-12-01 | [HTML](021-wallace/index.html) · [预览图](021-wallace/preview.png) | [analysis.md](021-wallace/analysis.md) |
+| 022 | **清风(金红叶)** | 生活用纸 / 快消品 | 2026-12-02 | [HTML](022-breeze/index.html) · [预览图](022-breeze/preview.png) | [analysis.md](022-breeze/analysis.md) |
 
 ## 每篇包含什么
 

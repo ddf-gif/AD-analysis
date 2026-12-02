@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>清风 · 一门「6% 份额、0.6% 净利」的生意 | 022</title>
+<style>
+  :root{
+    --bg:#0A0F12;
+    --card:#101820;
+    --card2:#0C141A;
+    --line:#1E2A33;
+    --line2:#2B3B47;
+    --ink:#EDF2F4;
+    --ink2:#A9B8C2;
+    --ink3:#6E808C;
+    --blue:#5AA9E6;
+    --blue-d:#2F6E9E;
+    --paper:#F2EDE2;
+    --red:#C8553D;
+    --shadow:0 24px 48px -30px rgba(0,0,0,.95);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 500px at 82% -8%, rgba(90,169,230,.10), transparent 60%),
+      radial-gradient(700px 420px at 4% 45%, rgba(242,237,226,.035), transparent 60%);
+  }
+  .page{max-width:1180px;margin:0 auto;padding:34px 40px 80px;}
+
+  .hud{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.18em;color:var(--ink3);
+    text-transform:uppercase;padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:40px;}
+  .hud .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue);}
+  .hud .sp{flex:1;}
+  .hud b{color:var(--ink2);}
+
+  .hero{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center;padding-bottom:44px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;color:var(--blue);
+    font-weight:700;margin-bottom:18px;text-transform:uppercase;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--blue);display:block;}
+  h1{font-size:clamp(34px,4.3vw,54px);line-height:1.08;letter-spacing:-.04em;font-weight:900;margin-bottom:14px;}
+  h1 .mark{color:var(--blue);}
+  .kicker{font-size:11.5px;letter-spacing:.28em;color:var(--ink3);margin-bottom:16px;font-weight:700;}
+  .subtitle{font-size:clamp(20px,2.2vw,27px);line-height:1.5;font-weight:600;margin-bottom:18px;}
+  .subtitle em{font-style:normal;color:var(--paper);border-bottom:2px solid rgba(242,237,226,.25);padding-bottom:2px;}
+  .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:600px;}
+  .lede strong{color:var(--ink);font-weight:700;border-bottom:2px solid rgba(90,169,230,.5);}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-tags span{font-size:10.5px;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--line2);
+    border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.02);}
+
+  /* roll */
+  .roll-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:340px;}
+  .roll{position:relative;width:300px;height:300px;}
+  .roll svg{width:100%;height:100%;display:block;}
+  .roll-tag{position:absolute;background:rgba(10,15,18,.92);border:1px solid var(--line2);border-radius:8px;
+    padding:7px 10px;font-size:10px;color:var(--ink2);line-height:1.3;box-shadow:var(--shadow);white-space:nowrap;}
+  .roll-tag b{display:block;font-size:14px;color:var(--ink);font-weight:800;}
+  .rt1{top:8px;left:-6px;border-color:rgba(90,169,230,.45);}
+  .rt2{bottom:52px;right:-18px;border-color:rgba(200,85,61,.4);}
+  .rt3{bottom:-4px;left:10px;border-color:rgba(242,237,226,.28);}
+
+  .metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--blue);border-bottom:1px solid var(--line);margin-bottom:60px;}
+  .metric{padding:20px 13px 18px;border-right:1px solid var(--line);}
+  .metric:last-child{border-right:none;}
+  .metric .v{font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .metric .v small{font-size:11px;font-weight:600;margin-left:1px;color:var(--ink2);}
+  .metric .v .bl{color:var(--blue);}
+  .metric .v .pp{color:var(--paper);}
+  .metric .k{font-size:10.5px;color:var(--ink3);margin-top:6px;}
+
+  .sec{margin-bottom:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:11px;}
+  .sec-num{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#08111A;background:var(--blue);border-radius:3px;padding:2px 7px;}
+  .sec-title{font-size:21px;font-weight:800;letter-spacing:-.01em;}
+  .sec-en{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-left:auto;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--blue),transparent 72%);opacity:.6;}
+  .card .tag{display:inline-block;font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:9px;text-transform:uppercase;}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:7px;line-height:1.4;}
+  .card p{font-size:13px;line-height:1.8;color:var(--ink2);}
+  .card p + p{margin-top:7px;}
+
+  .quote{border-left:2px solid var(--blue);padding:3px 0 3px 15px;margin:18px 0;font-size:13.5px;color:var(--ink2);line-height:1.85;}
+  .quote b{color:var(--ink);}
+  .note{font-size:11.5px;color:var(--ink3);line-height:1.75;margin-top:10px;}
+  .warn{background:rgba(200,85,61,.09);border:1px solid rgba(200,85,61,.3);border-radius:8px;padding:12px 15px;
+    font-size:12px;color:#E7B4A6;line-height:1.75;margin-top:13px;}
+
+  .tbl-wrap{overflow-x:auto;}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tbl th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;text-transform:uppercase;
+    padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.6;}
+  .tbl td:first-child{color:var(--ink);font-weight:700;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl .hl{color:var(--blue);font-weight:800;}
+  .tbl .pp{color:var(--paper);font-weight:700;}
+  .tbl .neg{color:#E0795F;font-weight:700;}
+
+  .tl{position:relative;padding-left:22px;}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line2);}
+  .tl-row{position:relative;display:grid;grid-template-columns:96px 1fr;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .tl-row:last-child{border-bottom:none;}
+  .tl-row::before{content:"";position:absolute;left:-21px;top:19px;width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:1.5px solid var(--line2);}
+  .tl-row.hot::before{background:var(--blue);border-color:var(--blue);}
+  .tl-row .y{font-size:11.5px;color:var(--ink3);font-weight:700;padding-top:2px;}
+  .tl-row .w{font-size:13.5px;line-height:1.7;}
+
+  .pyr{display:flex;flex-direction:column;gap:7px;align-items:center;margin:6px 0 8px;}
+  .pyr div{background:linear-gradient(180deg,rgba(90,169,230,.14),rgba(90,169,230,.04));
+    border:1px solid rgba(90,169,230,.3);border-radius:6px;padding:10px 14px;text-align:center;
+    font-size:12.5px;font-weight:700;}
+  .pyr div span{display:block;font-size:10px;font-weight:500;color:var(--ink3);margin-top:2px;}
+  .pyr div.l1{width:44%;}
+  .pyr div.l2{width:58%;}
+  .pyr div.l3{width:72%;}
+  .pyr div.l4{width:86%;}
+  .pyr div.l5{width:100%;background:linear-gradient(180deg,var(--blue),var(--blue-d));border-color:var(--blue);color:#06121B;}
+  .pyr div.l5 span{color:#0C2A3C;font-weight:700;}
+
+  .econ{background:#0B1218;border:1px solid var(--line);border-radius:10px;padding:18px;font-family:"Consolas","Menlo",monospace;
+    font-size:12px;line-height:1.95;color:#D6E2EA;overflow-x:auto;}
+  .econ .k{color:var(--blue);}
+  .econ .v{color:var(--paper);}
+  .econ .c{color:#5C707E;}
+
+  .risk-row{display:grid;grid-template-columns:24px 116px 1fr 64px;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+  .risk-row:last-child{border-bottom:none;}
+  .risk-row .i{font-size:11px;color:var(--ink3);font-weight:700;}
+  .risk-row .n{font-size:13.5px;font-weight:800;}
+  .risk-row .d{font-size:12.5px;color:var(--ink2);line-height:1.65;}
+  .risk-row .lv{font-size:10px;letter-spacing:.1em;text-align:center;padding:3px 0;border:1px solid;border-radius:3px;}
+  .lv.h{color:#F09A86;border-color:rgba(200,85,61,.45);background:rgba(200,85,61,.1);}
+  .lv.m{color:#9CC7E8;border-color:rgba(90,169,230,.4);background:rgba(90,169,230,.08);}
+
+  .judgments{background:linear-gradient(180deg,rgba(90,169,230,.08),rgba(90,169,230,.012));
+    border:1px solid rgba(90,169,230,.25);border-radius:14px;padding:30px 28px;margin-bottom:52px;}
+  .jh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .jh h2{font-size:22px;font-weight:900;letter-spacing:-.02em;}
+  .jh span{font-size:10px;letter-spacing:.2em;color:var(--ink3);margin-left:auto;}
+  .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;}
+  .jitem{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07);}
+  .jitem .jn{font-size:11px;font-weight:900;color:var(--blue);padding-top:2px;}
+  .jitem h4{font-size:14px;font-weight:800;margin-bottom:3px;line-height:1.4;}
+  .jitem p{font-size:12px;color:var(--ink2);line-height:1.7;}
+
+  .foot{border-top:1px solid var(--line);padding-top:22px;font-size:11px;color:var(--ink3);line-height:1.9;}
+  .foot .src{display:grid;grid-template-columns:1fr 1fr;gap:1px 28px;margin-bottom:16px;}
+  .foot .src span{font-size:10.5px;}
+  .foot .src b{color:var(--ink2);}
+  .foot a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(90,169,230,.35);}
+  .foot .disc{margin-top:10px;font-size:10.5px;color:#50636F;}
+
+  @media (max-width:980px){
+    .page{padding:24px 20px 60px;}
+    .hero{grid-template-columns:1fr;gap:28px;padding-bottom:30px;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(3,1fr);}
+    .metric:nth-child(3n){border-right:none;}
+    .metric:nth-child(-n+3){border-bottom:1px solid var(--line);}
+    .jgrid{grid-template-columns:1fr;}
+    .risk-row{grid-template-columns:22px 1fr 56px;gap:10px;}
+    .risk-row .d{grid-column:2 / span 2;font-size:12px;}
+    .tbl{min-width:560px;}
+    .sec-en{display:none;}
+    .roll{width:260px;height:260px;}
+  }
+  @media (max-width:560px){
+    h1{font-size:31px;}
+    .metrics{grid-template-columns:1fr 1fr;}
+    .metric:nth-child(3n){border-right:1px solid var(--line);}
+    .metric:nth-child(2n){border-right:none;}
+    .metric:nth-child(-n+4){border-bottom:1px solid var(--line);}
+    .metric:nth-child(n+5){border-bottom:none;}
+    .hud .hide-s{display:none;}
+    .tbl-wrap{overflow-x:visible;}
+    .tbl{min-width:0;font-size:11px;}
+    .tbl th,.tbl td{padding:8px 6px;}
+    .judgments{padding:22px 18px;}
+    .roll{width:230px;height:230px;}
+    .roll-tag{font-size:9px;padding:5px 8px;}
+    .roll-tag b{font-size:12px;}
+  }
+  @media print{
+    html,body{background:#fff !important;color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .page{max-width:100%;padding:0;}
+    .sec{margin-bottom:32px;}
+    .card,.judgments{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hud">
+    <span class="dot"></span>
+    <span><b>AD ANALYSIS</b> / 022</span>
+    <span class="sp"></span>
+    <span>2026-12-02</span>
+    <span class="hide-s">· 生活用纸</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">022 / 180 · 清风(金红叶)</div>
+      <div class="kicker">A BRAND THIN AS PAPER</div>
+      <h1>一门<span class="mark">6% 份额</span><br>0.6% 净利的生意</h1>
+      <p class="subtitle">清风<br><em>纸巾是「无差别商品」,它卖的不是品牌,是产能与周转</em></p>
+      <p class="lede">
+        市占第三,营收百亿,净利不到一个亿;12 个工厂、213 万吨产能,近四成闲置。
+        <strong>纸巾行业的护城河,薄得像一张纸。</strong>
+      </p>
+      <div class="hero-tags">
+        <span>市占 6%-7%</span>
+        <span>12 个工厂</span>
+        <span>林浆纸一体化</span>
+        <span>2026 抽检复检不合格</span>
+      </div>
+    </div>
+
+    <div class="roll-wrap">
+      <div class="roll">
+        <svg viewBox="0 0 300 300" aria-hidden="true">
+          <defs>
+            <radialGradient id="rgrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#F2EDE2" stop-opacity=".95"/>
+              <stop offset="72%" stop-color="#DCD3C2" stop-opacity=".8"/>
+              <stop offset="100%" stop-color="#B9AE9C" stop-opacity=".55"/>
+            </radialGradient>
+          </defs>
+          <circle cx="150" cy="128" r="104" fill="#0C141A" stroke="#2B3B47" stroke-width="1"/>
+          <circle cx="150" cy="128" r="96" fill="url(#rgrad)"/>
+          <circle cx="150" cy="128" r="78" fill="none" stroke="#9C917F" stroke-width="1" opacity=".55"/>
+          <circle cx="150" cy="128" r="60" fill="none" stroke="#9C917F" stroke-width="1" opacity=".45"/>
+          <circle cx="150" cy="128" r="42" fill="none" stroke="#9C917F" stroke-width="1" opacity=".35"/>
+          <circle cx="150" cy="128" r="22" fill="#0C141A" stroke="#2B3B47" stroke-width="1"/>
+          <circle cx="150" cy="128" r="7" fill="#5AA9E6" opacity=".9"/>
+          <path d="M150 232 q0 18 26 24 q30 7 34 30" fill="none" stroke="#F2EDE2" stroke-width="2" opacity=".85"/>
+          <path d="M176 256 q30 7 34 30" fill="none" stroke="#F2EDE2" stroke-width="2" opacity=".5" stroke-dasharray="4 6"/>
+          <line x1="150" y1="232" x2="150" y2="246" stroke="#F2EDE2" stroke-width="2" opacity=".85"/>
+        </svg>
+      </div>
+      <div class="roll-tag rt1"><b>213 万吨</b>年产能</div>
+      <div class="roll-tag rt2"><b>61.7%</b>产能利用率</div>
+      <div class="roll-tag rt3"><b>0.6%</b>净利率(2023)</div>
+    </div>
+  </header>
+
+  <!-- METRICS -->
+  <section class="metrics">
+    <div class="metric"><div class="v"><span class="bl">6-7</span><small>%</small></div><div class="k">市占(欧睿)</div></div>
+    <div class="metric"><div class="v"><span class="bl">213</span><small>万吨</small></div><div class="k">年产能</div></div>
+    <div class="metric"><div class="v"><span class="bl">61.7</span><small>%</small></div><div class="k">产能利用率(2025)</div></div>
+    <div class="metric"><div class="v"><span class="pp">120.7</span><small>亿元</small></div><div class="k">营收(2023)</div></div>
+    <div class="metric"><div class="v"><span class="pp">0.69</span><small>亿元</small></div><div class="k">归母净利(2023)</div></div>
+    <div class="metric"><div class="v"><span class="bl">28.5</span><small>%</small></div><div class="k">行业 CR4</div></div>
+  </section>
+
+  <!-- 01 市场 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">市场:一个供给过剩的刚需行业</h2><span class="sec-en">Market</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>指标</th><th>数据</th><th>口径</th></tr></thead>
+        <tbody>
+          <tr><td>2025 产量</td><td class="hl">1,315 万吨(+4.37%)</td><td>中国造纸协会</td></tr>
+          <tr><td>2025 产量(另一口径)</td><td class="pp">1,475 万吨</td><td>隆众资讯</td></tr>
+          <tr><td>2025 消费量</td><td>1,150 万吨(+1.95%)</td><td>中国造纸协会</td></tr>
+          <tr><td>产能利用率</td><td class="neg">63%-65%</td><td>隆众(2021-2025)</td></tr>
+          <tr><td>人均消费</td><td class="hl">8.8 kg</td><td>2023,行业报告</td></tr>
+          <tr><td>美国 / 日本 / 西欧</td><td>27.4 / 16-17 / 16-17 kg</td><td>同上</td></tr>
+          <tr><td>市场规模</td><td>1,500 亿(2023)→ 2,200 亿(2030E)</td><td>行业测算</td></tr>
+          <tr><td>CR4</td><td class="neg">28.5%</td><td>欧睿(2025)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn"><b>口径提醒:</b>同一年的产量,造纸协会说 1,315 万吨,隆众说 1,475 万吨,差了 160 万吨。行业数据没有唯一真值,<b>看报告先看口径</b>。</div>
+    <div class="quote">这是一个「刚需、低速、过剩」的行业:<b>人均消费只有美国的三分之一,产能却已经过剩</b>——增长靠渗透率,利润靠成本。</div>
+  </section>
+
+  <!-- 02 是什么 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">它是什么:金光体系里的生活用纸事业部</h2><span class="sec-en">Who</span></div>
+    <div class="grid-2">
+      <div class="card"><span class="tag">Origin</span><h3>1996 年,来自 APP</h3><p>金光集团(Sinar Mas)→ APP(亚洲浆纸)→ 金光纸业(中国)→ 金红叶纸业。总部上海/苏州,12 个工厂、24 个销售分公司、约 1.2 万员工。</p></div>
+      <div class="card"><span class="tag">Portfolio</span><h3>品牌矩阵</h3><p><b>清风</b>(大众)· <b>唯洁雅</b>(高端)· <b>真真</b>(成人护理)· <b>铂丽雅</b>(女性护理)· <b>怡丽</b>(卫生巾)。</p></div>
+    </div>
+    <div class="quote">它和纯品牌商最大的区别:<b>别人买浆造纸,它自己种树、制浆、造纸、卖纸</b>——林浆纸一体化。</div>
+    <div class="grid-3" style="margin-top:14px">
+      <div class="card"><span class="tag">Green</span><h3>「你用纸,我种树」</h3><p>APP 的可持续叙事,是清风品牌最硬的底色。</p></div>
+      <div class="card"><span class="tag">Capacity</span><h3>213 万吨</h3><p>协会走访的 12 厂合计产能;官网口径「200 万吨」。</p></div>
+      <div class="card"><span class="tag">Export</span><h3>净出口 165 万吨</h3><p>2025 年行业净出口;海南浆厂 + 港口,出口东南亚。</p></div>
+    </div>
+  </section>
+
+  <!-- 03 商业模式 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">商业模式:制造 + 品牌 + 全渠道</h2><span class="sec-en">Model</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Channel 01</span><h3>经销 / KA</h3><p>商超、流通、批发。走量,账期长,费用高——纸巾的主战场。</p></div>
+      <div class="card"><span class="tag">Channel 02</span><h3>电商</h3><p>天猫/京东/抖音。增长最快,也是「50 包实发 10 包」的重灾区。</p></div>
+      <div class="card"><span class="tag">Channel 03</span><h3>商用 AFH</h3><p>约 <b>20%</b> 的量;客户含中国邮政、胖东来、屈臣氏。B 端不看广告,看供应稳定。</p></div>
+    </div>
+    <div class="econ" style="margin-top:16px">
+<div><span class="c">// 一提卷纸的账(行业媒体口径)</span></div>
+<div><span class="k">售价</span>   约 20-30 元/提</div>
+<div><span class="k">成本</span>   原纸 + 包装 + 物流(泡货) + 渠道费用 + 促销</div>
+<div><span class="k">利润</span>   <span class="v">约 0.1 元/提</span></div>
+<div><span class="c">// 不是「薄利多销」,是「薄利才有人买」</span></div>
+    </div>
+    <div class="quote">纸巾是「泡货」:体积大、重量轻,<b>物流成本占比高</b>;促销常态化,谁不降价谁丢货架。</div>
+  </section>
+
+  <!-- 04 财务与成本 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">财务与成本:净利率 0.6%,浆价定生死</h2><span class="sec-en">Financials</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>指标</th><th>数据</th><th>口径</th></tr></thead>
+        <tbody>
+          <tr><td>金红叶 2023 营收</td><td class="hl">120.72 亿元</td><td>占金光纸业约 13%</td></tr>
+          <tr><td>金红叶 2023 归母净利</td><td class="neg">0.69 亿元(-84.3%)</td><td>净利率约 0.6%</td></tr>
+          <tr><td>金光纸业营收</td><td>972.7 亿(2021)→ 836.87 亿(2025)</td><td>Choice</td></tr>
+          <tr><td>金光纸业净利</td><td class="neg">63.68 亿 → 32.95 亿(-48%)</td><td>Choice</td></tr>
+          <tr><td>进口阔叶浆价</td><td>4,000(2020)→ 6,000(2022)→ 回落(2025)</td><td>行业报告</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">母公司净利四年接近腰斩。纸巾行业的利润,<b>一半看浆价,一半看谁更能扛。</b></div>
+  </section>
+
+  <!-- 05 人群 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">人群:五类人,五种「为什么买清风」</h2><span class="sec-en">Audience</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01</span><h3>家庭主妇 / 宝妈</h3><p>25-45 岁,家庭采购决策者。要安全、柔软、不掉屑、整箱囤。</p><p><b>618/双 11 囤半年用量。</b></p></div>
+      <div class="card"><span class="tag">02</span><h3>租房青年 / 学生</h3><p>18-30 岁,价格敏感。要便宜、大包、能用就行。</p><p><b>「9.9 包邮,要什么自行车。」</b></p></div>
+      <div class="card"><span class="tag">03</span><h3>母婴人群</h3><p>0-3 岁家庭。要无荧光剂、超柔、可湿水。</p><p><b>唯洁雅 / 清风母婴线。</b></p></div>
+      <div class="card"><span class="tag">04</span><h3>商用采购(AFH)</h3><p>企业行政、餐饮老板、酒店采购。要稳定供货、发票、性价比。</p><p><b>不看广告,看能不能按时到货。</b></p></div>
+      <div class="card"><span class="tag">05</span><h3>下沉市场家庭</h3><p>三四线及县域。要大品牌 + 低价。</p><p><b>赶集、批发市场、社区团购。</b></p></div>
+      <div class="card"><span class="tag">Insight</span><h3>共同点</h3><p>买纸巾的人,几乎不为「品牌」付溢价,只为「便宜 + 不出错」。</p><p><b>没有品牌忠诚,只有习惯 + 促销。</b></p></div>
+    </div>
+  </section>
+
+  <!-- 06 场景 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">场景:八个具体时刻</h2><span class="sec-en">Scenes</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">01</span><h3>双 11 囤纸</h3><p>整箱下单,算每包单价。</p></div>
+      <div class="card"><span class="tag">02</span><h3>厨房</h3><p>吸油、擦台面(厨房纸)。</p></div>
+      <div class="card"><span class="tag">03</span><h3>卫生间</h3><p>卷纸 / 湿厕纸。</p></div>
+      <div class="card"><span class="tag">04</span><h3>外出</h3><p>手帕纸、便携装。</p></div>
+      <div class="card"><span class="tag">05</span><h3>母婴</h3><p>换尿布、擦嘴。</p></div>
+      <div class="card"><span class="tag">06</span><h3>办公室</h3><p>抽纸、擦手纸。</p></div>
+      <div class="card"><span class="tag">07</span><h3>餐厅 / 酒店</h3><p>商用大盘纸、擦手纸。</p></div>
+      <div class="card"><span class="tag">08</span><h3>车内 / 露营</h3><p>迷你装、湿巾。</p></div>
+    </div>
+    <p class="note">纸巾的生意,藏在「每个家庭的每个房间」里。</p>
+  </section>
+
+  <!-- 07 需求 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">需求:五层金字塔</h2><span class="sec-en">Needs</span></div>
+    <div class="pyr">
+      <div class="l1">价格<span>每包几毛钱</span></div>
+      <div class="l2">品质<span>柔软 / 韧性 / 不掉屑</span></div>
+      <div class="l3">情绪<span>安心 / 体面</span></div>
+      <div class="l4">场景<span>专纸专用</span></div>
+      <div class="l5">本质:用最低价格,买到「不出错」的日常<span>不出错</span></div>
+    </div>
+    <div class="quote">纸巾没有「品牌忠诚」,只有<b>「习惯 + 促销」</b>。</div>
+  </section>
+
+  <!-- 08 品牌文化 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">品牌文化:绿色叙事,与「抽检翻车」</h2><span class="sec-en">Culture</span></div>
+    <div class="grid-2">
+      <div class="card"><span class="tag">Asset</span><h3>「你用纸,我种树」</h3><p>林浆纸一体化、APP 可持续叙事;唯洁雅「零碳纸」连续多年成为碳中和博鳌大会指定用纸。这是清风最硬的品牌资产。</p></div>
+      <div class="card"><span class="tag">2026.07</span><h3>抽检:唯一「复检仍不合格」</h3><p>重庆抽检 11 批次纸巾不合格,清风 1 批次卫生纸<b>抗张指数不合格</b>,且是唯一复检仍不合格。涉事批次由遂宁金红叶生产。</p></div>
+    </div>
+    <div class="warn"><b>注意:</b>抗张指数不是「安全」问题,是「质量」问题——但对「国民品牌」来说,<b>质量就是信任</b>。2023 年以来,金红叶每年都因「虚假宣传 / 价格欺诈」被处罚。</div>
+    <div class="grid-3" style="margin-top:14px">
+      <div class="card"><span class="tag">2026-08</span><h3>回应</h3><p>单批次磨浆工艺参数偏差;涉事批次全渠道下架封存;加大出厂抽检。</p></div>
+      <div class="card"><span class="tag">2026-01</span><h3>罚 8 万</h3><p>旗舰店视频以「19.9 元」「不到 100 元」暗示大量纸巾,实际无对应组合。</p></div>
+      <div class="card"><span class="tag">2025-07</span><h3>50 包变 10 包</h3><p>淘宝店「顺手买 1 件」标题写 50 包,实发 10 包,罚 4 万元。</p></div>
+    </div>
+    <div class="quote">品牌文化是「绿色 + 国民」,但它真正在卖的,是<b>「便宜 + 不出错」</b>——后者一旦失守,前者就成了空话。</div>
+  </section>
+
+  <!-- 09 营销 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">营销:代言、直播、投流,与罚款</h2><span class="sec-en">Marketing</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01 · 代言</span><h3>李昀锐</h3><p>2025 年签约演员李昀锐为品牌代言人;粉丝向周边、限定包装、社交平台种草。</p></div>
+      <div class="card"><span class="tag">02 · 电商</span><h3>低价 + 投流</h3><p>天猫/京东/抖音旗舰店,直播带货;代运营 + 投流。为了转化,标题和主图容易「过度承诺」。</p></div>
+      <div class="card"><span class="tag">03 · 商用</span><h3>不打广告的生意</h3><p>AFH 客户:中国邮政、胖东来、屈臣氏;出口东南亚、为区域品牌代工。</p></div>
+    </div>
+    <div class="quote">投流是「买流量」,不是「建品牌」;一次抽检翻车,<b>十年绿色叙事打对折</b>。</div>
+  </section>
+
+  <!-- 10 竞争 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">10</span><h2 class="sec-title">竞争:28.5% 的 CR4,和一群白牌</h2><span class="sec-en">Competition</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>玩家</th><th>位置</th><th>状态</th></tr></thead>
+        <tbody>
+          <tr><td>恒安国际(心相印)</td><td>头部</td><td>2024 年纸巾分部亏损 2.45 亿元</td></tr>
+          <tr><td>维达国际</td><td>头部</td><td>净利从 18.74 亿港元(2020)跌至 2.53 亿(2023)</td></tr>
+          <tr><td>金红叶(清风)</td><td class="hl">市占 6%-7%</td><td>产能 213 万吨,利用率 61.7%</td></tr>
+          <tr><td>中顺洁柔</td><td>头部</td><td>2024 营收 81.51 亿(-16.84%),净利 0.77 亿(-76.8%)</td></tr>
+          <tr><td>白牌 / 区域品牌</td><td>长尾</td><td>植护、漫花等,电商低价冲量</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">CR4 仅 28.5%,美国/日韩约 60%——<b>行业没有「赢家通吃」,只有「谁的成本更低、谁扛得更久」。</b></div>
+  </section>
+
+  <!-- 11 风险 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">11</span><h2 class="sec-title">隐忧:六个可能死掉的地方</h2><span class="sec-en">Risks</span></div>
+    <div class="risk-row"><div class="i">01</div><div class="n">产能过剩</div><div class="d">利用率 61.7%,还在扩产,价格战难停。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">02</div><div class="n">浆价波动</div><div class="d">木浆占成本大头,浆价一涨毛利就掉。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">03</div><div class="n">盈利极薄</div><div class="d">净利率 0.6%,母公司净利四年腰斩。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">04</div><div class="n">质量 / 信任</div><div class="d">2026 抽检复检不合格 + 多次虚假宣传处罚。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">05</div><div class="n">白牌冲击</div><div class="d">电商低价白牌,直接抢走价格敏感用户。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">06</div><div class="n">品牌老化</div><div class="d">年轻人对「清风」无感,只剩「便宜」。</div><div class="lv m">中</div></div>
+    <div class="quote">最危险的不是「卖不动」,是<b>「卖得动,但不赚钱」</b>——规模越大,越像在给渠道和物流打工。</div>
+  </section>
+
+  <!-- JUDGMENTS -->
+  <section class="judgments">
+    <div class="jh"><h2>六个判断</h2><span>JUDGMENTS</span></div>
+    <div class="jgrid">
+      <div class="jitem"><div class="jn">01</div><div><h4>纸巾是「无差别商品」</h4><p>消费者按「每包几毛钱」比价,品牌忠诚度极低。清风的品牌,值不了几毛钱。</p></div></div>
+      <div class="jitem"><div class="jn">02</div><div><h4>护城河是「林浆纸 + 渠道」,不是品牌</h4><p>自己种树制浆,成本比纯品牌商低;但这份优势,会被全行业产能过剩抵消。</p></div></div>
+      <div class="jitem"><div class="jn">03</div><div><h4>61.7% 产能利用率,是行业缩影</h4><p>近四成产能闲置,还在扩产——这是「赌未来」,不是「算得过账」。</p></div></div>
+      <div class="jitem"><div class="jn">04</div><div><h4>电商「低价 + 投流」是饮鸩止渴</h4><p>「50 包实发 10 包」的罚款,买来的不是销量,是「不信任」。</p></div></div>
+      <div class="jitem"><div class="jn">05</div><div><h4>商用 AFH 是被低估的利润池</h4><p>20% 的量、稳定的 B 端客户、不打广告——这块业务可能比电商更值钱。</p></div></div>
+      <div class="jitem"><div class="jn">06</div><div><h4>终局:成本领先,或场景品牌</h4><p>要么把一体化做到极致靠成本赢,要么靠「零碳/母婴/高端」做场景品牌。中间地带最危险。</p></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="src">
+      <span><b>财中社 / 21 财经 2026-08-11</b> · 抽检不合格、产能 213 万吨、利用率 61.7%、市占 6-7%</span>
+      <span><b>金红叶官网</b> · 12 个工厂、1.2 万员工、品牌矩阵、绿色理念</span>
+      <span><b>隆众资讯 2026-01-22</b> · 2025 产量 1,475 万吨、消费 1,420 万吨、产能利用率 63-65%</span>
+      <span><b>中国造纸协会 2025 年度报告</b> · 产量 1,315 万吨、消费 1,150 万吨、净出口 165 万吨</span>
+      <span><b>南方+ 2026-01-19</b> · 四大金刚业绩、浆价、人均消费、2030 年 2,200 亿</span>
+      <span><b>华泰证券(转引)</b> · CR4 28.5%、美国/日韩 60%、产能扩张史</span>
+      <span><b>Choice 金融终端</b> · 金光纸业 2021-2025 营收/净利</span>
+      <span><b>时代财经</b> · 「卖一提卷纸赚 1 毛钱」</span>
+    </div>
+    配套长文:<a href="analysis.md">analysis.md</a> · 完整拆解(市场 / 成本 / 模式 / 人群 / 文化 / 竞争 / 判断)
+    <span style="margin-left:12px">系列:<a href="../README.md">180 个广告 / 产品拆解</a></span>
+    <div class="disc">2025 年产量/消费量存在「造纸协会 1,315 万吨」与「隆众 1,475 万吨」两套口径,本文并列;金红叶为未上市子公司,财务为 2023 年最近可查;「一提赚 1 毛」为媒体测算。个人研究记录,不构成投资建议。</div>
+  </footer>
+
+</div>
+</body>
+</html>
