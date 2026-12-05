@@ -1,0 +1,492 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可口可乐 · 一瓶糖水的「特许经营帝国」 | 025</title>
+<style>
+  :root{
+    --bg:#FBF7F2;
+    --card:#FFFFFF;
+    --card2:#FDF9F4;
+    --ink:#1A1412;
+    --ink2:#5B4F4A;
+    --ink3:#93857E;
+    --line:#EADFD6;
+    --line2:#D9C9BC;
+    --red:#C8102E;
+    --red-d:#9B0B22;
+    --red-soft:#FBE6E9;
+    --cream:#F4E9D8;
+    --char:#2A1E1A;
+    --shadow:0 20px 38px -28px rgba(120,20,35,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 10% 6%, rgba(200,16,46,.045), transparent 42%),
+      radial-gradient(circle at 88% 22%, rgba(42,30,26,.04), transparent 40%);
+  }
+  .page{max-width:1180px;margin:0 auto;padding:34px 40px 80px;}
+
+  .hud{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.18em;color:var(--ink3);
+    text-transform:uppercase;padding-bottom:13px;border-bottom:2px solid var(--char);margin-bottom:40px;}
+  .hud .sp{flex:1;}
+  .hud b{color:var(--ink2);}
+  .hud .chip{background:var(--red);color:#fff;padding:2px 8px;font-size:9.5px;border-radius:2px;letter-spacing:.1em;}
+
+  .hero{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center;padding-bottom:44px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;color:var(--red);
+    font-weight:700;margin-bottom:18px;text-transform:uppercase;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--red);display:block;}
+  h1{font-size:clamp(36px,4.4vw,56px);line-height:1.06;letter-spacing:-.04em;font-weight:900;margin-bottom:14px;}
+  h1 .mark{color:var(--red);}
+  .kicker{font-size:11.5px;letter-spacing:.28em;color:var(--ink3);margin-bottom:16px;font-weight:700;}
+  .subtitle{font-size:clamp(21px,2.3vw,28px);line-height:1.5;font-weight:600;margin-bottom:18px;}
+  .subtitle em{font-style:normal;border-bottom:3px solid var(--red-soft);padding-bottom:2px;}
+  .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:600px;}
+  .lede strong{color:var(--ink);font-weight:700;background:linear-gradient(transparent 62%, var(--red-soft) 62%);}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-tags span{font-size:10.5px;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--line2);
+    border-radius:999px;padding:4px 11px;background:#fff;}
+
+  .bottle-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:360px;}
+  .bottle{position:relative;width:300px;height:330px;}
+  .bottle svg{width:100%;height:100%;display:block;}
+  .btag{position:absolute;background:#fff;border:1px solid var(--line2);border-radius:8px;padding:6px 10px;
+    font-size:10px;color:var(--ink2);line-height:1.3;box-shadow:var(--shadow);white-space:nowrap;}
+  .btag b{display:block;font-size:13px;color:var(--ink);font-weight:800;}
+  .b1{top:14px;left:-12px;border-color:rgba(200,16,46,.35);}
+  .b2{top:120px;right:-18px;border-color:rgba(42,30,26,.25);}
+  .b3{bottom:6px;left:-4px;border-color:rgba(200,16,46,.3);}
+
+  .metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:2px solid var(--red);border-bottom:1px solid var(--line);margin-bottom:60px;}
+  .metric{padding:20px 13px 18px;border-right:1px solid var(--line);}
+  .metric:last-child{border-right:none;}
+  .metric .v{font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .metric .v small{font-size:11px;font-weight:600;margin-left:1px;color:var(--ink2);}
+  .metric .v .rd{color:var(--red);}
+  .metric .v .ch{color:var(--char);}
+  .metric .k{font-size:10.5px;color:var(--ink3);margin-top:6px;}
+
+  .sec{margin-bottom:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:22px;border-bottom:1px solid var(--line2);padding-bottom:10px;}
+  .sec-num{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#fff;background:var(--red);border-radius:2px;padding:2px 7px;}
+  .sec-title{font-size:21px;font-weight:800;letter-spacing:-.01em;}
+  .sec-en{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-left:auto;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--red);opacity:.85;}
+  .card .tag{display:inline-block;font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:9px;text-transform:uppercase;}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:7px;line-height:1.4;}
+  .card p{font-size:13px;line-height:1.8;color:var(--ink2);}
+  .card p + p{margin-top:7px;}
+
+  .quote{border-left:3px solid var(--red);padding:3px 0 3px 15px;margin:18px 0;font-size:13.5px;color:var(--ink2);line-height:1.85;}
+  .quote b{color:var(--ink);}
+  .note{font-size:11.5px;color:var(--ink3);line-height:1.75;margin-top:10px;}
+  .warn{background:var(--red-soft);border:1px dashed rgba(200,16,46,.35);padding:12px 15px;font-size:12px;
+    color:#7A1626;line-height:1.75;margin-top:13px;border-radius:6px;}
+
+  .tbl-wrap{overflow-x:auto;}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tbl th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;text-transform:uppercase;
+    padding:9px 10px;border-bottom:2px solid var(--char);white-space:nowrap;}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.6;}
+  .tbl td:first-child{color:var(--ink);font-weight:700;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl .hl{color:var(--red);font-weight:800;}
+  .tbl .ch{color:var(--char);font-weight:700;}
+  .tbl .neg{color:#A61B2B;font-weight:700;}
+
+  .tl{position:relative;padding-left:22px;}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line2);}
+  .tl-row{position:relative;display:grid;grid-template-columns:96px 1fr;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .tl-row:last-child{border-bottom:none;}
+  .tl-row::before{content:"";position:absolute;left:-21px;top:19px;width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:1.5px solid var(--line2);}
+  .tl-row.hot::before{background:var(--red);border-color:var(--red);}
+  .tl-row .y{font-size:11.5px;color:var(--ink3);font-weight:700;padding-top:2px;}
+  .tl-row .w{font-size:13.5px;line-height:1.7;}
+
+  .pyr{display:flex;flex-direction:column;gap:7px;align-items:center;margin:6px 0 8px;}
+  .pyr div{background:#fff;border:1px solid var(--line2);border-radius:4px;padding:10px 14px;text-align:center;
+    font-size:12.5px;font-weight:700;box-shadow:0 6px 14px -12px rgba(0,0,0,.25);}
+  .pyr div span{display:block;font-size:10px;font-weight:500;color:var(--ink3);margin-top:2px;}
+  .pyr div.l1{width:44%;}
+  .pyr div.l2{width:58%;}
+  .pyr div.l3{width:72%;}
+  .pyr div.l4{width:86%;}
+  .pyr div.l5{width:100%;background:var(--red);border-color:var(--red);color:#fff;}
+  .pyr div.l5 span{color:#F6CFD6;}
+
+  .sys{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:18px;font-family:"Consolas","Menlo",monospace;
+    font-size:12px;line-height:1.95;color:#4A3C36;overflow-x:auto;}
+  .sys .k{color:var(--red);}
+  .sys .v{color:#2A6B4A;font-weight:700;}
+  .sys .c{color:#9C8D86;}
+
+  .risk-row{display:grid;grid-template-columns:24px 116px 1fr 64px;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+  .risk-row:last-child{border-bottom:none;}
+  .risk-row .i{font-size:11px;color:var(--ink3);font-weight:700;}
+  .risk-row .n{font-size:13.5px;font-weight:800;}
+  .risk-row .d{font-size:12.5px;color:var(--ink2);line-height:1.65;}
+  .risk-row .lv{font-size:10px;letter-spacing:.1em;text-align:center;padding:3px 0;border:1px solid;border-radius:3px;}
+  .lv.h{color:#9E1226;border-color:rgba(200,16,46,.45);background:rgba(200,16,46,.08);}
+  .lv.m{color:#8A5A18;border-color:rgba(180,120,60,.45);background:rgba(180,120,60,.1);}
+
+  .judgments{background:var(--char);color:#F6EEE7;border-radius:14px;padding:30px 28px;margin-bottom:52px;}
+  .jh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .jh h2{font-size:22px;font-weight:900;letter-spacing:-.02em;}
+  .jh span{font-size:10px;letter-spacing:.2em;color:#A5928A;margin-left:auto;}
+  .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;}
+  .jitem{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);}
+  .jitem .jn{font-size:11px;font-weight:900;color:#E85A70;padding-top:2px;}
+  .jitem h4{font-size:14px;font-weight:800;margin-bottom:3px;line-height:1.4;}
+  .jitem p{font-size:12px;color:#C4B5AE;line-height:1.7;}
+
+  .foot{border-top:2px solid var(--char);padding-top:22px;font-size:11px;color:var(--ink3);line-height:1.9;}
+  .foot .src{display:grid;grid-template-columns:1fr 1fr;gap:1px 28px;margin-bottom:16px;}
+  .foot .src span{font-size:10.5px;}
+  .foot .src b{color:var(--ink2);}
+  .foot a{color:var(--red);text-decoration:none;border-bottom:1px solid rgba(200,16,46,.35);}
+  .foot .disc{margin-top:10px;font-size:10.5px;color:#A2938C;}
+
+  @media (max-width:980px){
+    .page{padding:24px 20px 60px;}
+    .hero{grid-template-columns:1fr;gap:28px;padding-bottom:30px;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(3,1fr);}
+    .metric:nth-child(3n){border-right:none;}
+    .metric:nth-child(-n+3){border-bottom:1px solid var(--line);}
+    .jgrid{grid-template-columns:1fr;}
+    .risk-row{grid-template-columns:22px 1fr 56px;gap:10px;}
+    .risk-row .d{grid-column:2 / span 2;font-size:12px;}
+    .tbl{min-width:560px;}
+    .sec-en{display:none;}
+    .bottle{width:260px;height:290px;}
+  }
+  @media (max-width:560px){
+    h1{font-size:31px;}
+    .metrics{grid-template-columns:1fr 1fr;}
+    .metric:nth-child(3n){border-right:1px solid var(--line);}
+    .metric:nth-child(2n){border-right:none;}
+    .metric:nth-child(-n+4){border-bottom:1px solid var(--line);}
+    .metric:nth-child(n+5){border-bottom:none;}
+    .hud .hide-s{display:none;}
+    .tbl-wrap{overflow-x:visible;}
+    .tbl{min-width:0;font-size:11px;}
+    .tbl th,.tbl td{padding:8px 6px;}
+    .judgments{padding:22px 18px;}
+    .bottle{width:230px;height:260px;}
+    .btag{font-size:9px;padding:5px 8px;}
+    .btag b{font-size:11px;}
+    .b1{left:0;} .b2{right:0;} .b3{left:0;}
+  }
+  @media print{
+    html,body{background:#fff !important;color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .page{max-width:100%;padding:0;}
+    .sec{margin-bottom:32px;}
+    .card,.judgments{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hud">
+    <span><b>AD ANALYSIS</b> / 025</span>
+    <span class="chip">1886</span>
+    <span class="sp"></span>
+    <span>2026-12-05</span>
+    <span class="hide-s">· 全球消费品</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">025 / 180 · 可口可乐 KO</div>
+      <div class="kicker">A FRANCHISE EMPIRE, NOT A DRINK</div>
+      <h1>一瓶糖水的<br><span class="mark">特许经营</span>帝国</h1>
+      <p class="subtitle">可口可乐<br><em>它不卖可乐,卖的是「浓缩液 + 品牌授权」</em></p>
+      <p class="lede">
+        全球 200+ 装瓶商、950+ 工厂替它生产分销;它只负责两件事:<strong>配方,和让人想喝</strong>。
+        毛利率约 60%,营业利润率 28.7%——这是一门「把重资产留给别人」的生意。
+      </p>
+      <div class="hero-tags">
+        <span>200+ 装瓶商</span>
+        <span>22 亿杯/天</span>
+        <span>零度可乐 +14%</span>
+        <span>中国人均消费 -22%</span>
+      </div>
+    </div>
+
+    <div class="bottle-wrap">
+      <div class="bottle">
+        <svg viewBox="0 0 300 330" aria-hidden="true">
+          <defs>
+            <linearGradient id="coke" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E23A50"/>
+              <stop offset="55%" stop-color="#C8102E"/>
+              <stop offset="100%" stop-color="#8E0A1E"/>
+            </linearGradient>
+            <clipPath id="bottleclip">
+              <path d="M150 24 C150 34 148 42 144 52 C138 66 124 74 118 96 C112 118 113 142 117 162 C121 182 110 202 108 228 C106 254 106 278 110 294 C114 310 132 316 150 316 C168 316 186 310 190 294 C194 278 194 254 192 228 C190 202 179 182 183 162 C187 142 188 118 182 96 C176 74 162 66 156 52 C152 42 150 34 150 24 Z"/>
+            </clipPath>
+          </defs>
+          <path d="M150 24 C150 34 148 42 144 52 C138 66 124 74 118 96 C112 118 113 142 117 162 C121 182 110 202 108 228 C106 254 106 278 110 294 C114 310 132 316 150 316 C168 316 186 310 190 294 C194 278 194 254 192 228 C190 202 179 182 183 162 C187 142 188 118 182 96 C176 74 162 66 156 52 C152 42 150 34 150 24 Z"
+                fill="url(#coke)" stroke="#7A0818" stroke-width="1.5"/>
+          <g clip-path="url(#bottleclip)" fill="#fff" opacity=".55">
+            <circle cx="132" cy="250" r="4"/><circle cx="156" cy="270" r="3"/><circle cx="174" cy="240" r="5"/>
+            <circle cx="120" cy="290" r="3"/><circle cx="162" cy="300" r="2.5"/><circle cx="186" cy="285" r="3.5"/>
+            <circle cx="140" cy="220" r="2.5"/><circle cx="178" cy="215" r="2"/>
+          </g>
+          <g clip-path="url(#bottleclip)" opacity=".18" fill="#fff">
+            <rect x="118" y="80" width="8" height="210" rx="4"/>
+            <rect x="176" y="110" width="5" height="170" rx="2.5"/>
+          </g>
+          <rect x="122" y="12" width="56" height="16" rx="4" fill="#9B0B22"/>
+          <path d="M118 248 q32 12 64 0" fill="none" stroke="#fff" stroke-width="3" opacity=".85"/>
+        </svg>
+      </div>
+      <div class="btag b1"><b>2.2 亿</b>每日饮用</div>
+      <div class="btag b2"><b>28.7%</b>营业利润率</div>
+      <div class="btag b3"><b>0%</b>2025 全球销量增长</div>
+    </div>
+  </header>
+
+  <!-- METRICS -->
+  <section class="metrics">
+    <div class="metric"><div class="v"><span class="rd">479</span><small>亿美元</small></div><div class="k">2025 营收(+2%)</div></div>
+    <div class="metric"><div class="v"><span class="rd">5</span><small>%</small></div><div class="k">有机增长</div></div>
+    <div class="metric"><div class="v"><span class="ch">28.7</span><small>%</small></div><div class="k">营业利润率</div></div>
+    <div class="metric"><div class="v"><span class="ch">3.04</span><small>美元</small></div><div class="k">EPS(+23%)</div></div>
+    <div class="metric"><div class="v"><span class="rd">14</span><small>%</small></div><div class="k">零度可乐销量增长</div></div>
+    <div class="metric"><div class="v"><span class="rd">200+</span><small>家</small></div><div class="k">全球装瓶商</div></div>
+  </section>
+
+  <!-- 01 系统 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">它是什么:140 年,22 亿杯/天</h2><span class="sec-en">System</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Global</span><h3>200+ 装瓶商</h3><p>从美国到非洲,每个区域一个独家装瓶商;总部不建厂、不铺货。</p></div>
+      <div class="card"><span class="tag">Scale</span><h3>950+ 工厂</h3><p>全球生产设施,由装瓶商运营;总部的工厂只负责浓缩液。</p></div>
+      <div class="card"><span class="tag">Reach</span><h3>22 亿杯/天</h3><p>每天,这个星球上每 4 个人就有 1 杯可口可乐系统的饮料。</p></div>
+    </div>
+    <div class="quote">它用「一个配方」起家,用「一套系统」做大,再用「一堆品牌」覆盖所有饮用场景。</div>
+    <div class="grid-4" style="margin-top:6px">
+      <div class="card"><span class="tag">Sparkling</span><h3>碳酸</h3><p>可口可乐、零度、雪碧、芬达。</p></div>
+      <div class="card"><span class="tag">Water</span><h3>水/运动</h3><p>冰露、纯悦、Powerade、smartwater。</p></div>
+      <div class="card"><span class="tag">Coffee</span><h3>咖啡/茶</h3><p>Costa、乔雅、Gold Peak。</p></div>
+      <div class="card"><span class="tag">Dairy</span><h3>果汁/乳品</h3><p>美汁源、fairlife、innocent。</p></div>
+    </div>
+  </section>
+
+  <!-- 02 商业模式 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">商业模式:浓缩液 + 特许经营</h2><span class="sec-en">Business Model</span></div>
+    <div class="sys">
+<div><span class="c">// 系统怎么转</span></div>
+<div><span class="k">可口可乐</span>  生产浓缩液 → 卖给装瓶商;授权品牌 → 收授权费</div>
+<div>         负责营销、品牌、配方、全球策略  <span class="c">(轻资产)</span></div>
+<div>            ↓</div>
+<div><span class="k">装瓶商</span>    采购浓缩液,加水/糖/气灌装;自建工厂、仓储、车队</div>
+<div>         铺货到超市、餐饮、便利店、自动售货机  <span class="c">(重资产)</span></div>
+<div>            ↓</div>
+<div><span class="k">终端</span>      商超 / 餐饮 / 便利店  <span class="c">(租金、人力)</span></div>
+<div style="margin-top:6px"><span class="c">// 谁赚高毛利?</span> <span class="v">总部:浓缩液 + 品牌 → 毛利约 60%</span></div>
+    </div>
+    <div class="grid-3" style="margin-top:15px">
+      <div class="card"><span class="tag">Design 01</span><h3>浓缩液由总部控制</h3><p>配方保密、集中生产,装瓶商绕不过总部。</p></div>
+      <div class="card"><span class="tag">Design 02</span><h3>区域特许经营</h3><p>每个装瓶商有独家区域,总部不用自己建渠道。</p></div>
+      <div class="card"><span class="tag">Design 03</span><h3>营销由总部统一</h3><p>世界杯、圣诞、联名——品牌资产集中投放,装瓶商搭便车。</p></div>
+    </div>
+    <div class="quote">它把「重」的留给别人,把「轻」和「贵」的留给自己——<b>这才是 60% 毛利率的来源</b>。</div>
+  </section>
+
+  <!-- 03 财务 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">财务:量平价增,利润靠「卖贵」</h2><span class="sec-en">Financials</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>指标</th><th>2025</th><th>同比</th></tr></thead>
+        <tbody>
+          <tr><td>营收</td><td class="hl">479 亿美元</td><td>+2%</td></tr>
+          <tr><td>有机营收</td><td>—</td><td class="hl">+5%</td></tr>
+          <tr><td>营业利润率</td><td class="hl">28.7%</td><td>2024 为 21.2%</td></tr>
+          <tr><td>EPS</td><td>3.04 美元</td><td>+23%</td></tr>
+          <tr><td>可比 EPS</td><td>3.00 美元</td><td>+4%</td></tr>
+          <tr><td>全球销量</td><td class="neg">持平(0%)</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">这是「成熟消费品」的典型结构:<b>量不动,靠价格和结构</b>;一旦涨价到顶,增长就停。</div>
+    <p class="note">2026 指引:有机营收 +4%-5%,可比 EPS +7%-8%——继续靠价格/结构,而不是销量。</p>
+  </section>
+
+  <!-- 04 增长引擎 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">增长引擎:无糖可乐是唯一的「量」</h2><span class="sec-en">Growth</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>品类</th><th>2025 全年销量</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>全球总销量</td><td class="neg">0%</td><td>—</td></tr>
+          <tr><td>气泡饮料</td><td>0%</td><td>EMEA 增长被亚太、拉美抵消</td></tr>
+          <tr><td>可口可乐旗舰</td><td>0%</td><td>存量</td></tr>
+          <tr><td>零度可乐</td><td class="hl">+14%</td><td>所有区域都在涨</td></tr>
+          <tr><td>水/运动/咖啡/茶</td><td>+2%</td><td>温和增长</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">可乐的对手不是百事,是<b>「无糖茶」</b>——当消费者要「零糖」,品牌力救不了配方里的糖。</div>
+  </section>
+
+  <!-- 05 中国 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">中国市场:结构性下滑,守为主</h2><span class="sec-en">China</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>指标</th><th>数据</th><th>来源</th></tr></thead>
+        <tbody>
+          <tr><td>2026 H1 全国饮料产量</td><td class="neg">9,027 万吨(-0.5%)</td><td>国家统计局</td></tr>
+          <tr><td>2026 Q2 线下汽水销售额</td><td class="neg">-12.23%</td><td>行业监测</td></tr>
+          <tr><td>餐饮渠道碳酸饮料销量</td><td class="neg">-12%</td><td>行业监测</td></tr>
+          <tr><td>人均碳酸饮料年消费</td><td>28.7L(2019)→ <b>22.3L</b>(2026)</td><td>行业测算</td></tr>
+          <tr><td>18-35 岁消费量</td><td class="neg">-30%+</td><td>同上</td></tr>
+          <tr><td>无糖饮料市场</td><td class="hl">615.6 亿(2025)</td><td>艾媒</td></tr>
+          <tr><td>电解质水</td><td>180 亿(+32.7%)</td><td>艾媒</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-2" style="margin-top:15px">
+      <div class="card"><span class="tag">Channel</span><h3>渠道:外卖补贴冲击经销</h3><p>太古可口可乐 2025 年在中国内地销量与 2024 年相若,收益 +1%;外卖平台补贴冲击传统经销,经销商库存积压。</p></div>
+      <div class="card"><span class="tag">Bet</span><h3>但它还在「加注」中国</h3><p>近三年升级 5 个生产基地;中粮陕西(2025-09)、太古郑州(2025-10,产能超 100 万吨)、昆山(2026)、大湾区、海南在建。</p></div>
+    </div>
+    <div class="quote">中国不是不投,是<b>「用供应链效率,换存量份额」</b>。</div>
+  </section>
+
+  <!-- 06 人群 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">人群:五类人,五种「为什么喝可乐」</h2><span class="sec-en">Audience</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01</span><h3>佐餐人群</h3><p>20-45 岁,火锅、烧烤、快餐。要解腻、爽。</p><p><b>「吃辣不喝可乐,等于没吃。」</b></p></div>
+      <div class="card"><span class="tag">02</span><h3>蓝领 / 体力劳动者</h3><p>30-50 岁,工地、物流、工厂。要糖分、冰爽、便宜。</p><p><b>高温作业、休息间隙。</b></p></div>
+      <div class="card"><span class="tag">03</span><h3>年轻人 / 学生</h3><p>15-25 岁。要社交、聚会、电竞。</p><p><b>「快乐水」是情绪标签。</b></p></div>
+      <div class="card"><span class="tag">04</span><h3>家庭采购</h3><p>30-45 岁,宝妈/家庭。要大瓶装、聚餐、囤货。</p><p><b>春节、家庭聚会。</b></p></div>
+      <div class="card"><span class="tag">05</span><h3>无糖 / 健身人群</h3><p>20-35 岁,控糖、健身。要零度、零卡。</p><p><b>零度可乐全球 +14%。</b></p></div>
+      <div class="card"><span class="tag">Insight</span><h3>共同点</h3><p>喝可乐的人,买的是「瞬间的爽」,不是「健康」。</p><p><b>可乐卖快感,不卖功能。</b></p></div>
+    </div>
+  </section>
+
+  <!-- 07 场景 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">场景:八个具体时刻</h2><span class="sec-en">Scenes</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">01</span><h3>火锅 / 烧烤</h3><p>解辣解腻。</p></div>
+      <div class="card"><span class="tag">02</span><h3>快餐店</h3><p>套餐标配。</p></div>
+      <div class="card"><span class="tag">03</span><h3>春节家宴</h3><p>大瓶装,「肥宅快乐水」。</p></div>
+      <div class="card"><span class="tag">04</span><h3>夏日工地</h3><p>冰镇,补糖补水。</p></div>
+      <div class="card"><span class="tag">05</span><h3>电竞 / 熬夜</h3><p>提神、快乐。</p></div>
+      <div class="card"><span class="tag">06</span><h3>电影院</h3><p>爆米花 + 可乐。</p></div>
+      <div class="card"><span class="tag">07</span><h3>运动后</h3><p>冰爽(非健身人群)。</p></div>
+      <div class="card"><span class="tag">08</span><h3>调酒</h3><p>威士忌 + 可乐(Jack &amp; Coke)。</p></div>
+    </div>
+    <p class="note">可乐的护城河,是「和重口味食物绑定」——这是它最难被替代的场景。</p>
+  </section>
+
+  <!-- 08 需求 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">需求:五层金字塔</h2><span class="sec-en">Needs</span></div>
+    <div class="pyr">
+      <div class="l1">价格<span>3-5 元</span></div>
+      <div class="l2">功能<span>解腻 / 补糖 / 冰爽</span></div>
+      <div class="l3">社交<span>聚餐 / 分享</span></div>
+      <div class="l4">情绪<span>快乐 / 奖励</span></div>
+      <div class="l5">本质:一口下去,「爽」的那 3 秒<span>瞬间的爽</span></div>
+    </div>
+    <div class="quote">无糖茶卖「没负担」,可乐卖<b>「有快感」</b>——两种完全不同的需求。</div>
+  </section>
+
+  <!-- 09 营销 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">品牌营销:把「快乐」做成基础设施</h2><span class="sec-en">Marketing</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">IP 01</span><h3>世界杯</h3><p>FIFA 世界杯 2026 官方合作伙伴;足球是它最大的全球营销资产。</p></div>
+      <div class="card"><span class="tag">IP 02</span><h3>圣诞</h3><p>连续几十年的「圣诞卡车」,把品牌和节日绑定。</p></div>
+      <div class="card"><span class="tag">IP 03</span><h3>Rings of Magic</h3><p>覆盖 8 个市场、约 1,500 所大学的「Study Break」,拉年轻用户。</p></div>
+      <div class="card"><span class="tag">Local</span><h3>中国本地化</h3><p>春节、年夜饭、团圆场景;餐饮渠道深度绑定;代言人 + 综艺 + 电竞。</p></div>
+      <div class="card"><span class="tag">Collab</span><h3>联名</h3><p>Diet Coke/smartwater × 《穿普拉达的女王 2》;万圣节芬达覆盖约 50 个市场。</p></div>
+      <div class="card"><span class="tag">Logic</span><h3>从不讲配方</h3><p>可乐的广告只讲「场景 + 情绪」,不讲成分——这是它维持溢价的方式。</p></div>
+    </div>
+    <div class="quote">可乐的营销,是把「快乐」变成一种基础设施——<b>你不需要被说服,你只需要被提醒</b>。</div>
+  </section>
+
+  <!-- 10 竞争 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">10</span><h2 class="sec-title">竞争:品类之战,不是品牌之战</h2><span class="sec-en">Competition</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>对手</th><th>品类</th><th>威胁</th></tr></thead>
+        <tbody>
+          <tr><td>百事可乐</td><td>碳酸</td><td>同品类竞争,价格战</td></tr>
+          <tr><td>元气森林</td><td>气泡水 / 无糖</td><td>抢「无糖 + 气泡」心智</td></tr>
+          <tr><td>东方树叶 / 三得利</td><td>无糖茶</td><td class="neg">最大替代品,同价格带</td></tr>
+          <tr><td>电解质水(外星人等)</td><td>功能饮料</td><td>抢运动 / 高温场景</td></tr>
+          <tr><td>蜜雪冰城 / 现制茶饮</td><td>现制饮品</td><td>4-5 元,新鲜、可选甜度</td></tr>
+          <tr><td>咖啡</td><td>现制 / 即饮</td><td>抢「提神」场景</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">可乐真正的对手,不是百事,是<b>「所有让年轻人觉得更健康、更便宜、更酷的饮料」</b>。</div>
+  </section>
+
+  <!-- 11 风险 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">11</span><h2 class="sec-title">隐忧:六个可能死掉的地方</h2><span class="sec-en">Risks</span></div>
+    <div class="risk-row"><div class="i">01</div><div class="n">健康化</div><div class="d">「糖」的标签固化,年轻人流失。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">02</div><div class="n">中国品类下滑</div><div class="d">碳酸饮料人均消费 -22%,18-35 岁 -30%。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">03</div><div class="n">涨价见顶</div><div class="d">量平价增,涨价空间有限。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">04</div><div class="n">渠道变化</div><div class="d">外卖补贴、即时零售冲击传统经销。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">05</div><div class="n">装瓶商关系</div><div class="d">特许经营依赖装瓶商持续投入。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">06</div><div class="n">汇率 / 成本</div><div class="d">全球业务,汇率与糖、铝成本波动。</div><div class="lv m">中</div></div>
+    <div class="quote">最危险的不是「没人喝」,是<b>「喝的人老了,年轻人不喝了」</b>。</div>
+  </section>
+
+  <!-- JUDGMENTS -->
+  <section class="judgments">
+    <div class="jh"><h2>六个判断</h2><span>JUDGMENTS</span></div>
+    <div class="jgrid">
+      <div class="jitem"><div class="jn">01</div><div><h4>它不是饮料公司,是「品牌 + 浓缩液」公司</h4><p>200+ 装瓶商替它扛资产,它只负责配方和品牌。</p></div></div>
+      <div class="jitem"><div class="jn">02</div><div><h4>增长靠「卖贵」,不靠「多卖」</h4><p>2025 全球销量零增长,有机增长 5% 全靠 price/mix。</p></div></div>
+      <div class="jitem"><div class="jn">03</div><div><h4>无糖可乐是唯一亮点,但救不了大盘</h4><p>+14% 的增速,抵不过含糖可乐的存量。</p></div></div>
+      <div class="jitem"><div class="jn">04</div><div><h4>中国的对手不是百事,是无糖茶</h4><p>同价格带、更健康、更符合年轻人的「日常」。</p></div></div>
+      <div class="jitem"><div class="jn">05</div><div><h4>护城河是「系统」,不是「配方」</h4><p>配方可以模仿,200 个装瓶商 + 950 个工厂 + 全球货架,模仿不了。</p></div></div>
+      <div class="jitem"><div class="jn">06</div><div><h4>终局:可乐会变成「佐餐饮料」</h4><p>从「全民快乐水」退到「火锅烧烤的标配」——场景还在,人群在缩。</p></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="src">
+      <span><b>可口可乐 2025 Q4/全年财报(8-K,2026-02-10)</b> · 营收 479 亿、有机 +5%、营业利润率 28.7%、零度 +14%</span>
+      <span><b>可口可乐官网「The Coca-Cola System」</b> · 200+ 装瓶商、950+ 工厂、22 亿杯/天</span>
+      <span><b>证券时报 2026-02-11</b> · 2025 业绩要点、中国供应链投资、2026 指引</span>
+      <span><b>太古可口可乐 2026-03-12</b> · 中国内地销量持平、收益 +1%、外卖补贴冲击</span>
+      <span><b>艾媒咨询 2026-08-06</b> · 2026 H1 饮料产量 -0.5%、Q2 汽水 -12.23%、人均 22.3L</span>
+      <span><b>国家统计局(经艾媒转引)</b> · 2026 H1 饮料产量 9,027 万吨</span>
+    </div>
+    配套长文:<a href="analysis.md">analysis.md</a> · 完整拆解(系统 / 财务 / 增长 / 中国 / 人群 / 营销 / 判断)
+    <span style="margin-left:12px">系列:<a href="../README.md">180 个广告 / 产品拆解</a></span>
+    <div class="disc">财务为 2025 自然年;「有机营收」为非 GAAP;「中国内地销量持平」为太古专营区域口径,不等于全国;人均消费 22.3L 为行业测算。个人研究记录,不构成投资建议。</div>
+  </footer>
+
+</div>
+</body>
+</html>

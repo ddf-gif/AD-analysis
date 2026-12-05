@@ -7,7 +7,7 @@
 
 ## 进度
 
-**24 / 180**
+**25 / 180**
 
 | # | 对象 | 赛道 | 日期 | 可视化 | 长文 |
 |:--:|---|---|---|:--:|:--:|
@@ -35,6 +35,7 @@
 | 022 | **清风(金红叶)** | 生活用纸 / 快消品 | 2026-12-02 | [HTML](022-breeze/index.html) · [预览图](022-breeze/preview.png) | [analysis.md](022-breeze/analysis.md) |
 | 023 | **喜马拉雅** | 在线音频 / 内容平台 | 2026-12-03 | [HTML](023-ximalaya/index.html) · [预览图](023-ximalaya/preview.png) | [analysis.md](023-ximalaya/analysis.md) |
 | 024 | **无印良品** | 生活方式零售 / SPA | 2026-12-04 | [HTML](024-muji/index.html) · [预览图](024-muji/preview.png) | [analysis.md](024-muji/analysis.md) |
+| 025 | **可口可乐** | 全球饮料 / 特许经营 | 2026-12-05 | [HTML](025-coca-cola/index.html) · [预览图](025-coca-cola/preview.png) | [analysis.md](025-coca-cola/analysis.md) |
 
 ## 每篇包含什么
 
