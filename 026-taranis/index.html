@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>泰兰尼斯 · 一双童鞋的「广告帝国」 | 026</title>
+<style>
+  :root{
+    --bg:#0C0F14;
+    --card:#141A22;
+    --card2:#10151C;
+    --line:#232C38;
+    --line2:#33404F;
+    --ink:#EEF2F6;
+    --ink2:#A9B6C4;
+    --ink3:#6F7D8C;
+    --gold:#D8A94E;
+    --gold-d:#A87E2E;
+    --sky:#6FB3E0;
+    --red:#C0453A;
+    --shadow:0 24px 48px -30px rgba(0,0,0,.95);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 500px at 84% -8%, rgba(216,169,78,.08), transparent 60%),
+      radial-gradient(700px 420px at 2% 40%, rgba(111,179,224,.05), transparent 60%);
+  }
+  .page{max-width:1180px;margin:0 auto;padding:34px 40px 80px;}
+
+  .hud{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.18em;color:var(--ink3);
+    text-transform:uppercase;padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:40px;}
+  .hud .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);}
+  .hud .sp{flex:1;}
+  .hud b{color:var(--ink2);}
+
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding-bottom:44px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;color:var(--gold);
+    font-weight:700;margin-bottom:18px;text-transform:uppercase;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);display:block;}
+  h1{font-size:clamp(36px,4.4vw,56px);line-height:1.06;letter-spacing:-.04em;font-weight:900;margin-bottom:14px;}
+  h1 .mark{color:var(--gold);}
+  .kicker{font-size:11.5px;letter-spacing:.28em;color:var(--ink3);margin-bottom:16px;font-weight:700;}
+  .subtitle{font-size:clamp(21px,2.3vw,28px);line-height:1.5;font-weight:600;margin-bottom:18px;}
+  .subtitle em{font-style:normal;border-bottom:3px solid rgba(216,169,78,.35);padding-bottom:2px;}
+  .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:600px;}
+  .lede strong{color:var(--ink);font-weight:700;border-bottom:2px solid rgba(216,169,78,.5);}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-tags span{font-size:10.5px;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--line2);
+    border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.02);}
+
+  /* train window */
+  .win-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:350px;}
+  .win{position:relative;width:300px;height:300px;border-radius:140px 140px 26px 26px;overflow:hidden;
+    border:10px solid #2A3543;box-shadow:var(--shadow), inset 0 0 40px rgba(0,0,0,.6);
+    background:linear-gradient(180deg,#1B2836,#0F1620 70%);}
+  .win::before{content:"";position:absolute;inset:0;
+    background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.05) 45%,transparent 50%);}
+  .poster{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:196px;
+    background:#F6F1E7;color:#1A1A1A;padding:16px 14px 14px;box-shadow:0 12px 26px -12px rgba(0,0,0,.8);}
+  .poster .p1{font-size:9px;letter-spacing:.24em;color:#8B7B5E;text-align:center;}
+  .poster .p2{font-size:17px;font-weight:900;letter-spacing:.08em;text-align:center;margin:3px 0 2px;}
+  .poster .p3{font-size:10px;color:#6B5D45;text-align:center;letter-spacing:.06em;}
+  .poster .shoe{margin:8px auto 4px;width:78px;height:48px;border-radius:40% 40% 12px 12px;
+    background:linear-gradient(160deg,#E6DCC8,#C9BCA1);border:1px solid #B3A588;position:relative;}
+  .poster .shoe::after{content:"";position:absolute;left:6px;right:6px;bottom:0;height:7px;background:#3A3328;border-radius:4px;}
+  .poster .price{font-size:19px;font-weight:900;text-align:center;color:#9B1B12;margin-top:5px;}
+  .poster .price small{font-size:9px;color:#8B7B5E;font-weight:600;margin-left:2px;}
+  .rail{position:absolute;left:-40px;right:-40px;bottom:34%;height:2px;background:rgba(255,255,255,.12);transform:rotate(-8deg);}
+  .rail2{position:absolute;left:-40px;right:-40px;bottom:26%;height:1px;background:rgba(255,255,255,.08);transform:rotate(-8deg);}
+  .wtag{position:absolute;background:rgba(12,15,20,.94);border:1px solid var(--line2);border-radius:8px;padding:6px 10px;
+    font-size:10px;color:var(--ink2);line-height:1.3;box-shadow:var(--shadow);white-space:nowrap;}
+  .wtag b{display:block;font-size:13px;color:var(--ink);font-weight:800;}
+  .w1{top:8px;left:-10px;border-color:rgba(216,169,78,.45);}
+  .w2{bottom:64px;right:-26px;border-color:rgba(111,179,224,.4);}
+  .w3{bottom:-2px;left:-4px;border-color:rgba(192,69,58,.35);}
+
+  .metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--gold);border-bottom:1px solid var(--line);margin-bottom:60px;}
+  .metric{padding:20px 13px 18px;border-right:1px solid var(--line);}
+  .metric:last-child{border-right:none;}
+  .metric .v{font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .metric .v small{font-size:11px;font-weight:600;margin-left:1px;color:var(--ink2);}
+  .metric .v .gd{color:var(--gold);}
+  .metric .v .sk{color:var(--sky);}
+  .metric .k{font-size:10.5px;color:var(--ink3);margin-top:6px;}
+
+  .sec{margin-bottom:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:11px;}
+  .sec-num{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#0C0F14;background:var(--gold);border-radius:3px;padding:2px 7px;}
+  .sec-title{font-size:21px;font-weight:800;letter-spacing:-.01em;}
+  .sec-en{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-left:auto;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),transparent 72%);opacity:.6;}
+  .card .tag{display:inline-block;font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:9px;text-transform:uppercase;}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:7px;line-height:1.4;}
+  .card p{font-size:13px;line-height:1.8;color:var(--ink2);}
+  .card p + p{margin-top:7px;}
+
+  .quote{border-left:2px solid var(--gold);padding:3px 0 3px 15px;margin:18px 0;font-size:13.5px;color:var(--ink2);line-height:1.85;}
+  .quote b{color:var(--ink);}
+  .note{font-size:11.5px;color:var(--ink3);line-height:1.75;margin-top:10px;}
+  .warn{background:rgba(192,69,58,.1);border:1px solid rgba(192,69,58,.3);border-radius:8px;padding:12px 15px;
+    font-size:12px;color:#E7B4A6;line-height:1.75;margin-top:13px;}
+
+  .tbl-wrap{overflow-x:auto;}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tbl th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;text-transform:uppercase;
+    padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.6;}
+  .tbl td:first-child{color:var(--ink);font-weight:700;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl .hl{color:var(--gold);font-weight:800;}
+  .tbl .sk{color:var(--sky);font-weight:700;}
+  .tbl .neg{color:#E0795F;font-weight:700;}
+
+  .tl{position:relative;padding-left:22px;}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line2);}
+  .tl-row{position:relative;display:grid;grid-template-columns:96px 1fr;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .tl-row:last-child{border-bottom:none;}
+  .tl-row::before{content:"";position:absolute;left:-21px;top:19px;width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:1.5px solid var(--line2);}
+  .tl-row.hot::before{background:var(--gold);border-color:var(--gold);}
+  .tl-row .y{font-size:11.5px;color:var(--ink3);font-weight:700;padding-top:2px;}
+  .tl-row .w{font-size:13.5px;line-height:1.7;}
+
+  .pyr{display:flex;flex-direction:column;gap:7px;align-items:center;margin:6px 0 8px;}
+  .pyr div{background:linear-gradient(180deg,rgba(216,169,78,.13),rgba(216,169,78,.04));
+    border:1px solid rgba(216,169,78,.3);border-radius:6px;padding:10px 14px;text-align:center;
+    font-size:12.5px;font-weight:700;}
+  .pyr div span{display:block;font-size:10px;font-weight:500;color:var(--ink3);margin-top:2px;}
+  .pyr div.l1{width:44%;}
+  .pyr div.l2{width:58%;}
+  .pyr div.l3{width:72%;}
+  .pyr div.l4{width:86%;}
+  .pyr div.l5{width:100%;background:linear-gradient(180deg,var(--gold),var(--gold-d));border-color:var(--gold);color:#171006;}
+  .pyr div.l5 span{color:#3A2A0C;font-weight:700;}
+
+  .econ{background:#10151C;border:1px solid var(--line);border-radius:10px;padding:18px;font-family:"Consolas","Menlo",monospace;
+    font-size:12px;line-height:1.9;color:#D6DEE6;overflow-x:auto;}
+  .econ .k{color:var(--gold);}
+  .econ .v{color:var(--sky);}
+  .econ .c{color:#5E6C7A;}
+
+  .risk-row{display:grid;grid-template-columns:24px 116px 1fr 64px;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+  .risk-row:last-child{border-bottom:none;}
+  .risk-row .i{font-size:11px;color:var(--ink3);font-weight:700;}
+  .risk-row .n{font-size:13.5px;font-weight:800;}
+  .risk-row .d{font-size:12.5px;color:var(--ink2);line-height:1.65;}
+  .risk-row .lv{font-size:10px;letter-spacing:.1em;text-align:center;padding:3px 0;border:1px solid;border-radius:3px;}
+  .lv.h{color:#E8A491;border-color:rgba(192,69,58,.45);background:rgba(192,69,58,.1);}
+  .lv.m{color:#D8C08A;border-color:rgba(216,169,78,.4);background:rgba(216,169,78,.09);}
+
+  .judgments{background:linear-gradient(180deg,rgba(216,169,78,.07),rgba(216,169,78,.012));
+    border:1px solid rgba(216,169,78,.25);border-radius:14px;padding:30px 28px;margin-bottom:52px;}
+  .jh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .jh h2{font-size:22px;font-weight:900;letter-spacing:-.02em;}
+  .jh span{font-size:10px;letter-spacing:.2em;color:var(--ink3);margin-left:auto;}
+  .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;}
+  .jitem{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07);}
+  .jitem .jn{font-size:11px;font-weight:900;color:var(--gold);padding-top:2px;}
+  .jitem h4{font-size:14px;font-weight:800;margin-bottom:3px;line-height:1.4;}
+  .jitem p{font-size:12px;color:var(--ink2);line-height:1.7;}
+
+  .foot{border-top:1px solid var(--line);padding-top:22px;font-size:11px;color:var(--ink3);line-height:1.9;}
+  .foot .src{display:grid;grid-template-columns:1fr 1fr;gap:1px 28px;margin-bottom:16px;}
+  .foot .src span{font-size:10.5px;}
+  .foot .src b{color:var(--ink2);}
+  .foot a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(216,169,78,.35);}
+  .foot .disc{margin-top:10px;font-size:10.5px;color:#55616E;}
+
+  @media (max-width:980px){
+    .page{padding:24px 20px 60px;}
+    .hero{grid-template-columns:1fr;gap:28px;padding-bottom:30px;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(3,1fr);}
+    .metric:nth-child(3n){border-right:none;}
+    .metric:nth-child(-n+3){border-bottom:1px solid var(--line);}
+    .jgrid{grid-template-columns:1fr;}
+    .risk-row{grid-template-columns:22px 1fr 56px;gap:10px;}
+    .risk-row .d{grid-column:2 / span 2;font-size:12px;}
+    .tbl{min-width:560px;}
+    .sec-en{display:none;}
+    .win{width:270px;height:280px;}
+  }
+  @media (max-width:560px){
+    h1{font-size:31px;}
+    .metrics{grid-template-columns:1fr 1fr;}
+    .metric:nth-child(3n){border-right:1px solid var(--line);}
+    .metric:nth-child(2n){border-right:none;}
+    .metric:nth-child(-n+4){border-bottom:1px solid var(--line);}
+    .metric:nth-child(n+5){border-bottom:none;}
+    .hud .hide-s{display:none;}
+    .tbl-wrap{overflow-x:visible;}
+    .tbl{min-width:0;font-size:11px;}
+    .tbl th,.tbl td{padding:8px 6px;}
+    .judgments{padding:22px 18px;}
+    .win{width:240px;height:250px;}
+    .poster{width:170px;}
+    .w1{left:0;} .w2{right:0;} .w3{left:0;}
+  }
+  @media print{
+    html,body{background:#fff !important;color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .page{max-width:100%;padding:0;}
+    .sec{margin-bottom:32px;}
+    .card,.judgments{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hud">
+    <span class="dot"></span>
+    <span><b>AD ANALYSIS</b> / 026</span>
+    <span class="sp"></span>
+    <span>2026-12-06</span>
+    <span class="hide-s">· 高端童鞋</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">026 / 180 · 泰兰尼斯 TARANIS</div>
+      <div class="kicker">THE BILLBOARD SELLS THE SHOES</div>
+      <h1>一双童鞋的<br><span class="mark">广告帝国</span></h1>
+      <p class="subtitle">泰兰尼斯<br><em>它卖的不是鞋,是中产父母的「安全感」</em></p>
+      <p class="lede">
+        机场 100%、高铁 100%、300 万部电梯、2,455 家影院——<strong>用 400 亿人次的曝光,把一双 300 元的童鞋,卖出了 1,939 元的想象力</strong>。
+        2024 年 GMV 30 亿元,1,000+ 门店。
+      </p>
+      <div class="hero-tags">
+        <span>高铁/机场 100% 覆盖</span>
+        <span>1,000+ 门店</span>
+        <span>稳稳鞋 ¥1,499</span>
+        <span>许昕代言</span>
+      </div>
+    </div>
+
+    <div class="win-wrap">
+      <div class="win">
+        <div class="rail"></div>
+        <div class="rail2"></div>
+        <div class="poster">
+          <div class="p1">T A R A N I S</div>
+          <div class="p2">泰 兰 尼 斯</div>
+          <div class="p3">稳稳鞋 · 少摔一跤</div>
+          <div class="shoe"></div>
+          <div class="price">¥1,939<small>稳跑 Ultra</small></div>
+        </div>
+      </div>
+      <div class="wtag w1"><b>400 亿</b>年曝光人次</div>
+      <div class="wtag w2"><b>100%</b>高铁/机场覆盖</div>
+      <div class="wtag w3"><b>30 亿</b>2024 GMV</div>
+    </div>
+  </header>
+
+  <!-- METRICS -->
+  <section class="metrics">
+    <div class="metric"><div class="v"><span class="gd">30</span><small>亿元</small></div><div class="k">2024 GMV(+50%)</div></div>
+    <div class="metric"><div class="v"><span class="gd">600</span><small>万双</small></div><div class="k">2024 销量</div></div>
+    <div class="metric"><div class="v"><span class="gd">1,000+</span><small>家</small></div><div class="k">门店(2026.5)</div></div>
+    <div class="metric"><div class="v"><span class="sk">1,939</span><small>元</small></div><div class="k">最贵单品(稳跑 Ultra)</div></div>
+    <div class="metric"><div class="v"><span class="sk">851</span><small>条</small></div><div class="k">黑猫投诉</div></div>
+    <div class="metric"><div class="v"><span class="gd">400</span><small>亿人次</small></div><div class="k">年线下曝光</div></div>
+  </section>
+
+  <!-- 01 它是什么 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">从 3 亿到 30 亿</h2><span class="sec-en">Timeline</span></div>
+    <div class="tl">
+      <div class="tl-row"><div class="y">2011</div><div class="w">丁飞(前通信工程师)在杭州创立泰兰尼斯</div></div>
+      <div class="tl-row"><div class="y">2013</div><div class="w">年销售约 2,000-3,000 万元</div></div>
+      <div class="tl-row"><div class="y">2022 前</div><div class="w">年销售约 3-5 亿元</div></div>
+      <div class="tl-row hot"><div class="y">2022</div><div class="w"><b>与分众传媒合作,地毯式投放</b>,品牌出圈</div></div>
+      <div class="tl-row"><div class="y">2023-08</div><div class="w">推出「稳稳鞋」:分区支撑、免系带、防滑</div></div>
+      <div class="tl-row hot"><div class="y">2024</div><div class="w"><b>GMV 30 亿元(+50%)</b>,600 万双;天猫双 11 童鞋 TOP3</div></div>
+      <div class="tl-row"><div class="y">2025-08</div><div class="w">签约许昕;推出稳跑鞋,标价 <b>1,939 元</b>;天猫超品日 4 天破亿</div></div>
+      <div class="tl-row"><div class="y">2026-05</div><div class="w">「鞋卡送礼」广告引争议,全面下架鞋卡</div></div>
+    </div>
+  </section>
+
+  <!-- 02 高铁 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">为什么是高铁:一场「精准的场景围猎」</h2><span class="sec-en">Media</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>媒介</th><th>覆盖</th><th>人群</th></tr></thead>
+        <tbody>
+          <tr><td>机场</td><td class="hl">一线/新一线 100%</td><td>商旅、高净值</td></tr>
+          <tr><td>高铁</td><td class="hl">一线/新一线/二线 100%</td><td>中产家庭出行</td></tr>
+          <tr><td>电梯</td><td>200+ 城市、<b>300 万部</b></td><td>社区、写字楼</td></tr>
+          <tr><td>影院</td><td><b>2,455 家</b>、244 城</td><td>家庭娱乐</td></tr>
+          <tr><td>户外大屏</td><td>核心商圈</td><td>强化高端印象</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-3" style="margin-top:15px">
+      <div class="card"><span class="tag">Why 01</span><h3>人群精准</h3><p>坐高铁的,正是「有孩子、有消费力、愿意为品质付费」的中产家庭。</p></div>
+      <div class="card"><span class="tag">Why 02</span><h3>场景封闭</h3><p>车厢里 2-4 小时,广告是「强制阅读」;出行时情绪放松,抵触低。</p></div>
+      <div class="card"><span class="tag">Why 03</span><h3>信任背书</h3><p>高铁/机场 = 国家基础设施,品牌放在这里,自带「正规、高端」的暗示。</p></div>
+    </div>
+    <div class="quote">高铁广告卖的不是曝光,是<b>「借来的信任」</b>——它把国家基础设施的可靠性,转移到了品牌身上。</div>
+    <div class="warn"><b>成本:</b>北京大兴机场电子屏一周刊例 380 万元(2 折约 76 万);上海南京东路 15 秒一周 52 万元起。单点不便宜,<b>密度</b>才是关键——机场 100% + 高铁 100% + 300 万部电梯。</div>
+  </section>
+
+  <!-- 03 商业模式 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">商业模式:高端定位 + 加盟扩张</h2><span class="sec-en">Model</span></div>
+    <div class="econ">
+<div><span class="c">// 一门「卖安全感」的生意</span></div>
+<div><span class="k">客单价</span>   300-600 元(主力);旗舰 1,499-1,939 元</div>
+<div><span class="k">成本</span>     代工 + 商场租金 + 加盟投入 + 营销摊薄</div>
+<div><span class="k">溢价来源</span> 信息不对称 + 焦虑定价 + 渠道暗示 + 广告密度</div>
+<div><span class="k">渠道</span>     加盟为主(要求「当地高档商场」)+ 线上 40%</div>
+<div><span class="k">扩张</span>     每年新增 20% 线下,「上不封顶」</div>
+    </div>
+    <div class="grid-2" style="margin-top:15px">
+      <div class="card"><span class="tag">Channel</span><h3>与奢侈品牌为邻</h3><p>SKP、万象城开店,不是为了最大客流,是为了建立「这个品牌不便宜」的第一印象。</p></div>
+      <div class="card"><span class="tag">Franchise</span><h3>总部投广告,加盟商投门店</h3><p>和可口可乐的特许经营神似:品牌与投放归总部,租金与库存归加盟商。</p></div>
+    </div>
+    <div class="quote">它卖的不是「鞋的功能」,是<b>「父母的安全感」</b>——安全感,是最贵的日用品。</div>
+  </section>
+
+  <!-- 04 产品 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">产品叙事:把「防摔」包装成「科技」</h2><span class="sec-en">Product</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Story 01</span><h3>六阶段分龄</h3><p>0 阶柔抱鞋、1 阶步前鞋、2 阶学步鞋、3 阶幼儿园鞋、4 阶小学生鞋、5 阶青少年鞋。</p></div>
+      <div class="card"><span class="tag">Story 02</span><h3>堆料</h3><p>Vibram 大底、T700 碳板、GORE-TEX 面料、Sanitized® 抗菌、OrthoLite® 缓震、米其林橡胶。</p></div>
+      <div class="card"><span class="tag">Story 03</span><h3>一个字:稳</h3><p>从「稳步」到「稳稳」——从功能叙事,切换到情感叙事。妈妈要的不是鞋,是「不摔」。 </p></div>
+    </div>
+    <div class="warn"><b>但技术含量存疑:</b>专利近 <b>90% 是外观设计</b>;医学人士提醒,儿童足部发育期长期穿刚性过强的碳板鞋,可能削弱足底肌肉发力;2023 年儿童背提包、儿童皮鞋先后被检出不合格;2025-01 因「以不合格产品冒充合格产品」被罚没 1.03 万元;黑猫投诉 <b>851 条</b>,高频词「不防滑」「开胶」「断底」。</div>
+    <div class="quote">「稳稳鞋」的「稳」,是广告里的稳,还是鞋底上的稳?<b>这是它必须回答的问题。</b></div>
+  </section>
+
+  <!-- 05 人群 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">人群:五类人,五种「为什么买」</h2><span class="sec-en">Audience</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01</span><h3>一线中产妈妈</h3><p>28-40 岁,一二线,小红书/母婴群活跃。要安全、专业。</p><p><b>「贵点没关系,别让孩子摔。」</b></p></div>
+      <div class="card"><span class="tag">02</span><h3>高铁/机场商旅家庭</h3><p>30-45 岁,出差/旅行中看到广告。要眼熟、可信、顺手买。</p><p><b>候机、候车、旅途种草。</b></p></div>
+      <div class="card"><span class="tag">03</span><h3>祖辈送礼</h3><p>50-65 岁,给孙辈买鞋。要牌子响、拿得出手。</p><p><b>「贵的就是好的。」</b></p></div>
+      <div class="card"><span class="tag">04</span><h3>学步期刚需</h3><p>孩子 1-3 岁,第一次买「机能鞋」。要分龄、护足、防滑。</p><p><b>焦虑最高的时候。</b></p></div>
+      <div class="card"><span class="tag">05</span><h3>下沉「消费升级」</h3><p>三四线核心商圈的家庭。要和一线同款。</p><p><b>县城也有高端。</b></p></div>
+      <div class="card"><span class="tag">Insight</span><h3>共同点</h3><p>买泰兰尼斯的,不是「懂鞋的人」,是「怕孩子摔的人」。</p><p><b>它卖的是情绪,不是参数。</b></p></div>
+    </div>
+  </section>
+
+  <!-- 06 场景 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">场景:八个具体时刻</h2><span class="sec-en">Scenes</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">01</span><h3>高铁候车</h3><p>大屏广告,「稳稳鞋」反复出现。</p></div>
+      <div class="card"><span class="tag">02</span><h3>机场登机口</h3><p>100% 覆盖,商旅家庭必看。</p></div>
+      <div class="card"><span class="tag">03</span><h3>电梯里</h3><p>300 万部电梯,社区高频。</p></div>
+      <div class="card"><span class="tag">04</span><h3>商场童鞋区</h3><p>SKP/万象城,与奢侈品牌为邻。</p></div>
+      <div class="card"><span class="tag">05</span><h3>学步关键期</h3><p>孩子 1 岁,第一次买机能鞋。</p></div>
+      <div class="card"><span class="tag">06</span><h3>开学季</h3><p>小学生鞋,换季刚需。</p></div>
+      <div class="card"><span class="tag">07</span><h3>送礼</h3><p>祖辈给孙辈,「贵=心意」。</p></div>
+      <div class="card"><span class="tag">08</span><h3>电商大促</h3><p>双 11 / 超级品牌日,囤货。</p></div>
+    </div>
+    <p class="note">泰兰尼斯的广告,不是在「卖鞋」,是在「提醒焦虑」——每一次出行,都是一次提醒。</p>
+  </section>
+
+  <!-- 07 需求 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">需求:五层金字塔</h2><span class="sec-en">Needs</span></div>
+    <div class="pyr">
+      <div class="l1">合脚<span>能穿、舒服</span></div>
+      <div class="l2">功能<span>防滑 / 护足 / 分龄</span></div>
+      <div class="l3">信任<span>大品牌不会错</span></div>
+      <div class="l4">身份<span>我是「认真养娃」</span></div>
+      <div class="l5">本质:「我不会因为一双鞋,让孩子输」<span>安全感</span></div>
+    </div>
+    <div class="quote">童鞋的溢价,从来不是「材料成本」,是<b>「父母的情绪成本」</b>。</div>
+  </section>
+
+  <!-- 08 品牌文化 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">品牌文化:把「稳」做成一个符号</h2><span class="sec-en">Culture</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Meaning 01</span><h3>产品:稳</h3><p>鞋底稳、防滑、护足——「稳稳鞋」的物理承诺。</p></div>
+      <div class="card"><span class="tag">Meaning 02</span><h3>情绪:稳</h3><p>妈妈的安全感——从「稳步」到「稳稳」,一个字完成情感转换。</p></div>
+      <div class="card"><span class="tag">Meaning 03</span><h3>品牌:稳</h3><p>稳重的、可靠的、不会出错的——许昕代言,体育背书。</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card"><span class="tag">Marketing</span><h3>三板斧</h3><p>饱和投放(400 亿人次)+ 代言人(许昕)+ 场景绑定(学步/开学/送礼)。</p></div>
+      <div class="card"><span class="tag">Crisis</span><h3>鞋卡事件</h3><p>2026-05,广告宣传「用鞋卡送礼」被质疑「引导送礼、制造焦虑」,品牌全面下架鞋卡。</p></div>
+    </div>
+    <div class="quote">「稳」是它最好的品牌资产,也是它最容易被反噬的地方——<b>鞋不稳,品牌就不稳。</b></div>
+  </section>
+
+  <!-- 09 竞争 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">竞争:三类玩家,三种壁垒</h2><span class="sec-en">Competition</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>类型</th><th>代表</th><th>价格带</th><th>壁垒</th></tr></thead>
+        <tbody>
+          <tr><td>专业运动系</td><td>安踏儿童、李宁 YOUNG</td><td>100-600 元</td><td>运动科技 + 供应链</td></tr>
+          <tr><td>功能健康系</td><td>江博士、基诺浦</td><td>200-500 元</td><td>验脚服务 + 信任</td></tr>
+          <tr><td>高端品牌系</td><td class="hl">泰兰尼斯</td><td>200-1,939 元</td><td>心智 + 渠道 + 广告</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">它的对手不是「另一个童鞋品牌」,是<b>「信息对称」</b>——当家长越来越懂鞋,广告的溢价就会越来越薄。</div>
+  </section>
+
+  <!-- 10 风险 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">10</span><h2 class="sec-title">隐忧:六个可能死掉的地方</h2><span class="sec-en">Risks</span></div>
+    <div class="risk-row"><div class="i">01</div><div class="n">质量翻车</div><div class="d">抽检不合格、开胶断底——高端定位最怕这个。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">02</div><div class="n">溢价脱节</div><div class="d">1,000 元以上仅占 0.25%,高端故事难兑现。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">03</div><div class="n">营销依赖</div><div class="d">投放一停,增长就停。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">04</div><div class="n">技术短板</div><div class="d">90% 外观专利,难挡安踏的科技降维。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">05</div><div class="n">舆情</div><div class="d">鞋卡事件、育儿焦虑营销,易引发反感。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">06</div><div class="n">加盟管理</div><div class="d">1,000+ 店,加盟商质量参差。</div><div class="lv m">中</div></div>
+    <div class="quote">最危险的不是「卖不动」,是<b>「买过一次,不再买第二次」</b>——童鞋是复购生意,口碑比广告贵。</div>
+  </section>
+
+  <!-- JUDGMENTS -->
+  <section class="judgments">
+    <div class="jh"><h2>六个判断</h2><span>JUDGMENTS</span></div>
+    <div class="jgrid">
+      <div class="jitem"><div class="jn">01</div><div><h4>它是「广告公司」,顺便卖鞋</h4><p>30 亿 GMV 的背后,是 400 亿人次的曝光——增长曲线和投放曲线,几乎重合。</p></div></div>
+      <div class="jitem"><div class="jn">02</div><div><h4>高铁广告买的是「信任」,不是「流量」</h4><p>机场/高铁是国家基础设施,品牌放在这里,自带「正规、高端」的暗示。</p></div></div>
+      <div class="jitem"><div class="jn">03</div><div><h4>「高端」是心智,不是价格</h4><p>1,000 元以上只占 0.25%,主力仍在 100-300 元——消费者愿意多付一点,但没多付到它期望的程度。</p></div></div>
+      <div class="jitem"><div class="jn">04</div><div><h4>它的护城河,比想象中浅</h4><p>90% 外观专利、851 条投诉、多次抽检不合格——营销跑在产品前面,迟早要还。</p></div></div>
+      <div class="jitem"><div class="jn">05</div><div><h4>童鞋是「复购生意」</h4><p>第一次买靠广告,第二次买靠「孩子穿着舒服」——这是它最难补的课。</p></div></div>
+      <div class="jitem"><div class="jn">06</div><div><h4>终局:要么补产品,要么补服务</h4><p>安踏补技术,江博士补服务,泰兰尼斯必须补一样——否则「高端」只是商场里的一块广告牌。</p></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="src">
+      <span><b>北京商报/新华网 2026-05-19</b> · 30 亿 GMV、1,000+ 店、投放覆盖、价格、投诉、处罚</span>
+      <span><b>界面新闻 2026-06-09</b> · 儿童鞋市场 1,349.54 亿、竞争格局、电商结构、专利</span>
+      <span><b>新浪财经 2026-05-21</b> · 鞋卡送礼争议</span>
+      <span><b>黑猫投诉平台</b> · 851 条投诉</span>
+      <span><b>大兴机场/南京东路广告报价</b> · 380 万/周、52 万/周</span>
+      <span><b>泰兰尼斯官方旗舰店</b> · 稳稳鞋 Max 1,499、稳跑 Ultra 1,939</span>
+    </div>
+    配套长文:<a href="analysis.md">analysis.md</a> · 完整拆解(媒介 / 模式 / 产品 / 人群 / 场景 / 文化 / 竞争 / 判断)
+    <span style="margin-left:12px">系列:<a href="../README.md">180 个广告 / 产品拆解</a></span>
+    <div class="disc">30 亿为 2024 年 GMV(非营收);「400 亿人次曝光」为公司口径;电商结构为第三方单一平台样本;广告报价为刊例价。个人研究记录,不构成投资建议。</div>
+  </footer>
+
+</div>
+</body>
+</html>
