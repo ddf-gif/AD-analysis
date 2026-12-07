@@ -1,0 +1,496 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首形科技 · 给机器人一张「会表情的脸」 | 027</title>
+<style>
+  :root{
+    --bg:#F7F5F1;
+    --card:#FFFFFF;
+    --card2:#FBFAF7;
+    --ink:#1B2026;
+    --ink2:#565F6A;
+    --ink3:#8E97A1;
+    --line:#E6E2DA;
+    --line2:#D5CFC3;
+    --blue:#3B6FE0;
+    --blue-d:#274FA8;
+    --blue-soft:#E8EEFB;
+    --skin:#E9CBB9;
+    --warn:#C0553F;
+    --shadow:0 20px 40px -28px rgba(30,40,60,.4);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 10% 6%, rgba(59,111,224,.05), transparent 42%),
+      radial-gradient(circle at 88% 20%, rgba(233,203,185,.35), transparent 38%);
+  }
+  .page{max-width:1180px;margin:0 auto;padding:34px 40px 80px;}
+
+  .hud{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.18em;color:var(--ink3);
+    text-transform:uppercase;padding-bottom:13px;border-bottom:2px solid var(--ink);margin-bottom:40px;}
+  .hud .sp{flex:1;}
+  .hud b{color:var(--ink2);}
+  .hud .chip{background:var(--blue);color:#fff;padding:2px 8px;font-size:9.5px;border-radius:2px;letter-spacing:.1em;}
+
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center;padding-bottom:44px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;color:var(--blue);
+    font-weight:700;margin-bottom:18px;text-transform:uppercase;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--blue);display:block;}
+  h1{font-size:clamp(36px,4.4vw,56px);line-height:1.06;letter-spacing:-.04em;font-weight:900;margin-bottom:14px;}
+  h1 .mark{color:var(--blue);}
+  .kicker{font-size:11.5px;letter-spacing:.28em;color:var(--ink3);margin-bottom:16px;font-weight:700;}
+  .subtitle{font-size:clamp(21px,2.3vw,28px);line-height:1.5;font-weight:600;margin-bottom:18px;}
+  .subtitle em{font-style:normal;border-bottom:3px solid var(--blue-soft);padding-bottom:2px;}
+  .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:600px;}
+  .lede strong{color:var(--ink);font-weight:700;background:linear-gradient(transparent 62%, var(--blue-soft) 62%);}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-tags span{font-size:10.5px;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--line2);
+    border-radius:999px;padding:4px 11px;background:#fff;}
+
+  /* face */
+  .face-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:360px;}
+  .face{position:relative;width:310px;height:340px;}
+  .face svg{width:100%;height:100%;display:block;}
+  .ftag{position:absolute;background:#fff;border:1px solid var(--line2);border-radius:8px;padding:6px 10px;
+    font-size:10px;color:var(--ink2);line-height:1.3;box-shadow:var(--shadow);white-space:nowrap;}
+  .ftag b{display:block;font-size:13px;color:var(--ink);font-weight:800;}
+  .f1{top:10px;left:-8px;border-color:rgba(59,111,224,.35);}
+  .f2{top:120px;right:-24px;border-color:rgba(233,203,185,.9);}
+  .f3{bottom:12px;left:-14px;border-color:rgba(192,85,63,.3);}
+
+  .metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:60px;}
+  .metric{padding:20px 13px 18px;border-right:1px solid var(--line);}
+  .metric:last-child{border-right:none;}
+  .metric .v{font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .metric .v small{font-size:11px;font-weight:600;margin-left:1px;color:var(--ink2);}
+  .metric .v .bl{color:var(--blue);}
+  .metric .v .sk{color:#B07A5A;}
+  .metric .k{font-size:10.5px;color:var(--ink3);margin-top:6px;}
+
+  .sec{margin-bottom:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:22px;border-bottom:1px solid var(--line2);padding-bottom:10px;}
+  .sec-num{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#fff;background:var(--blue);border-radius:2px;padding:2px 7px;}
+  .sec-title{font-size:21px;font-weight:800;letter-spacing:-.01em;}
+  .sec-en{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-left:auto;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--blue);opacity:.7;}
+  .card .tag{display:inline-block;font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:9px;text-transform:uppercase;}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:7px;line-height:1.4;}
+  .card p{font-size:13px;line-height:1.8;color:var(--ink2);}
+  .card p + p{margin-top:7px;}
+
+  .quote{border-left:3px solid var(--blue);padding:3px 0 3px 15px;margin:18px 0;font-size:13.5px;color:var(--ink2);line-height:1.85;}
+  .quote b{color:var(--ink);}
+  .note{font-size:11.5px;color:var(--ink3);line-height:1.75;margin-top:10px;}
+  .warn{background:#FBEFEA;border:1px dashed rgba(192,85,63,.35);padding:12px 15px;font-size:12px;
+    color:#7A3A2A;line-height:1.75;margin-top:13px;border-radius:6px;}
+
+  .tbl-wrap{overflow-x:auto;}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tbl th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;text-transform:uppercase;
+    padding:9px 10px;border-bottom:2px solid var(--ink);white-space:nowrap;}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.6;}
+  .tbl td:first-child{color:var(--ink);font-weight:700;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl .hl{color:var(--blue);font-weight:800;}
+  .tbl .neg{color:var(--warn);font-weight:700;}
+
+  .tl{position:relative;padding-left:22px;}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line2);}
+  .tl-row{position:relative;display:grid;grid-template-columns:100px 1fr;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .tl-row:last-child{border-bottom:none;}
+  .tl-row::before{content:"";position:absolute;left:-21px;top:19px;width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:1.5px solid var(--line2);}
+  .tl-row.hot::before{background:var(--blue);border-color:var(--blue);}
+  .tl-row .y{font-size:11.5px;color:var(--ink3);font-weight:700;padding-top:2px;}
+  .tl-row .w{font-size:13.5px;line-height:1.7;}
+
+  .pyr{display:flex;flex-direction:column;gap:7px;align-items:center;margin:6px 0 8px;}
+  .pyr div{background:#fff;border:1px solid var(--line2);border-radius:4px;padding:10px 14px;text-align:center;
+    font-size:12.5px;font-weight:700;box-shadow:0 6px 14px -12px rgba(0,0,0,.2);}
+  .pyr div span{display:block;font-size:10px;font-weight:500;color:var(--ink3);margin-top:2px;}
+  .pyr div.l1{width:44%;}
+  .pyr div.l2{width:58%;}
+  .pyr div.l3{width:72%;}
+  .pyr div.l4{width:86%;}
+  .pyr div.l5{width:100%;background:var(--blue);border-color:var(--blue);color:#fff;}
+  .pyr div.l5 span{color:#C9D8F7;}
+
+  .econ{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:18px;font-family:"Consolas","Menlo",monospace;
+    font-size:12px;line-height:1.9;color:#48505A;overflow-x:auto;}
+  .econ .k{color:var(--blue);}
+  .econ .v{color:#2A6B4A;font-weight:700;}
+  .econ .c{color:#9AA2AC;}
+
+  .risk-row{display:grid;grid-template-columns:24px 116px 1fr 64px;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+  .risk-row:last-child{border-bottom:none;}
+  .risk-row .i{font-size:11px;color:var(--ink3);font-weight:700;}
+  .risk-row .n{font-size:13.5px;font-weight:800;}
+  .risk-row .d{font-size:12.5px;color:var(--ink2);line-height:1.65;}
+  .risk-row .lv{font-size:10px;letter-spacing:.1em;text-align:center;padding:3px 0;border:1px solid;border-radius:3px;}
+  .lv.h{color:#9E3A22;border-color:rgba(192,85,63,.45);background:rgba(192,85,63,.08);}
+  .lv.m{color:#2F5A9E;border-color:rgba(59,111,224,.35);background:rgba(59,111,224,.07);}
+
+  .judgments{background:var(--ink);color:#F4F1EB;border-radius:14px;padding:30px 28px;margin-bottom:52px;}
+  .jh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .jh h2{font-size:22px;font-weight:900;letter-spacing:-.02em;}
+  .jh span{font-size:10px;letter-spacing:.2em;color:#8C939C;margin-left:auto;}
+  .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;}
+  .jitem{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);}
+  .jitem .jn{font-size:11px;font-weight:900;color:#7FA3F0;padding-top:2px;}
+  .jitem h4{font-size:14px;font-weight:800;margin-bottom:3px;line-height:1.4;}
+  .jitem p{font-size:12px;color:#B8BFC8;line-height:1.7;}
+
+  .foot{border-top:2px solid var(--ink);padding-top:22px;font-size:11px;color:var(--ink3);line-height:1.9;}
+  .foot .src{display:grid;grid-template-columns:1fr 1fr;gap:1px 28px;margin-bottom:16px;}
+  .foot .src span{font-size:10.5px;}
+  .foot .src b{color:var(--ink2);}
+  .foot a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(59,111,224,.35);}
+  .foot .disc{margin-top:10px;font-size:10.5px;color:#9A9289;}
+
+  @media (max-width:980px){
+    .page{padding:24px 20px 60px;}
+    .hero{grid-template-columns:1fr;gap:28px;padding-bottom:30px;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(3,1fr);}
+    .metric:nth-child(3n){border-right:none;}
+    .metric:nth-child(-n+3){border-bottom:1px solid var(--line);}
+    .jgrid{grid-template-columns:1fr;}
+    .risk-row{grid-template-columns:22px 1fr 56px;gap:10px;}
+    .risk-row .d{grid-column:2 / span 2;font-size:12px;}
+    .tbl{min-width:560px;}
+    .sec-en{display:none;}
+    .face{width:270px;height:300px;}
+  }
+  @media (max-width:560px){
+    h1{font-size:32px;}
+    .metrics{grid-template-columns:1fr 1fr;}
+    .metric:nth-child(3n){border-right:1px solid var(--line);}
+    .metric:nth-child(2n){border-right:none;}
+    .metric:nth-child(-n+4){border-bottom:1px solid var(--line);}
+    .metric:nth-child(n+5){border-bottom:none;}
+    .hud .hide-s{display:none;}
+    .tbl-wrap{overflow-x:visible;}
+    .tbl{min-width:0;font-size:11px;}
+    .tbl th,.tbl td{padding:8px 6px;}
+    .judgments{padding:22px 18px;}
+    .face{width:240px;height:270px;}
+    .ftag{font-size:9px;padding:5px 8px;}
+    .ftag b{font-size:11px;}
+    .f1{left:0;} .f2{right:0;} .f3{left:0;}
+  }
+  @media print{
+    html,body{background:#fff !important;color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .page{max-width:100%;padding:0;}
+    .sec{margin-bottom:32px;}
+    .card,.judgments{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hud">
+    <span><b>AD ANALYSIS</b> / 027</span>
+    <span class="chip">AheadForm</span>
+    <span class="sp"></span>
+    <span>2026-12-07</span>
+    <span class="hide-s">· 仿生人形机器人</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">027 / 180 · 首形科技 AheadForm</div>
+      <div class="kicker">A FACE, NOT A WORKER</div>
+      <h1>给机器人<br>一张「<span class="mark">会表情</span>的脸」</h1>
+      <p class="subtitle">首形科技<br><em>别人拼下肢,它把赌注押在「一张脸」上</em></p>
+      <p class="lede">
+        2024 年 6 月成立,2026 年两轮数亿元融资;创始人胡宇航带着 <strong>《Science Robotics》</strong> 的论文和 90 万抖音粉丝,
+        把「情绪交互」做成了一个人形机器人品类。
+      </p>
+      <div class="hero-tags">
+        <span>A1 + A2 数亿元</span>
+        <span>Emo / Origin F1</span>
+        <span>顶刊 × 90 万粉</span>
+        <span>Q3 全球人形出货 1.6 万台</span>
+      </div>
+    </div>
+
+    <div class="face-wrap">
+      <div class="face">
+        <svg viewBox="0 0 310 340" aria-hidden="true">
+          <defs>
+            <radialGradient id="skin" cx="50%" cy="45%" r="60%">
+              <stop offset="0%" stop-color="#F3DDCE"/>
+              <stop offset="70%" stop-color="#E9CBB9"/>
+              <stop offset="100%" stop-color="#D9B49E"/>
+            </radialGradient>
+          </defs>
+          <path d="M155 28 C205 28 238 70 238 128 C238 196 206 258 155 288 C104 258 72 196 72 128 C72 70 105 28 155 28 Z"
+                fill="url(#skin)" stroke="#C9A18A" stroke-width="1.2" opacity=".95"/>
+          <g stroke="#3B6FE0" stroke-width=".8" opacity=".35" fill="none">
+            <path d="M90 120 L122 108 L155 118 L188 108 L220 120"/>
+            <path d="M122 108 L128 150 L155 162 L182 150 L188 108"/>
+            <path d="M128 150 L110 196 L126 240 L155 262 L184 240 L200 196 L182 150"/>
+            <path d="M155 162 L155 212"/>
+            <path d="M126 240 L155 232 L184 240"/>
+          </g>
+          <g fill="#3B6FE0" opacity=".8">
+            <circle cx="122" cy="108" r="2"/><circle cx="155" cy="118" r="2"/><circle cx="188" cy="108" r="2"/>
+            <circle cx="128" cy="150" r="2"/><circle cx="155" cy="162" r="2"/><circle cx="182" cy="150" r="2"/>
+            <circle cx="110" cy="196" r="2"/><circle cx="200" cy="196" r="2"/>
+            <circle cx="126" cy="240" r="2"/><circle cx="155" cy="262" r="2"/><circle cx="184" cy="240" r="2"/>
+            <circle cx="90" cy="120" r="2"/><circle cx="220" cy="120" r="2"/>
+          </g>
+          <g fill="#2A211C">
+            <ellipse cx="128" cy="150" rx="13" ry="7"/>
+            <ellipse cx="182" cy="150" rx="13" ry="7"/>
+          </g>
+          <g fill="#fff" opacity=".85">
+            <circle cx="131" cy="149" r="2.4"/><circle cx="185" cy="149" r="2.4"/>
+          </g>
+          <path d="M146 176 q9 -6 18 0" stroke="#B98F79" stroke-width="1.6" fill="none"/>
+          <path d="M138 214 q17 10 34 0" stroke="#B06A5C" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path d="M155 288 l-14 36 M155 288 l14 36" stroke="#C9A18A" stroke-width="1.2" opacity=".6"/>
+        </svg>
+      </div>
+      <div class="ftag f1"><b>2 轮</b>数亿元融资</div>
+      <div class="ftag f2"><b>90 万+</b>抖音粉丝</div>
+      <div class="ftag f3"><b>1.6 万台</b>Q3 全球人形出货</div>
+    </div>
+  </header>
+
+  <!-- METRICS -->
+  <section class="metrics">
+    <div class="metric"><div class="v"><span class="bl">2024</span><small>年</small></div><div class="k">成立(上海)</div></div>
+    <div class="metric"><div class="v"><span class="bl">2</span><small>轮</small></div><div class="k">A1 + A2,数亿元</div></div>
+    <div class="metric"><div class="v"><span class="sk">4</span><small>款</small></div><div class="k">Eva / Emo-0 / Emo / Origin F1</div></div>
+    <div class="metric"><div class="v"><span class="bl">90</span><small>万+</small></div><div class="k">创始人抖音粉丝</div></div>
+    <div class="metric"><div class="v"><span class="sk">212</span><small>万赞</small></div><div class="k">Emo 对视视频</div></div>
+    <div class="metric"><div class="v"><span class="bl">1.6</span><small>万台</small></div><div class="k">Q3 全球人形出货</div></div>
+  </section>
+
+  <!-- 01 它是什么 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">一家造「脸」的两年公司</h2><span class="sec-en">Company</span></div>
+    <div class="tl">
+      <div class="tl-row"><div class="y">2024-03</div><div class="w">胡宇航的人脸机器人研究登上《Science Robotics》(Eva)</div></div>
+      <div class="tl-row hot"><div class="y">2024-06</div><div class="w">首形科技在上海成立</div></div>
+      <div class="tl-row"><div class="y">2024-10</div><div class="w">天使轮:德迅投资、奇绩创坛、Taihill、<b>智元机器人</b></div></div>
+      <div class="tl-row"><div class="y">2025-02</div><div class="w">《Nature Machine Intelligence》;5 月《NPJ Robotics》</div></div>
+      <div class="tl-row"><div class="y">2025-05</div><div class="w">Emo 对视视频获 <b>212 万点赞</b>;6 月哥大毕业回国</div></div>
+      <div class="tl-row hot"><div class="y">2026-04</div><div class="w"><b>A1 轮数亿元</b>:华控基金 + 某互联网大厂领投</div></div>
+      <div class="tl-row hot"><div class="y">2026-07</div><div class="w"><b>A2 轮数亿元</b>:中信金石 + 吉利资本领投</div></div>
+      <div class="tl-row"><div class="y">2026 WAIC</div><div class="w">Origin F1 桌面级仿生交互平台展出</div></div>
+    </div>
+    <div class="quote">他不是「先创业再找技术」,是<b>「先发顶刊,再被资本和流量推着创业」</b>。</div>
+  </section>
+
+  <!-- 02 产品 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">产品:从 Eva 到 Origin F1</h2><span class="sec-en">Products</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">Eva</span><h3>研究原型</h3><p>蓝色面庞,登上《Science Robotics》,是「技术可信度」的起点。</p></div>
+      <div class="card"><span class="tag">Emo-0</span><h3>影视 / 展示</h3><p>紫色面庞,参演科幻电影《Post Human》。</p></div>
+      <div class="card"><span class="tag">Emo</span><h3>情感交互原型</h3><p>双目视觉、双耳麦克风、多模态「大脑」、情绪「小脑」。</p></div>
+      <div class="card"><span class="tag">Origin F1</span><h3>桌面级平台</h3><p>2026 WAIC 展出,面向产业客户、科研与消费品牌。</p></div>
+    </div>
+    <div class="grid-3" style="margin-top:15px">
+      <div class="card"><span class="tag">See</span><h3>看</h3><p>双目视觉,识别人脸与表情。</p></div>
+      <div class="card"><span class="tag">Hear</span><h3>听</h3><p>双耳麦克风,定位声源、理解语气。</p></div>
+      <div class="card"><span class="tag">Act</span><h3>演</h3><p>面部几十个自由度,做出「困了、为难、好奇」的微表情。</p></div>
+    </div>
+    <div class="quote">官方叙事:<b>「AI 要真正进入人类生活,必须拥有一张能表达情绪的脸。」</b></div>
+  </section>
+
+  <!-- 03 技术 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">技术:把「情绪」做成一个模型</h2><span class="sec-en">Tech</span></div>
+    <div class="grid-2">
+      <div class="card"><span class="tag">Layer 01</span><h3>情绪基座模型</h3><p>把语音、视觉、表情统一到「情绪」维度:识别情绪 → 生成表情 → 匹配语气。</p></div>
+      <div class="card"><span class="tag">Layer 02</span><h3>仿生面部部件</h3><p>硅胶皮肤、微型执行器、眼部机构——决定「像不像人」的物理基础。</p></div>
+      <div class="card"><span class="tag">Layer 03</span><h3>材料体系</h3><p>肤色、质感、温感:让「脸」在近距离也不露馅。</p></div>
+      <div class="card"><span class="tag">Layer 04</span><h3>多模态具身交互</h3><p>让「脸」和身体、环境协同——不是一张会动的面具,是一个在场的角色。</p></div>
+    </div>
+    <div class="warn"><b>难点:</b>仿生人脸是「非标品」——每一台都要调;皮肤会老化、执行器会磨损、表情要校准。<b>规模化交付,是它从实验室走向生意的关键一关。</b></div>
+  </section>
+
+  <!-- 04 商业模式 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">商业模式:卖「情绪在场感」</h2><span class="sec-en">Model</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>客户</th><th>场景</th><th>付费逻辑</th></tr></thead>
+        <tbody>
+          <tr><td>展馆 / 文旅</td><td>科技馆、主题公园、城市展厅</td><td>引流、话题、门票</td></tr>
+          <tr><td>商业品牌</td><td>门店迎宾、发布会、快闪</td><td>营销事件、曝光</td></tr>
+          <tr><td>科研 / 高校</td><td>人机交互、心理学研究</td><td>科研设备采购</td></tr>
+          <tr><td>医疗 / 康养</td><td>导诊、陪伴、情绪安抚</td><td>服务效率 + 体验</td></tr>
+          <tr><td>影视 / 内容</td><td>拍摄、IP 形象</td><td>定制道具 / 演员</td></tr>
+          <tr><td>消费级(早期)</td><td>桌面陪伴</td><td>情绪消费</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="econ" style="margin-top:15px">
+<div><span class="c">// 单位经济(推断)</span></div>
+<div><span class="k">收入</span>  整机销售 / 租赁驻场 / 定制 / IP 授权</div>
+<div><span class="k">成本</span>  硅胶皮肤 + 微型执行器 + 算力 + 人工调试 + 售后</div>
+<div><span class="k">毛利</span>  定制阶段高;量产取决于良率</div>
+<div><span class="c">// 未公开定价;行业同类仿生交互整机通常在数十万元级(推断)</span></div>
+    </div>
+    <div class="quote">人形机器人卖「劳动力」,仿生人脸卖<b>「在场感」</b>——前者按工时算账,后者按「被看见」算账。</div>
+  </section>
+
+  <!-- 05 市场 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">市场:人形机器人上量,服务场景先跑通</h2><span class="sec-en">Market</span></div>
+    <div class="grid-3" style="margin-bottom:15px">
+      <div class="card"><span class="tag">Q3 2026</span><div class="big" style="font-size:26px;font-weight:900;color:var(--blue)">1.6 万台+</div><p style="margin-top:6px">全球人形机器人出货(Counterpoint)。</p></div>
+      <div class="card"><span class="tag">2026 累计</span><div class="big" style="font-size:26px;font-weight:900;color:var(--blue)">3.8 万台+</div><p style="margin-top:6px">服务/导览贡献主要增量。</p></div>
+      <div class="card"><span class="tag">集中度</span><div class="big" style="font-size:26px;font-weight:900;color:var(--blue)">85%</div><p style="margin-top:6px">前五名厂商合计份额。</p></div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>厂商</th><th>份额</th><th>特点</th></tr></thead>
+        <tbody>
+          <tr><td>智元</td><td class="hl">28.8%</td><td>服务/导览;长隆部署约 1,000 台</td></tr>
+          <tr><td>宇树</td><td>26.1%</td><td>科研/教育,价格亲民</td></tr>
+          <tr><td>优必选</td><td class="hl">19.8%</td><td><b>新晋仿生系列</b>:前台/导览/展会</td></tr>
+          <tr><td>加速进化</td><td>5.3%</td><td>开发者/竞赛</td></tr>
+          <tr><td>银河通用</td><td>5.0%</td><td>零售/药房</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">赛道在涨,但<b>巨头已经用「仿生系列」卡住了同一个位置</b>——首形的窗口期,取决于它们有多快。</div>
+  </section>
+
+  <!-- 06 人群 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">人群:五类人,五种「为什么需要一张脸」</h2><span class="sec-en">Audience</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01</span><h3>展馆运营者</h3><p>要人流、话题、二次传播。</p><p><b>「一台会看人的机器人,比十块屏幕管用。」</b></p></div>
+      <div class="card"><span class="tag">02</span><h3>品牌市场部</h3><p>要发布会爆点、门店引流、社交传播。</p><p><b>快闪、联名、直播。</b></p></div>
+      <div class="card"><span class="tag">03</span><h3>科研人员</h3><p>要可编程的面部平台、情绪交互数据。</p><p><b>「它是我研究人机信任的实验设备。」</b></p></div>
+      <div class="card"><span class="tag">04</span><h3>康养 / 医疗机构</h3><p>要陪伴、安抚、导诊。</p><p><b>养老院、儿童医院、康复中心。</b></p></div>
+      <div class="card"><span class="tag">05</span><h3>内容创作者</h3><p>要新奇、出片、流量。</p><p><b>「和机器人对视的那一秒,我想发朋友圈。」</b></p></div>
+      <div class="card"><span class="tag">Insight</span><h3>共同点</h3><p>他们买的不是「机器人能干什么」,是「机器人看我的那一眼」。</p><p><b>情绪价值,是它的第一性。</b></p></div>
+    </div>
+  </section>
+
+  <!-- 07 场景 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">场景:八个具体时刻</h2><span class="sec-en">Scenes</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">01</span><h3>科技馆入口</h3><p>Emo 抬头看你,说「欢迎」。</p></div>
+      <div class="card"><span class="tag">02</span><h3>品牌发布会</h3><p>仿生人上台,和主持人对话。</p></div>
+      <div class="card"><span class="tag">03</span><h3>商场快闪</h3><p>围观、拍照、上热搜。</p></div>
+      <div class="card"><span class="tag">04</span><h3>医院导诊</h3><p>安抚紧张的孩子。</p></div>
+      <div class="card"><span class="tag">05</span><h3>养老院</h3><p>陪老人聊天、提醒吃药。</p></div>
+      <div class="card"><span class="tag">06</span><h3>影视片场</h3><p>演一个「不像人」的角色。</p></div>
+      <div class="card"><span class="tag">07</span><h3>直播间</h3><p>24 小时不出错的主播。</p></div>
+      <div class="card"><span class="tag">08</span><h3>桌面陪伴</h3><p>加班时问「你还不睡吗」。</p></div>
+    </div>
+    <p class="note">这些场景的共同点:都需要「被看见」的感觉——屏幕给不了,人脸可以。</p>
+  </section>
+
+  <!-- 08 需求 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">需求:五层金字塔</h2><span class="sec-en">Needs</span></div>
+    <div class="pyr">
+      <div class="l1">新奇<span>一张会动的脸</span></div>
+      <div class="l2">交互<span>能看、能听、能说</span></div>
+      <div class="l3">信任<span>像人,才可信</span></div>
+      <div class="l4">情绪<span>陪伴 / 安抚 / 好奇</span></div>
+      <div class="l5">本质:「它在看我,它在回应我」<span>被回应的感觉</span></div>
+    </div>
+    <div class="quote">人形机器人卖「劳动力」,仿生人脸卖<b>「在场感」</b>。</div>
+  </section>
+
+  <!-- 09 品牌 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">品牌文化:把「灵魂」做成叙事</h2><span class="sec-en">Culture</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Key 01</span><h3>顶刊</h3><p>Science Robotics / Nature Machine Intelligence——硬核背书,让「情绪」不只是营销词。</p></div>
+      <div class="card"><span class="tag">Key 02</span><h3>网红</h3><p>抖音 90 万粉,Emo 视频 212 万赞;粉丝自称「电子股东」。</p></div>
+      <div class="card"><span class="tag">Key 03</span><h3>电影感</h3><p>Emo-0 参演《Post Human》;品牌自带科幻气质。</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card"><span class="tag">Marketing</span><h3>创始人就是广告牌</h3><p>实验室日常、机器人对话、加班到凌晨;央视/中青报报道;WAIC 双展位真机互动。</p></div>
+      <div class="card"><span class="tag">Risk</span><h3>品牌的风险</h3><p>「像人」越成功,「恐怖谷」争议越大;「情绪经济」故事很美,但付费场景还很窄;创始人 IP 是资产,也是单点依赖。</p></div>
+    </div>
+    <div class="quote">它把「技术」讲成了「生命」——<b>这是最好的品牌叙事,也是最难交付的承诺。</b></div>
+  </section>
+
+  <!-- 10 竞争 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">10</span><h2 class="sec-title">竞争:仿生这条缝,正在被巨头挤进来</h2><span class="sec-en">Competition</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>玩家</th><th>方向</th><th>对首形的威胁</th></tr></thead>
+        <tbody>
+          <tr><td>优必选</td><td>仿生系列 U1:前台/导览/展会</td><td class="neg">最直接:有量产、有渠道、有客户</td></tr>
+          <tr><td>智元</td><td>服务/导览,出货第一</td><td>股东,也是生态竞争者</td></tr>
+          <tr><td>宇树</td><td>科研/教育,价格低</td><td>抢科研预算</td></tr>
+          <tr><td>傅利叶</td><td>康复/人形</td><td>医疗场景重叠</td></tr>
+          <tr><td>1X / Figure</td><td>家庭/通用人形</td><td>长期降维</td></tr>
+          <tr><td>日本/好莱坞仿生团队</td><td>影视/展览</td><td>高端定制市场</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">首形的窗口期,取决于两件事:<b>巨头的仿生系列有多快、仿生交互的「非标」能维持多久。</b></div>
+  </section>
+
+  <!-- 11 风险 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">11</span><h2 class="sec-title">隐忧:六个可能死掉的地方</h2><span class="sec-en">Risks</span></div>
+    <div class="risk-row"><div class="i">01</div><div class="n">商业化窄</div><div class="d">展馆/发布会是项目制,难成规模收入。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">02</div><div class="n">量产与良率</div><div class="d">仿生皮肤、执行器、校准,都是非标。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">03</div><div class="n">巨头挤压</div><div class="d">优必选仿生系列已量产,价格/渠道更强。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">04</div><div class="n">成本与维护</div><div class="d">单台成本高,售后复杂。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">05</div><div class="n">伦理与监管</div><div class="d">「太像人」引发恐怖谷、隐私、滥用争议。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">06</div><div class="n">单点依赖</div><div class="d">创始人 IP 与技术高度绑定。</div><div class="lv m">中</div></div>
+    <div class="quote">最危险的不是「技术不行」,是<b>「技术很好,但没人愿意为它持续付钱」</b>。</div>
+  </section>
+
+  <!-- JUDGMENTS -->
+  <section class="judgments">
+    <div class="jh"><h2>六个判断</h2><span>JUDGMENTS</span></div>
+    <div class="jgrid">
+      <div class="jitem"><div class="jn">01</div><div><h4>它不做「劳动力」,做「情绪」</h4><p>人形机器人替代工人,仿生人脸替代「前台/导览/陪伴」——两条完全不同的商业路径。</p></div></div>
+      <div class="jitem"><div class="jn">02</div><div><h4>核心资产是「人」,不是「机器」</h4><p>顶刊 + 90 万粉丝 + 央视报道——资本投的是胡宇航,以及他持续产出「爆款」的能力。</p></div></div>
+      <div class="jitem"><div class="jn">03</div><div><h4>服务/导览是第一个跑通的场景</h4><p>Counterpoint 数据已经证明,而优必选的仿生系列,正好卡在同一个位置。</p></div></div>
+      <div class="jitem"><div class="jn">04</div><div><h4>护城河是「非标」,也是「非标」困住了它</h4><p>仿生人脸每一台都要调——这既是巨头的规模劣势,也是首形的量产难题。</p></div></div>
+      <div class="jitem"><div class="jn">05</div><div><h4>「情绪经济」是真需求,付费方还没成熟</h4><p>展馆愿为「引流」付费,品牌愿为「话题」付费,但还没人愿为「陪伴」按月付费。</p></div></div>
+      <div class="jitem"><div class="jn">06</div><div><h4>终局:被收编,或成为「仿生界的波士顿动力」</h4><p>前者是大概率;后者需要它在「脸」这件事上,做到别人绕不过去。</p></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="src">
+      <span><b>澎湃新闻 2026-04-07</b> · A1 轮数亿元、投资方、成立时间、业务方向</span>
+      <span><b>创业邦/睿兽分析 2026-07-21</b> · A2 轮数亿元、中信金石/吉利领投、Origin F1</span>
+      <span><b>中国青年报/央视 2025-06-30</b> · 创始人背景、顶刊、Emo、抖音粉丝</span>
+      <span><b>Counterpoint Research(经 IT 之家)2026-12-04</b> · Q3 全球出货 1.6 万台、CR5、份额</span>
+      <span><b>首形科技公开信息</b> · 产品矩阵、技术方向</span>
+      <span><b>国务院/商务部政策文件</b> · 「人工智能+消费」、仿生陪伴机器人</span>
+    </div>
+    配套长文:<a href="analysis.md">analysis.md</a> · 完整拆解(产品 / 技术 / 模式 / 市场 / 人群 / 品牌 / 竞争 / 判断)
+    <span style="margin-left:12px">系列:<a href="../README.md">180 个广告 / 产品拆解</a></span>
+    <div class="disc">融资额为「数亿元」,公司未披露具体数字;出货量为 Counterpoint 追踪口径,不等于收入;「数十万元级」为同类推断,非官方报价。个人研究记录,不构成投资建议。</div>
+  </footer>
+
+</div>
+</body>
+</html>
