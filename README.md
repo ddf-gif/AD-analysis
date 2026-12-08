@@ -7,7 +7,7 @@
 
 ## 进度
 
-**27 / 180**
+**28 / 180**
 
 | # | 对象 | 赛道 | 日期 | 可视化 | 长文 |
 |:--:|---|---|---|:--:|:--:|
@@ -38,6 +38,7 @@
 | 025 | **可口可乐** | 全球饮料 / 特许经营 | 2026-12-05 | [HTML](025-coca-cola/index.html) · [预览图](025-coca-cola/preview.png) | [analysis.md](025-coca-cola/analysis.md) |
 | 026 | **泰兰尼斯** | 高端童鞋 / 品牌营销 | 2026-12-06 | [HTML](026-taranis/index.html) · [预览图](026-taranis/preview.png) | [analysis.md](026-taranis/analysis.md) |
 | 027 | **首形科技(仿生人形机器人)** | 机器人 / 情绪交互 | 2026-12-07 | [HTML](027-aheadform/index.html) · [预览图](027-aheadform/preview.png) | [analysis.md](027-aheadform/analysis.md) |
+| 028 | **跨境电商** | 出海 / 外贸新业态 | 2026-12-08 | [HTML](028-crossborder/index.html) · [预览图](028-crossborder/preview.png) | [analysis.md](028-crossborder/analysis.md) |
 
 ## 每篇包含什么
 

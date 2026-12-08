@@ -1,0 +1,480 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨境电商 · 免税红利结束后的「第二次创业」 | 028</title>
+<style>
+  :root{
+    --bg:#0A1016;
+    --card:#111A22;
+    --card2:#0D151C;
+    --line:#1F2C36;
+    --line2:#2C3D4A;
+    --ink:#EAF0F4;
+    --ink2:#A6B4C0;
+    --ink3:#6B7D8C;
+    --cyan:#4FD1C5;
+    --cyan-d:#2E9C93;
+    --orange:#E8703A;
+    --red:#D64545;
+    --shadow:0 24px 48px -30px rgba(0,0,0,.95);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 500px at 82% -8%, rgba(79,209,197,.08), transparent 60%),
+      radial-gradient(700px 420px at 2% 40%, rgba(232,112,58,.04), transparent 60%);
+  }
+  .page{max-width:1180px;margin:0 auto;padding:34px 40px 80px;}
+
+  .hud{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.18em;color:var(--ink3);
+    text-transform:uppercase;padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:40px;}
+  .hud .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);}
+  .hud .sp{flex:1;}
+  .hud b{color:var(--ink2);}
+
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding-bottom:44px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;color:var(--cyan);
+    font-weight:700;margin-bottom:18px;text-transform:uppercase;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--cyan);display:block;}
+  h1{font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.04em;font-weight:900;margin-bottom:14px;}
+  h1 .mark{color:var(--cyan);}
+  .kicker{font-size:11.5px;letter-spacing:.28em;color:var(--ink3);margin-bottom:16px;font-weight:700;}
+  .subtitle{font-size:clamp(20px,2.2vw,27px);line-height:1.5;font-weight:600;margin-bottom:18px;}
+  .subtitle em{font-style:normal;border-bottom:3px solid rgba(79,209,197,.3);padding-bottom:2px;}
+  .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:600px;}
+  .lede strong{color:var(--ink);font-weight:700;border-bottom:2px solid rgba(79,209,197,.45);}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-tags span{font-size:10.5px;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--line2);
+    border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.02);}
+
+  /* globe */
+  .globe-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:360px;}
+  .globe{position:relative;width:320px;height:320px;}
+  .globe svg{width:100%;height:100%;display:block;}
+  .gtag{position:absolute;background:rgba(10,16,22,.94);border:1px solid var(--line2);border-radius:8px;padding:6px 10px;
+    font-size:10px;color:var(--ink2);line-height:1.3;box-shadow:var(--shadow);white-space:nowrap;}
+  .gtag b{display:block;font-size:13px;color:var(--ink);font-weight:800;}
+  .g1{top:6px;left:-10px;border-color:rgba(79,209,197,.45);}
+  .g2{bottom:66px;right:-26px;border-color:rgba(232,112,58,.4);}
+  .g3{bottom:-6px;left:-6px;border-color:rgba(214,69,69,.35);}
+
+  .metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--cyan);border-bottom:1px solid var(--line);margin-bottom:60px;}
+  .metric{padding:20px 13px 18px;border-right:1px solid var(--line);}
+  .metric:last-child{border-right:none;}
+  .metric .v{font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .metric .v small{font-size:11px;font-weight:600;margin-left:1px;color:var(--ink2);}
+  .metric .v .cy{color:var(--cyan);}
+  .metric .v .or{color:var(--orange);}
+  .metric .k{font-size:10.5px;color:var(--ink3);margin-top:6px;}
+
+  .sec{margin-bottom:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:11px;}
+  .sec-num{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#08111A;background:var(--cyan);border-radius:3px;padding:2px 7px;}
+  .sec-title{font-size:21px;font-weight:800;letter-spacing:-.01em;}
+  .sec-en{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-left:auto;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--cyan),transparent 72%);opacity:.6;}
+  .card .tag{display:inline-block;font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:9px;text-transform:uppercase;}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:7px;line-height:1.4;}
+  .card p{font-size:13px;line-height:1.8;color:var(--ink2);}
+  .card p + p{margin-top:7px;}
+
+  .quote{border-left:2px solid var(--cyan);padding:3px 0 3px 15px;margin:18px 0;font-size:13.5px;color:var(--ink2);line-height:1.85;}
+  .quote b{color:var(--ink);}
+  .note{font-size:11.5px;color:var(--ink3);line-height:1.75;margin-top:10px;}
+  .warn{background:rgba(214,69,69,.09);border:1px solid rgba(214,69,69,.28);border-radius:8px;padding:12px 15px;
+    font-size:12px;color:#E8AFAF;line-height:1.75;margin-top:13px;}
+
+  .tbl-wrap{overflow-x:auto;}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tbl th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;text-transform:uppercase;
+    padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.6;}
+  .tbl td:first-child{color:var(--ink);font-weight:700;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl .hl{color:var(--cyan);font-weight:800;}
+  .tbl .or{color:var(--orange);font-weight:700;}
+  .tbl .neg{color:#E07979;font-weight:700;}
+
+  .tl{position:relative;padding-left:22px;}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line2);}
+  .tl-row{position:relative;display:grid;grid-template-columns:100px 1fr;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .tl-row:last-child{border-bottom:none;}
+  .tl-row::before{content:"";position:absolute;left:-21px;top:19px;width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:1.5px solid var(--line2);}
+  .tl-row.hot::before{background:var(--cyan);border-color:var(--cyan);}
+  .tl-row .y{font-size:11.5px;color:var(--ink3);font-weight:700;padding-top:2px;}
+  .tl-row .w{font-size:13.5px;line-height:1.7;}
+
+  .pyr{display:flex;flex-direction:column;gap:7px;align-items:center;margin:6px 0 8px;}
+  .pyr div{background:linear-gradient(180deg,rgba(79,209,197,.13),rgba(79,209,197,.04));
+    border:1px solid rgba(79,209,197,.3);border-radius:6px;padding:10px 14px;text-align:center;
+    font-size:12.5px;font-weight:700;}
+  .pyr div span{display:block;font-size:10px;font-weight:500;color:var(--ink3);margin-top:2px;}
+  .pyr div.l1{width:44%;}
+  .pyr div.l2{width:58%;}
+  .pyr div.l3{width:72%;}
+  .pyr div.l4{width:86%;}
+  .pyr div.l5{width:100%;background:linear-gradient(180deg,var(--cyan),var(--cyan-d));border-color:var(--cyan);color:#06171A;}
+  .pyr div.l5 span{color:#0C3A3A;font-weight:700;}
+
+  .econ{background:#0B131A;border:1px solid var(--line);border-radius:10px;padding:18px;font-family:"Consolas","Menlo",monospace;
+    font-size:12px;line-height:1.9;color:#D3E0E8;overflow-x:auto;}
+  .econ .k{color:var(--cyan);}
+  .econ .v{color:var(--orange);}
+  .econ .c{color:#5C6E7C;}
+
+  .risk-row{display:grid;grid-template-columns:24px 116px 1fr 64px;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+  .risk-row:last-child{border-bottom:none;}
+  .risk-row .i{font-size:11px;color:var(--ink3);font-weight:700;}
+  .risk-row .n{font-size:13.5px;font-weight:800;}
+  .risk-row .d{font-size:12.5px;color:var(--ink2);line-height:1.65;}
+  .risk-row .lv{font-size:10px;letter-spacing:.1em;text-align:center;padding:3px 0;border:1px solid;border-radius:3px;}
+  .lv.h{color:#F0A0A0;border-color:rgba(214,69,69,.45);background:rgba(214,69,69,.1);}
+  .lv.m{color:#9FE0DA;border-color:rgba(79,209,197,.4);background:rgba(79,209,197,.08);}
+
+  .judgments{background:linear-gradient(180deg,rgba(79,209,197,.07),rgba(79,209,197,.012));
+    border:1px solid rgba(79,209,197,.24);border-radius:14px;padding:30px 28px;margin-bottom:52px;}
+  .jh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .jh h2{font-size:22px;font-weight:900;letter-spacing:-.02em;}
+  .jh span{font-size:10px;letter-spacing:.2em;color:var(--ink3);margin-left:auto;}
+  .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;}
+  .jitem{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07);}
+  .jitem .jn{font-size:11px;font-weight:900;color:var(--cyan);padding-top:2px;}
+  .jitem h4{font-size:14px;font-weight:800;margin-bottom:3px;line-height:1.4;}
+  .jitem p{font-size:12px;color:var(--ink2);line-height:1.7;}
+
+  .foot{border-top:1px solid var(--line);padding-top:22px;font-size:11px;color:var(--ink3);line-height:1.9;}
+  .foot .src{display:grid;grid-template-columns:1fr 1fr;gap:1px 28px;margin-bottom:16px;}
+  .foot .src span{font-size:10.5px;}
+  .foot .src b{color:var(--ink2);}
+  .foot a{color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(79,209,197,.35);}
+  .foot .disc{margin-top:10px;font-size:10.5px;color:#4E606D;}
+
+  @media (max-width:980px){
+    .page{padding:24px 20px 60px;}
+    .hero{grid-template-columns:1fr;gap:28px;padding-bottom:30px;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(3,1fr);}
+    .metric:nth-child(3n){border-right:none;}
+    .metric:nth-child(-n+3){border-bottom:1px solid var(--line);}
+    .jgrid{grid-template-columns:1fr;}
+    .risk-row{grid-template-columns:22px 1fr 56px;gap:10px;}
+    .risk-row .d{grid-column:2 / span 2;font-size:12px;}
+    .tbl{min-width:560px;}
+    .sec-en{display:none;}
+    .globe{width:280px;height:280px;}
+  }
+  @media (max-width:560px){
+    h1{font-size:30px;}
+    .metrics{grid-template-columns:1fr 1fr;}
+    .metric:nth-child(3n){border-right:1px solid var(--line);}
+    .metric:nth-child(2n){border-right:none;}
+    .metric:nth-child(-n+4){border-bottom:1px solid var(--line);}
+    .metric:nth-child(n+5){border-bottom:none;}
+    .hud .hide-s{display:none;}
+    .tbl-wrap{overflow-x:visible;}
+    .tbl{min-width:0;font-size:11px;}
+    .tbl th,.tbl td{padding:8px 6px;}
+    .judgments{padding:22px 18px;}
+    .globe{width:240px;height:240px;}
+    .gtag{font-size:9px;padding:5px 8px;}
+    .gtag b{font-size:11px;}
+    .g1{left:0;} .g2{right:0;} .g3{left:0;}
+  }
+  @media print{
+    html,body{background:#fff !important;color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .page{max-width:100%;padding:0;}
+    .sec{margin-bottom:32px;}
+    .card,.judgments{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hud">
+    <span class="dot"></span>
+    <span><b>AD ANALYSIS</b> / 028</span>
+    <span class="sp"></span>
+    <span>2026-12-08</span>
+    <span class="hide-s">· 跨境电商</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">028 / 180 · 中国跨境电商</div>
+      <div class="kicker">THE END OF DUTY-FREE ARBITRAGE</div>
+      <h1>免税红利结束<br>后的「<span class="mark">第二次创业</span>」</h1>
+      <p class="subtitle">跨境电商<br><em>过去赚「免税 · 低价 · 流量」,<br>现在拼「海外仓 · 品牌 · 合规」</em></p>
+      <p class="lede">
+        2025 年进出口 <strong>2.84 万亿元</strong>,2026 上半年 <strong>1.45 万亿元</strong>——大盘还在涨,但美国取消 800 美元免税、欧盟 2026 年 7 月起每件 3 欧元,
+        <strong>直邮小包的套利空间,被一次性抹平</strong>。
+      </p>
+      <div class="hero-tags">
+        <span>165 个综试区</span>
+        <span>海外仓 2,500+</span>
+        <span>全托管 → 半托管</span>
+        <span>美欧免税收紧</span>
+      </div>
+    </div>
+
+    <div class="globe-wrap">
+      <div class="globe">
+        <svg viewBox="0 0 320 320" aria-hidden="true">
+          <defs>
+            <radialGradient id="g" cx="50%" cy="45%" r="60%">
+              <stop offset="0%" stop-color="#16323A"/>
+              <stop offset="70%" stop-color="#0E1E26"/>
+              <stop offset="100%" stop-color="#0A1016"/>
+            </radialGradient>
+          </defs>
+          <circle cx="160" cy="160" r="138" fill="url(#g)" stroke="#2C3D4A" stroke-width="1"/>
+          <g fill="none" stroke="#2C3D4A" stroke-width=".8" opacity=".9">
+            <ellipse cx="160" cy="160" rx="138" ry="52"/>
+            <ellipse cx="160" cy="160" rx="138" ry="98"/>
+            <ellipse cx="160" cy="160" rx="52" ry="138"/>
+            <ellipse cx="160" cy="160" rx="98" ry="138"/>
+            <line x1="22" y1="160" x2="298" y2="160"/>
+            <line x1="160" y1="22" x2="160" y2="298"/>
+          </g>
+          <g fill="none" stroke-linecap="round">
+            <path d="M118 138 Q170 78 232 96" stroke="#4FD1C5" stroke-width="1.6" opacity=".9"/>
+            <path d="M118 138 Q150 92 108 78" stroke="#4FD1C5" stroke-width="1.4" opacity=".55"/>
+            <path d="M118 138 Q168 196 214 214" stroke="#E8703A" stroke-width="1.4" opacity=".7"/>
+            <path d="M118 138 Q70 178 52 206" stroke="#4FD1C5" stroke-width="1.1" opacity=".4"/>
+          </g>
+          <g fill="#4FD1C5">
+            <circle cx="118" cy="138" r="4"/>
+            <circle cx="232" cy="96" r="3"/>
+            <circle cx="108" cy="78" r="2.5"/>
+            <circle cx="52" cy="206" r="2.5"/>
+          </g>
+          <circle cx="214" cy="214" r="3" fill="#E8703A"/>
+          <circle cx="118" cy="138" r="9" fill="none" stroke="#4FD1C5" stroke-width="1" opacity=".5"/>
+          <circle cx="118" cy="138" r="15" fill="none" stroke="#4FD1C5" stroke-width=".8" opacity=".25"/>
+        </svg>
+      </div>
+      <div class="gtag g1"><b>2.84 万亿</b>2025 进出口</div>
+      <div class="gtag g2"><b>3 欧元/件</b>欧盟小包税(2026.7)</div>
+      <div class="gtag g3"><b>8.4%</b>出口占货物出口</div>
+    </div>
+  </header>
+
+  <!-- METRICS -->
+  <section class="metrics">
+    <div class="metric"><div class="v"><span class="cy">2.84</span><small>万亿元</small></div><div class="k">2025 进出口(+4.8%)</div></div>
+    <div class="metric"><div class="v"><span class="cy">2.27</span><small>万亿元</small></div><div class="k">2025 出口(+5.4%)</div></div>
+    <div class="metric"><div class="v"><span class="cy">1.45</span><small>万亿元</small></div><div class="k">2026 H1(+5.8%)</div></div>
+    <div class="metric"><div class="v"><span class="or">165</span><small>个</small></div><div class="k">跨境电商综试区</div></div>
+    <div class="metric"><div class="v"><span class="or">2,500+</span><small>个</small></div><div class="k">海外仓(全部口径)</div></div>
+    <div class="metric"><div class="v"><span class="or">3</span><small>欧元/件</small></div><div class="k">欧盟过渡期小包税</div></div>
+  </section>
+
+  <!-- 01 规模 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">规模:2.84 万亿,增速换挡</h2><span class="sec-en">Scale</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>指标</th><th>2025</th><th>2026 H1</th></tr></thead>
+        <tbody>
+          <tr><td>跨境电商进出口</td><td class="hl">2.84 万亿元(+4.8%)</td><td class="hl">1.45 万亿元(+5.8%)</td></tr>
+          <tr><td>出口</td><td>2.27 万亿元(+5.4%)</td><td>1.16 万亿元(+6.3%)</td></tr>
+          <tr><td>进口</td><td>5,702 亿元(+2.7%)</td><td>2,918 亿元(+3.8%)</td></tr>
+          <tr><td>占货物贸易</td><td>6.2%</td><td>5.7%</td></tr>
+          <tr><td>出口占货物出口</td><td class="or">8.4%</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn"><b>口径提醒:</b>2026 年 1 月发布会披露的「2.75 万亿」是<b>初步统计</b>,11 月海关正式数据为 <b>2.84 万亿</b>——引用时注意版本。</div>
+    <div class="grid-4" style="margin-top:15px">
+      <div class="card"><span class="tag">Destinations</span><h3>美国第一</h3><p>其后为俄罗斯、德国、中国香港、英国。</p></div>
+      <div class="card"><span class="tag">Category</span><h3>服饰 21.8%</h3><p>数码 16.5%(+2.6pp)、家电 14.3%、家居 10.4%(-3.5pp)。</p></div>
+      <div class="card"><span class="tag">Source</span><h3>广东 51.1%</h3><p>浙江 16.8%、福建 8.1%;前五省市占 82.8%。</p></div>
+      <div class="card"><span class="tag">Import</span><h3>进口也在涨</h3><p>美国、澳大利亚、德国、新西兰、韩国。</p></div>
+    </div>
+  </section>
+
+  <!-- 02 政策 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">政策:从「试点」到「国家战略」</h2><span class="sec-en">Policy</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Zone</span><h3>165 个综试区</h3><p>2015 年杭州首个;2025 年 4 月第八批扩容 15 个,覆盖 31 省;贡献全国跨境电商 60%+ 进出口额。</p></div>
+      <div class="card"><span class="tag">Strategy</span><h3>「跨境电商 + 海外仓」</h3><p>2026 年政府工作报告首次列为独立重点任务。</p></div>
+      <div class="card"><span class="tag">Tax</span><h3>离境即退税</h3><p>海外仓出口「离境即退税、销售后再核算」,缩短退税周期。</p></div>
+      <div class="card"><span class="tag">Return</span><h3>退运免税</h3><p>出口退运商品税收优惠延续至 2027-12-31。</p></div>
+      <div class="card"><span class="tag">Codes</span><h3>四个监管代码</h3><p>9610 直邮、9710 B2B 直接出口、9810 海外仓、1210 保税。</p></div>
+      <div class="card"><span class="tag">Local</span><h3>地方行动计划</h3><p>江苏 2026-2028:200 个产业园、60 个产业带、200 个公共海外仓。</p></div>
+    </div>
+    <div class="quote">政策方向很明确:<b>把「小包直邮」引向「海外仓 + 品牌 + 合规」</b>。</div>
+  </section>
+
+  <!-- 03 外部冲击 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">外部冲击:免税时代结束</h2><span class="sec-en">Shock</span></div>
+    <div class="grid-2">
+      <div class="card"><span class="tag">US</span><h3>美国:800 美元免税取消</h3><p>2025 年起逐步取消 de minimis 并扩展至全球;依赖空运直邮的亚洲零售商,<b>平均硬成本上升 20%-30%</b>。</p><p>一件 100 美元 3C 配件,关税 + 处理费可能吞掉 15% 以上净利润。</p></div>
+      <div class="card"><span class="tag">EU</span><h3>欧盟:每件 3 欧元</h3><p>2026-07-01 取消 150 欧元以下关税豁免,过渡期每件征 <b>3 欧元</b>临时关税;2028-07-01 全面取消,推「Duty Buckets」五档税率。</p></div>
+    </div>
+    <div class="econ" style="margin-top:15px">
+<div><span class="c">// 直邮小包的账,变了</span></div>
+<div><span class="k">过去</span>  中国出厂价 → 直邮小包(免税) → 消费者</div>
+<div><span class="k">现在</span>  中国出厂价 → 直邮小包(关税+处理费) → 消费者</div>
+<div><span class="c">      or 中国出厂价 → 海外仓(批量清关) → 本地配送</span></div>
+<div style="margin-top:6px"><span class="v">谁离消费者越近,谁的成本越低。</span></div>
+    </div>
+    <div class="quote">这不是「加税」,是<b>商业模式的改写</b>——直邮的「免税套利」,被一次性抹平。</div>
+  </section>
+
+  <!-- 04 模式 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">模式:全托管退潮,半托管上位</h2><span class="sec-en">Model</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>模式</th><th>谁负责运营</th><th>谁负责物流</th><th>适合谁</th></tr></thead>
+        <tbody>
+          <tr><td>全托管</td><td>平台</td><td>平台</td><td>工厂型卖家,只供货</td></tr>
+          <tr><td class="hl">半托管</td><td>平台(流量/定价)</td><td>商家(海外仓履约)</td><td>有海外仓能力的卖家</td></tr>
+          <tr><td>海外托管 / 本地化</td><td>商家</td><td>商家</td><td>品牌型卖家</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">平台从「帮你卖」变成「让你自己卖」——<b>能力,重新回到商家身上。</b></div>
+    <div class="tbl-wrap" style="margin-top:6px">
+      <table class="tbl">
+        <thead><tr><th>平台</th><th>规模 / 特点</th></tr></thead>
+        <tbody>
+          <tr><td>Temu</td><td class="hl">全球 MAU 5.3 亿;2026 Q1 GMV 274.53 亿美元;美国约 220 亿美元</td></tr>
+          <tr><td>SHEIN</td><td>全球 MAU 4.4 亿;拉美、非洲快速渗透</td></tr>
+          <tr><td>TikTok Shop</td><td>美国 GMV 约 150 亿美元;内容驱动</td></tr>
+          <tr><td>Amazon</td><td>品牌化、FBA、合规门槛最高</td></tr>
+          <tr><td>AliExpress</td><td>海外托管 + 品牌出海</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 05 物流 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">物流与海外仓:新的基础设施</h2><span class="sec-en">Logistics</span></div>
+    <div class="grid-2">
+      <div class="card"><span class="tag">Caliber 01</span><h3>2,500+ 个</h3><p>我国海外仓总数(商务部知识库,2025-12)。</p></div>
+      <div class="card"><span class="tag">Caliber 02</span><h3>1,800+ 个 / 2,200 万㎡</h3><p>专注服务跨境电商的海外仓(学习时报);分布于美国、德国、越南、泰国等。</p></div>
+    </div>
+    <div class="warn"><b>别混用:</b>2,500 是「所有海外仓」,1,800 是「服务跨境电商的海外仓」——两个口径,两种含义。</div>
+    <div class="grid-4" style="margin-top:15px">
+      <div class="card"><span class="tag">Why 01</span><h3>批量清关</h3><p>摊薄关税与处理费。</p></div>
+      <div class="card"><span class="tag">Why 02</span><h3>本地发货</h3><p>时效从 15 天缩到 2-5 天。</p></div>
+      <div class="card"><span class="tag">Why 03</span><h3>本地退换</h3><p>退一单不再亏一单。</p></div>
+      <div class="card"><span class="tag">Why 04</span><h3>新业态</h3><p>「前展后仓」「展仓播一体」。</p></div>
+    </div>
+  </section>
+
+  <!-- 06 人群 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">人群:五类玩家,五种活法</h2><span class="sec-en">Players</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01</span><h3>工厂型卖家</h3><p>产业带工厂,有产能、没品牌。给平台供货 → 转型半托管/自建品牌。</p><p><b>「以前接单就行,现在要会算关税。」</b></p></div>
+      <div class="card"><span class="tag">02</span><h3>铺货型卖家</h3><p>多店铺、多 SKU、靠流量。被免税取消和平台合规挤压,加速出清。</p><p><b>「铺得越多,亏得越快。」</b></p></div>
+      <div class="card"><span class="tag">03</span><h3>品牌型卖家</h3><p>独立站/亚马逊品牌/TikTok 内容能力。本地化、海外仓、品牌溢价。</p><p><b>「关税是成本,品牌是护城河。」</b></p></div>
+      <div class="card"><span class="tag">04</span><h3>服务商</h3><p>海外仓、清关、物流、ERP、支付、代运营。</p><p><b>「淘金的人少了,卖铲子的人还在。」</b></p></div>
+      <div class="card"><span class="tag">05</span><h3>海外消费者</h3><p>价格敏感人群。免税取消后,低价小包涨价。</p><p><b>「便宜可以,但不能等 20 天。」</b></p></div>
+      <div class="card"><span class="tag">Insight</span><h3>共同点</h3><p>所有人都在回答同一个问题:免税没了,钱从哪来?</p><p><b>答案:效率、品牌、本地化。</b></p></div>
+    </div>
+  </section>
+
+  <!-- 07 场景 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">场景:八个具体时刻</h2><span class="sec-en">Scenes</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">01</span><h3>美国下单</h3><p>小包关税 + 处理费,结账价跳涨。</p></div>
+      <div class="card"><span class="tag">02</span><h3>欧盟 7 月 1 日</h3><p>每件 3 欧元,平台连夜改价。</p></div>
+      <div class="card"><span class="tag">03</span><h3>黑五 / 网一</h3><p>海外仓备货,尾程 2 天达。</p></div>
+      <div class="card"><span class="tag">04</span><h3>TikTok 直播</h3><p>内容驱动,冲动下单。</p></div>
+      <div class="card"><span class="tag">05</span><h3>工厂接单</h3><p>平台买手压价,利润薄如纸。</p></div>
+      <div class="card"><span class="tag">06</span><h3>海外仓爆仓</h3><p>旺季前 3 个月,舱位与库容抢破头。</p></div>
+      <div class="card"><span class="tag">07</span><h3>退货处理</h3><p>本地退换,不再「退一单亏一单」。</p></div>
+      <div class="card"><span class="tag">08</span><h3>合规稽查</h3><p>VAT、CE、FDA,一纸证书卡住一批货。</p></div>
+    </div>
+    <p class="note">跨境电商的日常,不是「卖货」,是「算账 + 合规 + 备货」。</p>
+  </section>
+
+  <!-- 08 需求 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">需求:五层金字塔</h2><span class="sec-en">Needs</span></div>
+    <div class="pyr">
+      <div class="l1">商品<span>有、能买</span></div>
+      <div class="l2">价格<span>比本地便宜</span></div>
+      <div class="l3">履约<span>快、稳、可退</span></div>
+      <div class="l4">品牌<span>溢价与复购</span></div>
+      <div class="l5">本质:用中国供应链效率,赚全球价差<span>全球化套利</span></div>
+    </div>
+    <div class="quote">免税红利消失后,「价差」还在,但<b>「套利」变成了「运营」</b>。</div>
+  </section>
+
+  <!-- 09 竞争 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">竞争:平台、产业带、国家</h2><span class="sec-en">Competition</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Platforms</span><h3>平台竞争</h3><p>Temu 低价、SHEIN 快时尚、TikTok 内容、Amazon 品牌、AliExpress 托管;焦点从「谁更便宜」转向「谁更本地化」。</p></div>
+      <div class="card"><span class="tag">Clusters</span><h3>产业带竞争</h3><p>广东 3C/服装、浙江小商品/家居、福建鞋服、江苏制造;「产业带 + 跨境电商 + 海外仓」成地方标配。</p></div>
+      <div class="card"><span class="tag">Nations</span><h3>国家竞争</h3><p>美国关税+审查、欧盟 VAT+安全+环保、东南亚/中东/拉美新增长极。</p></div>
+    </div>
+    <div class="quote">跨境电商的竞争,已经从「企业对企业」,变成<b>「生态对生态」</b>。</div>
+  </section>
+
+  <!-- 10 风险 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">10</span><h2 class="sec-title">隐忧:六个可能死掉的地方</h2><span class="sec-en">Risks</span></div>
+    <div class="risk-row"><div class="i">01</div><div class="n">关税与合规</div><div class="d">美欧免税取消,成本上升 20-30%。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">02</div><div class="n">平台依赖</div><div class="d">流量、规则、罚款,命脉在平台手里。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">03</div><div class="n">低价内卷</div><div class="d">全托管压价,利润薄如纸。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">04</div><div class="n">物流成本</div><div class="d">海外仓租金、尾程、退货。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">05</div><div class="n">汇率波动</div><div class="d">美元/欧元波动,直接吃利润。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">06</div><div class="n">地缘政治</div><div class="d">关税战、数据合规、平台禁令。</div><div class="lv h">高</div></div>
+    <div class="quote">最危险的不是「没订单」,是<b>「有订单,但不赚钱」</b>。</div>
+  </section>
+
+  <!-- JUDGMENTS -->
+  <section class="judgments">
+    <div class="jh"><h2>六个判断</h2><span>JUDGMENTS</span></div>
+    <div class="jgrid">
+      <div class="jitem"><div class="jn">01</div><div><h4>免税红利结束,是行业「第二次创业」</h4><p>第一次是把中国货搬上网,第二次是把中国货搬到离消费者最近的地方。</p></div></div>
+      <div class="jitem"><div class="jn">02</div><div><h4>增速换挡,但大盘不会掉</h4><p>2.84 万亿、8.4% 的出口占比——跨境电商已是中国外贸的基础设施。</p></div></div>
+      <div class="jitem"><div class="jn">03</div><div><h4>全托管退潮,能力回到商家</h4><p>平台不再兜底,「会备货、会算账、会做品牌」的卖家才能吃到下一波。</p></div></div>
+      <div class="jitem"><div class="jn">04</div><div><h4>海外仓是「新基建」,也是「新门槛」</h4><p>2,500 个海外仓、2,200 万㎡——谁离消费者近,谁的成本低。</p></div></div>
+      <div class="jitem"><div class="jn">05</div><div><h4>品牌化是唯一的「反内卷」解</h4><p>白牌拼价格,品牌拼溢价;关税越高,品牌越值钱。</p></div></div>
+      <div class="jitem"><div class="jn">06</div><div><h4>终局:从「跨境卖货」到「本地经营」</h4><p>未来的赢家,是「在本地有仓、有牌、有团队」的全球化公司。</p></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="src">
+      <span><b>海关总署 2026-11-10</b> · 2025 年 2.84 万亿、出口 2.27 万亿、品类/货源地</span>
+      <span><b>海关总署 2026-10-13</b> · 2026 H1 1.45 万亿、出口 1.16 万亿</span>
+      <span><b>新华社 2026-01-14</b> · 2025 初步统计 2.75 万亿</span>
+      <span><b>国务院 / 商务部</b> · 165 个综试区、离境即退税、退运免税至 2027</span>
+      <span><b>国际商报 2026-07-21</b> · 欧盟 3 欧元/件、2028 全面取消</span>
+      <span><b>对外经贸大学 2026-09</b> · 美国 de minimis 取消、成本 +20-30%</span>
+      <span><b>学习时报 / 商务部知识库</b> · 海外仓 2,500 vs 1,800(口径不同)</span>
+      <span><b>天逸集团 / 公开数据</b> · Temu 5.3 亿 MAU、SHEIN 4.4 亿</span>
+    </div>
+    配套长文:<a href="analysis.md">analysis.md</a> · 完整拆解(规模 / 政策 / 冲击 / 模式 / 物流 / 人群 / 风险 / 判断)
+    <span style="margin-left:12px">系列:<a href="../README.md">180 个广告 / 产品拆解</a></span>
+    <div class="disc">2025 年数据有「2.75 万亿(初步)」与「2.84 万亿(最终)」两个版本;海外仓有「2,500 个(全部)」与「1,800 个(服务跨境电商)」两个口径;平台数据为第三方监测。个人研究记录,不构成投资建议。</div>
+  </footer>
+
+</div>
+</body>
+</html>
