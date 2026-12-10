@@ -7,7 +7,7 @@
 
 ## 进度
 
-**29 / 180**
+**30 / 180**
 
 | # | 对象 | 赛道 | 日期 | 可视化 | 长文 |
 |:--:|---|---|---|:--:|:--:|
@@ -40,6 +40,7 @@
 | 027 | **首形科技(仿生人形机器人)** | 机器人 / 情绪交互 | 2026-12-07 | [HTML](027-aheadform/index.html) · [预览图](027-aheadform/preview.png) | [analysis.md](027-aheadform/analysis.md) |
 | 028 | **跨境电商** | 出海 / 外贸新业态 | 2026-12-08 | [HTML](028-crossborder/index.html) · [预览图](028-crossborder/preview.png) | [analysis.md](028-crossborder/analysis.md) |
 | 029 | **可灵 AI** | AI 视频 / 生成式内容 | 2026-12-09 | [HTML](029-kling/index.html) · [预览图](029-kling/preview.png) | [analysis.md](029-kling/analysis.md) |
+| 030 | **安克创新** | 消费电子出海 / 品牌矩阵 | 2026-12-10 | [HTML](030-anker/index.html) · [预览图](030-anker/preview.png) | [analysis.md](030-anker/analysis.md) |
 
 ## 每篇包含什么
 

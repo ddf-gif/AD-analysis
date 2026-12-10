@@ -1,0 +1,470 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安克创新 · 在「浅海」里做到全球第一 | 030</title>
+<style>
+  :root{
+    --bg:#0A0C10;
+    --card:#12161D;
+    --card2:#0E1218;
+    --line:#202834;
+    --line2:#2E3A4A;
+    --ink:#EEF2F7;
+    --ink2:#A7B2C0;
+    --ink3:#6B7787;
+    --blue:#1F8FFF;
+    --blue-d:#1263BF;
+    --mint:#6EE7C8;
+    --coral:#FF5A4E;
+    --shadow:0 24px 48px -30px rgba(0,0,0,.95);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 500px at 84% -8%, rgba(31,143,255,.10), transparent 60%),
+      radial-gradient(700px 420px at 2% 45%, rgba(110,231,200,.05), transparent 60%);
+  }
+  .page{max-width:1180px;margin:0 auto;padding:34px 40px 80px;}
+
+  .hud{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.18em;color:var(--ink3);
+    text-transform:uppercase;padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:40px;}
+  .hud .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue);}
+  .hud .sp{flex:1;}
+  .hud b{color:var(--ink2);}
+
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding-bottom:44px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;color:var(--blue);
+    font-weight:700;margin-bottom:18px;text-transform:uppercase;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--blue);display:block;}
+  h1{font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.04em;font-weight:900;margin-bottom:14px;}
+  h1 .mark{color:var(--blue);}
+  .kicker{font-size:11.5px;letter-spacing:.28em;color:var(--ink3);margin-bottom:16px;font-weight:700;}
+  .subtitle{font-size:clamp(20px,2.2vw,27px);line-height:1.5;font-weight:600;margin-bottom:18px;}
+  .subtitle em{font-style:normal;border-bottom:3px solid rgba(31,143,255,.35);padding-bottom:2px;}
+  .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:600px;}
+  .lede strong{color:var(--ink);font-weight:700;border-bottom:2px solid rgba(31,143,255,.45);}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-tags span{font-size:10.5px;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--line2);
+    border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.02);}
+
+  /* donut */
+  .donut-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:360px;}
+  .donut{position:relative;width:310px;height:310px;}
+  .donut svg{width:100%;height:100%;display:block;transform:rotate(-90deg);}
+  .dc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;}
+  .dc b{display:block;font-size:34px;font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--ink);}
+  .dc span{display:block;font-size:9px;letter-spacing:.2em;color:var(--ink3);margin-top:6px;}
+  .dtag{position:absolute;background:rgba(10,12,16,.94);border:1px solid var(--line2);border-radius:8px;padding:6px 10px;
+    font-size:10px;color:var(--ink2);line-height:1.3;box-shadow:var(--shadow);white-space:nowrap;}
+  .dtag b{display:block;font-size:13px;color:var(--ink);font-weight:800;}
+  .d1{top:2px;left:-14px;border-color:rgba(31,143,255,.45);}
+  .d2{bottom:64px;right:-24px;border-color:rgba(110,231,200,.4);}
+  .d3{bottom:-6px;left:-2px;border-color:rgba(255,90,78,.35);}
+  .legend{position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);display:flex;gap:14px;
+    font-size:9.5px;color:var(--ink3);white-space:nowrap;}
+  .legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:1px;}
+
+  .metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--blue);border-bottom:1px solid var(--line);margin-bottom:60px;}
+  .metric{padding:20px 13px 18px;border-right:1px solid var(--line);}
+  .metric:last-child{border-right:none;}
+  .metric .v{font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .metric .v small{font-size:11px;font-weight:600;margin-left:1px;color:var(--ink2);}
+  .metric .v .bl{color:var(--blue);}
+  .metric .v .mt{color:var(--mint);}
+  .metric .k{font-size:10.5px;color:var(--ink3);margin-top:6px;}
+
+  .sec{margin-bottom:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:11px;}
+  .sec-num{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#06090D;background:var(--blue);border-radius:3px;padding:2px 7px;}
+  .sec-title{font-size:21px;font-weight:800;letter-spacing:-.01em;}
+  .sec-en{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-left:auto;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--blue),transparent 72%);opacity:.6;}
+  .card .tag{display:inline-block;font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:9px;text-transform:uppercase;}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:7px;line-height:1.4;}
+  .card p{font-size:13px;line-height:1.8;color:var(--ink2);}
+  .card p + p{margin-top:7px;}
+
+  .quote{border-left:2px solid var(--blue);padding:3px 0 3px 15px;margin:18px 0;font-size:13.5px;color:var(--ink2);line-height:1.85;}
+  .quote b{color:var(--ink);}
+  .note{font-size:11.5px;color:var(--ink3);line-height:1.75;margin-top:10px;}
+  .warn{background:rgba(255,90,78,.09);border:1px solid rgba(255,90,78,.28);border-radius:8px;padding:12px 15px;
+    font-size:12px;color:#F0B4AC;line-height:1.75;margin-top:13px;}
+
+  .tbl-wrap{overflow-x:auto;}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tbl th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;text-transform:uppercase;
+    padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.6;}
+  .tbl td:first-child{color:var(--ink);font-weight:700;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl .hl{color:var(--blue);font-weight:800;}
+  .tbl .mt{color:var(--mint);font-weight:700;}
+  .tbl .neg{color:#E0796F;font-weight:700;}
+
+  .tl{position:relative;padding-left:22px;}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line2);}
+  .tl-row{position:relative;display:grid;grid-template-columns:96px 1fr;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .tl-row:last-child{border-bottom:none;}
+  .tl-row::before{content:"";position:absolute;left:-21px;top:19px;width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:1.5px solid var(--line2);}
+  .tl-row.hot::before{background:var(--blue);border-color:var(--blue);}
+  .tl-row .y{font-size:11.5px;color:var(--ink3);font-weight:700;padding-top:2px;}
+  .tl-row .w{font-size:13.5px;line-height:1.7;}
+
+  .pyr{display:flex;flex-direction:column;gap:7px;align-items:center;margin:6px 0 8px;}
+  .pyr div{background:linear-gradient(180deg,rgba(31,143,255,.13),rgba(31,143,255,.04));
+    border:1px solid rgba(31,143,255,.3);border-radius:6px;padding:10px 14px;text-align:center;
+    font-size:12.5px;font-weight:700;}
+  .pyr div span{display:block;font-size:10px;font-weight:500;color:var(--ink3);margin-top:2px;}
+  .pyr div.l1{width:44%;}
+  .pyr div.l2{width:58%;}
+  .pyr div.l3{width:72%;}
+  .pyr div.l4{width:86%;}
+  .pyr div.l5{width:100%;background:linear-gradient(180deg,var(--blue),var(--blue-d));border-color:var(--blue);color:#fff;}
+  .pyr div.l5 span{color:#C9E0FF;}
+
+  .econ{background:#0D1117;border:1px solid var(--line);border-radius:10px;padding:18px;font-family:"Consolas","Menlo",monospace;
+    font-size:12px;line-height:1.9;color:#D4DEE9;overflow-x:auto;}
+  .econ .k{color:var(--blue);}
+  .econ .v{color:var(--mint);}
+  .econ .c{color:#5C6B7C;}
+
+  .risk-row{display:grid;grid-template-columns:24px 116px 1fr 64px;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+  .risk-row:last-child{border-bottom:none;}
+  .risk-row .i{font-size:11px;color:var(--ink3);font-weight:700;}
+  .risk-row .n{font-size:13.5px;font-weight:800;}
+  .risk-row .d{font-size:12.5px;color:var(--ink2);line-height:1.65;}
+  .risk-row .lv{font-size:10px;letter-spacing:.1em;text-align:center;padding:3px 0;border:1px solid;border-radius:3px;}
+  .lv.h{color:#F0A79D;border-color:rgba(255,90,78,.45);background:rgba(255,90,78,.1);}
+  .lv.m{color:#9FE0D0;border-color:rgba(110,231,200,.4);background:rgba(110,231,200,.08);}
+
+  .judgments{background:linear-gradient(180deg,rgba(31,143,255,.08),rgba(31,143,255,.012));
+    border:1px solid rgba(31,143,255,.24);border-radius:14px;padding:30px 28px;margin-bottom:52px;}
+  .jh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .jh h2{font-size:22px;font-weight:900;letter-spacing:-.02em;}
+  .jh span{font-size:10px;letter-spacing:.2em;color:var(--ink3);margin-left:auto;}
+  .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;}
+  .jitem{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07);}
+  .jitem .jn{font-size:11px;font-weight:900;color:var(--blue);padding-top:2px;}
+  .jitem h4{font-size:14px;font-weight:800;margin-bottom:3px;line-height:1.4;}
+  .jitem p{font-size:12px;color:var(--ink2);line-height:1.7;}
+
+  .foot{border-top:1px solid var(--line);padding-top:22px;font-size:11px;color:var(--ink3);line-height:1.9;}
+  .foot .src{display:grid;grid-template-columns:1fr 1fr;gap:1px 28px;margin-bottom:16px;}
+  .foot .src span{font-size:10.5px;}
+  .foot .src b{color:var(--ink2);}
+  .foot a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(31,143,255,.35);}
+  .foot .disc{margin-top:10px;font-size:10.5px;color:#4F5C6B;}
+
+  @media (max-width:980px){
+    .page{padding:24px 20px 60px;}
+    .hero{grid-template-columns:1fr;gap:28px;padding-bottom:30px;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(3,1fr);}
+    .metric:nth-child(3n){border-right:none;}
+    .metric:nth-child(-n+3){border-bottom:1px solid var(--line);}
+    .jgrid{grid-template-columns:1fr;}
+    .risk-row{grid-template-columns:22px 1fr 56px;gap:10px;}
+    .risk-row .d{grid-column:2 / span 2;font-size:12px;}
+    .tbl{min-width:560px;}
+    .sec-en{display:none;}
+    .donut{width:280px;height:280px;}
+  }
+  @media (max-width:560px){
+    h1{font-size:31px;}
+    .metrics{grid-template-columns:1fr 1fr;}
+    .metric:nth-child(3n){border-right:1px solid var(--line);}
+    .metric:nth-child(2n){border-right:none;}
+    .metric:nth-child(-n+4){border-bottom:1px solid var(--line);}
+    .metric:nth-child(n+5){border-bottom:none;}
+    .hud .hide-s{display:none;}
+    .tbl-wrap{overflow-x:visible;}
+    .tbl{min-width:0;font-size:11px;}
+    .tbl th,.tbl td{padding:8px 6px;}
+    .judgments{padding:22px 18px;}
+    .donut{width:240px;height:240px;}
+    .dtag{font-size:9px;padding:5px 8px;}
+    .dtag b{font-size:11px;}
+    .d1{left:0;} .d2{right:0;} .d3{left:0;}
+    .legend{display:none;}
+  }
+  @media print{
+    html,body{background:#fff !important;color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .page{max-width:100%;padding:0;}
+    .sec{margin-bottom:32px;}
+    .card,.judgments{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hud">
+    <span class="dot"></span>
+    <span><b>AD ANALYSIS</b> / 030</span>
+    <span class="sp"></span>
+    <span>2026-12-10</span>
+    <span class="hide-s">· 消费电子出海</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">030 / 180 · 安克创新 Anker</div>
+      <div class="kicker">FIRST IN EVERY SHALLOW SEA</div>
+      <h1>在「<span class="mark">浅海</span>」里<br>做到全球第一</h1>
+      <p class="subtitle">安克创新<br><em>不赌深海,只做浅海——<br>用同一套方法,反复做第一</em></p>
+      <p class="lede">
+        2025 年营收 <strong>305 亿元</strong>,充电储能只占 <strong>50.47%</strong>;智能创新、智能影音已经长成第二、第三曲线。
+        2026 上半年营收 166 亿(+29%),毛利率 <strong>49.82%</strong>,研发投入占营收 11.26%。
+      </p>
+      <div class="hero-tags">
+        <span>305 亿营收</span>
+        <span>49.8% 毛利率</span>
+        <span>A+H 两地上市</span>
+        <span>6 大品牌</span>
+      </div>
+    </div>
+
+    <div class="donut-wrap">
+      <div class="donut">
+        <svg viewBox="0 0 310 310" aria-hidden="true">
+          <circle cx="155" cy="155" r="112" fill="none" stroke="#1A2230" stroke-width="26"/>
+          <!-- 50.47% -->
+          <circle cx="155" cy="155" r="112" fill="none" stroke="#1F8FFF" stroke-width="26"
+                  stroke-dasharray="355.2 348.6" stroke-dashoffset="0"/>
+          <!-- 27.1% -->
+          <circle cx="155" cy="155" r="112" fill="none" stroke="#6EE7C8" stroke-width="26"
+                  stroke-dasharray="190.7 513.1" stroke-dashoffset="-355.2"/>
+          <!-- 22.39% -->
+          <circle cx="155" cy="155" r="112" fill="none" stroke="#FF5A4E" stroke-width="26"
+                  stroke-dasharray="157.6 546.2" stroke-dashoffset="-545.9"/>
+          <circle cx="155" cy="155" r="86" fill="none" stroke="#263140" stroke-width="1"/>
+        </svg>
+        <div class="dc"><b>305亿</b><span>2025 营收</span></div>
+      </div>
+      <div class="dtag d1"><b>50.47%</b>充电储能</div>
+      <div class="dtag d2"><b>27.1%</b>智能创新</div>
+      <div class="dtag d3"><b>22.39%</b>智能影音</div>
+      <div class="legend">
+        <span><i style="background:#1F8FFF"></i>充电储能</span>
+        <span><i style="background:#6EE7C8"></i>智能创新</span>
+        <span><i style="background:#FF5A4E"></i>智能影音</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- METRICS -->
+  <section class="metrics">
+    <div class="metric"><div class="v"><span class="bl">305.1</span><small>亿元</small></div><div class="k">2025 营收(+23.5%)</div></div>
+    <div class="metric"><div class="v"><span class="bl">25.45</span><small>亿元</small></div><div class="k">2025 归母净利(+20.4%)</div></div>
+    <div class="metric"><div class="v"><span class="mt">49.82</span><small>%</small></div><div class="k">2026H1 毛利率(+5.09pp)</div></div>
+    <div class="metric"><div class="v"><span class="mt">11.26</span><small>%</small></div><div class="k">研发投入占营收</div></div>
+    <div class="metric"><div class="v"><span class="bl">261.4</span><small>亿元</small></div><div class="k">2026 前三季度(+24.4%)</div></div>
+    <div class="metric"><div class="v"><span class="bl">0668</span><small>.HK</small></div><div class="k">港股代码</div></div>
+  </section>
+
+  <!-- 01 它是什么 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">从「充电宝」到「品类矩阵」</h2><span class="sec-en">Timeline</span></div>
+    <div class="tl">
+      <div class="tl-row"><div class="y">2011</div><div class="w">阳萌(前 Google 工程师)在长沙创立安克</div></div>
+      <div class="tl-row"><div class="y">2012</div><div class="w">靠笔记本电池、充电宝切入亚马逊</div></div>
+      <div class="tl-row"><div class="y">2016</div><div class="w">进入智能家居(eufy)、音频(soundcore)</div></div>
+      <div class="tl-row"><div class="y">2020-08</div><div class="w">深交所创业板上市(300866)</div></div>
+      <div class="tl-row"><div class="y">2022-2025</div><div class="w">储能(Anker SOLIX)、安防、清洁、3D 打印</div></div>
+      <div class="tl-row hot"><div class="y">2026-07</div><div class="w"><b>港交所主板挂牌(0668.HK)</b>,完成 A+H</div></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:15px">
+      <table class="tbl">
+        <thead><tr><th>业务(2025)</th><th>收入</th><th>同比</th><th>占比</th></tr></thead>
+        <tbody>
+          <tr><td>充电储能</td><td class="hl">154.02 亿元</td><td>+21.59%</td><td>50.47%</td></tr>
+          <tr><td>智能创新</td><td class="mt">82.71 亿元</td><td>+30.53%</td><td>27.1%</td></tr>
+          <tr><td>智能影音</td><td>68.33 亿元</td><td>+20.05%</td><td>22.39%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">一个安克,拆成六个品牌,<b>每个品牌只打一个「浅海」</b>。</div>
+    <div class="grid-4" style="margin-top:6px">
+      <div class="card"><span class="tag">Anker</span><h3>充电 / 储能</h3><p>GaN 快充、充电宝、SOLIX 户用储能。</p></div>
+      <div class="card"><span class="tag">eufy</span><h3>安防 / 清洁</h3><p>摄像头、门铃、扫地机器人、3D 打印。</p></div>
+      <div class="card"><span class="tag">soundcore</span><h3>音频</h3><p>耳机、音箱,性价比挑战索尼/Bose。</p></div>
+      <div class="card"><span class="tag">Nebula</span><h3>投影</h3><p>便携投影,家庭影院场景。</p></div>
+    </div>
+  </section>
+
+  <!-- 02 战略 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">战略:浅海战略</h2><span class="sec-en">Strategy</span></div>
+    <div class="grid-2">
+      <div class="card"><span class="tag">Deep Sea</span><h3>深海:巨头林立</h3><p>手机、汽车、电脑——资本密集、赢家通吃,新玩家很难切入。</p></div>
+      <div class="card"><span class="tag">Shallow Sea</span><h3>浅海:足够深的小市场</h3><p>充电、储能、安防、清洁、投影——市场不大,但足够深,<b>能容下一个「全球第一」</b>。</p></div>
+    </div>
+    <div class="grid-3" style="margin-top:14px">
+      <div class="card"><span class="tag">Rule 01</span><h3>只做第一</h3><p>每个品类目标都是「全球前三/第一」,否则不做。</p></div>
+      <div class="card"><span class="tag">Rule 02</span><h3>研发先行</h3><p>2026H1 研发 18.69 亿元,占营收 11.26%。</p></div>
+      <div class="card"><span class="tag">Rule 03</span><h3>品牌复用</h3><p>一套「研发 + 供应链 + 渠道」,复制到新品类。</p></div>
+    </div>
+    <div class="quote">浅海战略的本质,是<b>「用做第一的方法,反复做第一」</b>。</div>
+  </section>
+
+  <!-- 03 财务 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">财务:305 亿营收,49.8% 毛利率</h2><span class="sec-en">Financials</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>指标</th><th>2025</th><th>2026 H1</th><th>2026 1-9 月</th></tr></thead>
+        <tbody>
+          <tr><td>营收</td><td class="hl">305.14 亿(+23.49%)</td><td>166.05 亿(+29.05%)</td><td class="hl">261.40 亿(+24.36%)</td></tr>
+          <tr><td>归母净利</td><td>25.45 亿(+20.37%)</td><td>17.02 亿(+45.86%)</td><td>22.61 亿(+16.97%)</td></tr>
+          <tr><td>扣非净利</td><td>—</td><td>—</td><td class="mt">22.79 亿(+53.72%)</td></tr>
+          <tr><td>毛利率</td><td>—</td><td class="mt">49.82%(+5.09pp)</td><td>—</td></tr>
+          <tr><td>研发投入</td><td>—</td><td>18.69 亿(占 11.26%)</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote"><b>归母增速(+16.97%)低于扣非(+53.72%)</b>,说明非经常性损益在拖累——主营其实更强。</div>
+    <p class="note">2025 年拟 10 派 17 元;2026 Q3 单季营收 95.35 亿元(+16.96%)。</p>
+  </section>
+
+  <!-- 04 业务 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">三条曲线,一条比一条新</h2><span class="sec-en">Business</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Curve 01</span><h3>充电储能:基本盘</h3><p>充电器、充电宝、数据线、桌面充;GaN 把大功率做小;SOLIX 户用 + 便携储能。</p></div>
+      <div class="card"><span class="tag">Curve 02</span><h3>智能创新:第二曲线</h3><p>eufy 安防(摄像头/门铃/锁)、清洁(扫地机)、3D 打印;2025 年增速 <b>+30.53%</b>。</p></div>
+      <div class="card"><span class="tag">Curve 03</span><h3>智能影音:第三曲线</h3><p>soundcore 耳机/音箱、Nebula 投影;2025 年收入 68.33 亿元(+20.05%)。</p></div>
+    </div>
+    <div class="quote">充电是「现在」,智能创新是「明年」,影音是「后年」。</div>
+  </section>
+
+  <!-- 05 渠道 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">渠道:亚马逊起家,独立站放大</h2><span class="sec-en">Channel</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">01</span><h3>亚马逊</h3><p>起家之地,仍是大头。</p></div>
+      <div class="card"><span class="tag">02</span><h3>独立站</h3><p>品牌化、复购、数据。</p></div>
+      <div class="card"><span class="tag">03</span><h3>线下零售</h3><p>沃尔玛、Costco、百思买等。</p></div>
+      <div class="card"><span class="tag">04</span><h3>区域电商</h3><p>日本乐天、欧洲本土平台。</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card"><span class="tag">Market</span><h3>市场结构</h3><p>北美最大、欧洲溢价高、日本充电强势、中东/东南亚新增量;中国内销占比低但增速快。</p></div>
+      <div class="card"><span class="tag">Cost</span><h3>关税与海运</h3><p>2025 年贸易摩擦趋缓,但 2026Q1 海运费中枢抬升;靠提前备货 + 海外仓 + 产能转移对冲。</p></div>
+    </div>
+  </section>
+
+  <!-- 06 人群 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">人群:五类人,五种「为什么买安克」</h2><span class="sec-en">Audience</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01</span><h3>数码极客</h3><p>要 GaN、快充、小体积、多口。</p><p><b>「一个充电头,喂饱所有设备。」</b></p></div>
+      <div class="card"><span class="tag">02</span><h3>出海商务 / 旅行者</h3><p>要多国插头、大容量、安全。</p><p><b>出差、留学、旅行。</b></p></div>
+      <div class="card"><span class="tag">03</span><h3>家庭安防用户</h3><p>要摄像头、门铃、无月费。</p><p><b>eufy 的「无订阅」是卖点。</b></p></div>
+      <div class="card"><span class="tag">04</span><h3>清洁 / 懒人经济</h3><p>要扫地机器人、洗地机。</p><p><b>养宠、带娃、上班族。</b></p></div>
+      <div class="card"><span class="tag">05</span><h3>户外 / 应急用电</h3><p>要便携储能、太阳能板。</p><p><b>露营、停电、灾备。</b></p></div>
+      <div class="card"><span class="tag">Insight</span><h3>共同点</h3><p>他们买的不是「便宜」,是「可靠 + 省心」。</p><p><b>安克卖的是确定性。</b></p></div>
+    </div>
+  </section>
+
+  <!-- 07 场景 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">场景:八个具体时刻</h2><span class="sec-en">Scenes</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">01</span><h3>出差</h3><p>一个 GaN 头 + 一根线,搞定手机/电脑。</p></div>
+      <div class="card"><span class="tag">02</span><h3>露营</h3><p>SOLIX 储能 + 太阳能板。</p></div>
+      <div class="card"><span class="tag">03</span><h3>家门口</h3><p>eufy 门铃,手机看快递。</p></div>
+      <div class="card"><span class="tag">04</span><h3>下班回家</h3><p>扫地机器人已经干完活。</p></div>
+      <div class="card"><span class="tag">05</span><h3>深夜追剧</h3><p>Nebula 投影投天花板。</p></div>
+      <div class="card"><span class="tag">06</span><h3>健身</h3><p>soundcore 耳机。</p></div>
+      <div class="card"><span class="tag">07</span><h3>办公室</h3><p>桌面充、拓展坞。</p></div>
+      <div class="card"><span class="tag">08</span><h3>停电</h3><p>储能切换,冰箱不断电。</p></div>
+    </div>
+    <p class="note">安克的生意,藏在「每个设备的电」里。</p>
+  </section>
+
+  <!-- 08 需求 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">需求:五层金字塔</h2><span class="sec-en">Needs</span></div>
+    <div class="pyr">
+      <div class="l1">价格<span>比原厂便宜</span></div>
+      <div class="l2">功能<span>充得上、看得住</span></div>
+      <div class="l3">体验<span>小、快、稳</span></div>
+      <div class="l4">品牌<span>省心的选择</span></div>
+      <div class="l5">本质:「可靠的电,和可靠的安全感」<span>确定性</span></div>
+    </div>
+    <div class="quote">安克卖的不是「配件」,是<b>「确定性」</b>。</div>
+  </section>
+
+  <!-- 09 竞争 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">竞争:浅海里的「群狼」</h2><span class="sec-en">Competition</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>品类</th><th>对手</th><th>安克的位置</th></tr></thead>
+        <tbody>
+          <tr><td>充电</td><td>绿联、倍思、贝尔金、小米</td><td class="hl">全球第一梯队</td></tr>
+          <tr><td>储能</td><td>正浩 EcoFlow、华宝新能 Jackery</td><td>追赶者</td></tr>
+          <tr><td>安防</td><td>Ring、Arlo、萤石</td><td>性价比挑战者</td></tr>
+          <tr><td>清洁</td><td>科沃斯、石头、追觅</td><td>后来者</td></tr>
+          <tr><td>影音</td><td>索尼、Bose、JBL</td><td>性价比挑战者</td></tr>
+          <tr><td>3D 打印</td><td>拓竹 Bambu Lab、创想三维</td><td>新玩家</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">安克在每个浅海都不是「唯一」,但它是<b>「最会复制」的那个</b>。</div>
+  </section>
+
+  <!-- 10 风险 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">10</span><h2 class="sec-title">隐忧:六个可能死掉的地方</h2><span class="sec-en">Risks</span></div>
+    <div class="risk-row"><div class="i">01</div><div class="n">关税与海运</div><div class="d">美国关税、海运费上涨,直接吃利润。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">02</div><div class="n">存货</div><div class="d">大规模备货,跌价准备压力。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">03</div><div class="n">品类扩张</div><div class="d">每个新品类都有「地头蛇」。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">04</div><div class="n">H 股破发</div><div class="d">估值分歧,融资与品牌受影响。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">05</div><div class="n">研发投入</div><div class="d">11.26% 的研发占比,短期压制利润。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">06</div><div class="n">品牌稀释</div><div class="d">六个品牌,管理复杂度上升。</div><div class="lv m">中</div></div>
+    <div class="quote">最危险的不是「卖不动」,是<b>「每个品类都做到第二,但没有一个做到第一」</b>。</div>
+  </section>
+
+  <!-- JUDGMENTS -->
+  <section class="judgments">
+    <div class="jh"><h2>六个判断</h2><span>JUDGMENTS</span></div>
+    <div class="jgrid">
+      <div class="jitem"><div class="jn">01</div><div><h4>安克不是「充电宝公司」,是「品类制造机」</h4><p>充电只占一半,智能创新和影音已经长成第二、第三曲线。</p></div></div>
+      <div class="jitem"><div class="jn">02</div><div><h4>护城河是「研发 + 品牌 + 渠道」的复用</h4><p>单看一个品类未必最强;同时做十个品类、还能都赚钱,这才是能力。</p></div></div>
+      <div class="jitem"><div class="jn">03</div><div><h4>毛利率 49.8%,说明它「不是白牌」</h4><p>研发投入 11.26%,换来了溢价——中国出海品牌里少见的「品牌型」样本。</p></div></div>
+      <div class="jitem"><div class="jn">04</div><div><h4>H 股破发,是「估值分歧」,不是「基本面崩了」</h4><p>首日盘中 -9%、收盘 +15.69%——市场在重新给「高投入的成长股」定价。</p></div></div>
+      <div class="jitem"><div class="jn">05</div><div><h4>储能是最大的第二曲线,也是最大不确定性</h4><p>正浩、华宝先发,安克靠渠道和品牌追赶——这块决定它能不能到 500 亿。</p></div></div>
+      <div class="jitem"><div class="jn">06</div><div><h4>终局:从「品类第一」到「平台型品牌」</h4><p>未来的安克,可能不是「卖充电器的」,而是全球消费者的电子配件与智能家居平台。</p></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="src">
+      <span><b>安克创新 2025 年报(上证报 2026-04-10)</b> · 营收 305.14 亿、净利 25.45 亿、三大业务拆分</span>
+      <span><b>安克创新 2026 半年报(2026-08-31)</b> · 营收 166.05 亿、净利 17.02 亿、毛利率 49.82%</span>
+      <span><b>安克创新 2026 三季报(2026-10-30)</b> · 营收 261.40 亿、扣非 22.79 亿、Q3 95.35 亿</span>
+      <span><b>港交所上市(2026-07-02)</b> · 0668.HK、发行价 99.32 港元、首日收盘 +15.69%</span>
+      <span><b>投资者关系记录(2026-09)</b> · 研发 18.69 亿、占营收 11.26%</span>
+      <span><b>评级报告(2026)</b> · 采购成本 131.79 亿、海运与存货风险</span>
+    </div>
+    配套长文:<a href="analysis.md">analysis.md</a> · 完整拆解(战略 / 业务 / 财务 / 渠道 / 人群 / 竞争 / 判断)
+    <span style="margin-left:12px">系列:<a href="../README.md">180 个广告 / 产品拆解</a></span>
+    <div class="disc">2025 年营收为合并口径;三大业务占比按公司披露计算;H 股首日涨跌幅为收盘价对比发行价;「浅海战略」为创始人公开表述的概括。个人研究记录,不构成投资建议。</div>
+  </footer>
+
+</div>
+</body>
+</html>
