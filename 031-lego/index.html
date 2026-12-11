@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>乐高 · 一块积木的「系统帝国」 | 031</title>
+<style>
+  :root{
+    --bg:#FAF7F0;
+    --card:#FFFFFF;
+    --ink:#17181A;
+    --ink2:#565A60;
+    --ink3:#8E9298;
+    --line:#E7E2D6;
+    --line2:#D8D1C1;
+    --yellow:#F5B800;
+    --red:#C8102E;
+    --blue:#0B5FA5;
+    --green:#00852B;
+    --shadow:0 20px 40px -28px rgba(40,35,20,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 10% 6%, rgba(245,184,0,.07), transparent 42%),
+      radial-gradient(circle at 88% 20%, rgba(200,16,46,.05), transparent 40%);
+  }
+  .page{max-width:1180px;margin:0 auto;padding:34px 40px 80px;}
+
+  .hud{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.18em;color:var(--ink3);
+    text-transform:uppercase;padding-bottom:13px;border-bottom:2px solid var(--ink);margin-bottom:40px;}
+  .hud .sp{flex:1;}
+  .hud b{color:var(--ink2);}
+  .hud .chip{background:var(--red);color:#fff;padding:2px 8px;font-size:9.5px;border-radius:2px;letter-spacing:.1em;}
+
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center;padding-bottom:44px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;color:var(--red);
+    font-weight:700;margin-bottom:18px;text-transform:uppercase;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--red);display:block;}
+  h1{font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.04em;font-weight:900;margin-bottom:14px;}
+  h1 .mark{color:var(--red);}
+  .kicker{font-size:11.5px;letter-spacing:.28em;color:var(--ink3);margin-bottom:16px;font-weight:700;}
+  .subtitle{font-size:clamp(20px,2.2vw,27px);line-height:1.5;font-weight:600;margin-bottom:18px;}
+  .subtitle em{font-style:normal;border-bottom:3px solid rgba(245,184,0,.45);padding-bottom:2px;}
+  .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:600px;}
+  .lede strong{color:var(--ink);font-weight:700;background:linear-gradient(transparent 62%, rgba(245,184,0,.35) 62%);}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-tags span{font-size:10.5px;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--line2);
+    border-radius:999px;padding:4px 11px;background:#fff;}
+
+  /* brick wall */
+  .wall-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:360px;}
+  .wall{width:350px;display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;position:relative;}
+  .brick{position:relative;height:64px;border-radius:5px;display:flex;align-items:flex-end;
+    padding:0 11px 8px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14);}
+  .brick i{position:absolute;top:-9px;width:22px;height:11px;border-radius:6px 6px 0 0;background:inherit;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.25);}
+  .brick i:nth-child(1){left:10px;}
+  .brick i:nth-child(2){left:40px;}
+  .brick i:nth-child(3){right:40px;}
+  .brick i:nth-child(4){right:10px;}
+  .brick b{font-size:12px;font-weight:800;letter-spacing:.04em;}
+  .brick span{position:absolute;right:10px;bottom:7px;font-size:8px;letter-spacing:.1em;opacity:.7;font-weight:700;}
+  .b1{background:var(--yellow);color:#241A00;}
+  .b2{background:var(--red);color:#fff;}
+  .b3{background:#fff;color:var(--ink);border:1px solid var(--line2);}
+  .b4{background:var(--blue);color:#fff;}
+  .b5{background:var(--green);color:#fff;}
+  .b6{background:#FF7A00;color:#fff;}
+  .btag{position:absolute;background:#fff;border:1px solid var(--line2);border-radius:8px;padding:6px 10px;
+    font-size:10px;color:var(--ink2);line-height:1.3;box-shadow:var(--shadow);white-space:nowrap;}
+  .btag b{display:block;font-size:13px;color:var(--ink);font-weight:800;}
+  .t1{top:-14px;right:-30px;border-color:rgba(200,16,46,.35);}
+  .t2{bottom:72px;left:-34px;border-color:rgba(245,184,0,.55);}
+  .t3{bottom:-16px;right:-16px;border-color:rgba(11,95,165,.35);}
+
+  .metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:60px;}
+  .metric{padding:20px 13px 18px;border-right:1px solid var(--line);}
+  .metric:last-child{border-right:none;}
+  .metric .v{font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .metric .v small{font-size:11px;font-weight:600;margin-left:1px;color:var(--ink2);}
+  .metric .v .rd{color:var(--red);}
+  .metric .v .bl{color:var(--blue);}
+  .metric .k{font-size:10.5px;color:var(--ink3);margin-top:6px;}
+
+  .sec{margin-bottom:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:22px;border-bottom:1px solid var(--line2);padding-bottom:10px;}
+  .sec-num{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#fff;background:var(--red);border-radius:2px;padding:2px 7px;}
+  .sec-title{font-size:21px;font-weight:800;letter-spacing:-.01em;}
+  .sec-en{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-left:auto;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--yellow);}
+  .card .tag{display:inline-block;font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:9px;text-transform:uppercase;}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:7px;line-height:1.4;}
+  .card p{font-size:13px;line-height:1.8;color:var(--ink2);}
+  .card p + p{margin-top:7px;}
+
+  .quote{border-left:3px solid var(--yellow);padding:3px 0 3px 15px;margin:18px 0;font-size:13.5px;color:var(--ink2);line-height:1.85;}
+  .quote b{color:var(--ink);}
+  .note{font-size:11.5px;color:var(--ink3);line-height:1.75;margin-top:10px;}
+  .warn{background:#FFF4E5;border:1px dashed rgba(200,16,46,.35);padding:12px 15px;font-size:12px;
+    color:#7A2A1A;line-height:1.75;margin-top:13px;border-radius:6px;}
+
+  .tbl-wrap{overflow-x:auto;}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tbl th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;text-transform:uppercase;
+    padding:9px 10px;border-bottom:2px solid var(--ink);white-space:nowrap;}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.6;}
+  .tbl td:first-child{color:var(--ink);font-weight:700;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl .hl{color:var(--red);font-weight:800;}
+  .tbl .bl{color:var(--blue);font-weight:700;}
+  .tbl .neg{color:#B23A2A;font-weight:700;}
+
+  .tl{position:relative;padding-left:22px;}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line2);}
+  .tl-row{position:relative;display:grid;grid-template-columns:96px 1fr;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .tl-row:last-child{border-bottom:none;}
+  .tl-row::before{content:"";position:absolute;left:-21px;top:19px;width:9px;height:9px;border-radius:2px;
+    background:var(--bg);border:1.5px solid var(--line2);}
+  .tl-row.hot::before{background:var(--red);border-color:var(--red);}
+  .tl-row .y{font-size:11.5px;color:var(--ink3);font-weight:700;padding-top:2px;}
+  .tl-row .w{font-size:13.5px;line-height:1.7;}
+
+  .pyr{display:flex;flex-direction:column;gap:7px;align-items:center;margin:6px 0 8px;}
+  .pyr div{background:#fff;border:1px solid var(--line2);border-radius:4px;padding:10px 14px;text-align:center;
+    font-size:12.5px;font-weight:700;box-shadow:0 6px 14px -12px rgba(0,0,0,.2);}
+  .pyr div span{display:block;font-size:10px;font-weight:500;color:var(--ink3);margin-top:2px;}
+  .pyr div.l1{width:44%;}
+  .pyr div.l2{width:58%;}
+  .pyr div.l3{width:72%;}
+  .pyr div.l4{width:86%;}
+  .pyr div.l5{width:100%;background:var(--red);border-color:var(--red);color:#fff;}
+  .pyr div.l5 span{color:#FFD9DE;}
+
+  .econ{background:#FFFDF7;border:1px solid var(--line);border-radius:10px;padding:18px;font-family:"Consolas","Menlo",monospace;
+    font-size:12px;line-height:1.9;color:#4A4438;overflow-x:auto;}
+  .econ .k{color:var(--red);}
+  .econ .v{color:var(--blue);font-weight:700;}
+  .econ .c{color:#A29A88;}
+
+  .risk-row{display:grid;grid-template-columns:24px 116px 1fr 64px;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+  .risk-row:last-child{border-bottom:none;}
+  .risk-row .i{font-size:11px;color:var(--ink3);font-weight:700;}
+  .risk-row .n{font-size:13.5px;font-weight:800;}
+  .risk-row .d{font-size:12.5px;color:var(--ink2);line-height:1.65;}
+  .risk-row .lv{font-size:10px;letter-spacing:.1em;text-align:center;padding:3px 0;border:1px solid;border-radius:3px;}
+  .lv.h{color:#9E1B24;border-color:rgba(200,16,46,.45);background:rgba(200,16,46,.07);}
+  .lv.m{color:#8A6100;border-color:rgba(245,184,0,.55);background:rgba(245,184,0,.1);}
+
+  .judgments{background:var(--ink);color:#F7F2E6;border-radius:14px;padding:30px 28px;margin-bottom:52px;}
+  .jh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .jh h2{font-size:22px;font-weight:900;letter-spacing:-.02em;}
+  .jh span{font-size:10px;letter-spacing:.2em;color:#8E8A80;margin-left:auto;}
+  .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;}
+  .jitem{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);}
+  .jitem .jn{font-size:11px;font-weight:900;color:var(--yellow);padding-top:2px;}
+  .jitem h4{font-size:14px;font-weight:800;margin-bottom:3px;line-height:1.4;}
+  .jitem p{font-size:12px;color:#C6C1B4;line-height:1.7;}
+
+  .foot{border-top:2px solid var(--ink);padding-top:22px;font-size:11px;color:var(--ink3);line-height:1.9;}
+  .foot .src{display:grid;grid-template-columns:1fr 1fr;gap:1px 28px;margin-bottom:16px;}
+  .foot .src span{font-size:10.5px;}
+  .foot .src b{color:var(--ink2);}
+  .foot a{color:var(--red);text-decoration:none;border-bottom:1px solid rgba(200,16,46,.35);}
+  .foot .disc{margin-top:10px;font-size:10.5px;color:#A39C8E;}
+
+  @media (max-width:980px){
+    .page{padding:24px 20px 60px;}
+    .hero{grid-template-columns:1fr;gap:28px;padding-bottom:30px;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(3,1fr);}
+    .metric:nth-child(3n){border-right:none;}
+    .metric:nth-child(-n+3){border-bottom:1px solid var(--line);}
+    .jgrid{grid-template-columns:1fr;}
+    .risk-row{grid-template-columns:22px 1fr 56px;gap:10px;}
+    .risk-row .d{grid-column:2 / span 2;font-size:12px;}
+    .tbl{min-width:560px;}
+    .sec-en{display:none;}
+    .wall{width:320px;}
+  }
+  @media (max-width:560px){
+    h1{font-size:31px;}
+    .metrics{grid-template-columns:1fr 1fr;}
+    .metric:nth-child(3n){border-right:1px solid var(--line);}
+    .metric:nth-child(2n){border-right:none;}
+    .metric:nth-child(-n+4){border-bottom:1px solid var(--line);}
+    .metric:nth-child(n+5){border-bottom:none;}
+    .hud .hide-s{display:none;}
+    .tbl-wrap{overflow-x:visible;}
+    .tbl{min-width:0;font-size:11px;}
+    .tbl th,.tbl td{padding:8px 6px;}
+    .judgments{padding:22px 18px;}
+    .wall{width:280px;gap:16px 12px;}
+    .brick{height:54px;}
+    .brick b{font-size:10.5px;}
+    .btag{font-size:9px;padding:5px 8px;}
+    .btag b{font-size:11px;}
+    .t1{right:0;} .t2{left:0;} .t3{right:0;}
+  }
+  @media print{
+    html,body{background:#fff !important;color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .page{max-width:100%;padding:0;}
+    .sec{margin-bottom:32px;}
+    .card,.judgments{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hud">
+    <span><b>AD ANALYSIS</b> / 031</span>
+    <span class="chip">LEGO</span>
+    <span class="sp"></span>
+    <span>2026-12-11</span>
+    <span class="hide-s">· 玩具 / IP</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">031 / 180 · 乐高集团 The LEGO Group</div>
+      <div class="kicker">A SYSTEM, NOT A TOY</div>
+      <h1>一块积木的<br>「<span class="mark">系统帝国</span>」</h1>
+      <p class="subtitle">乐高<br><em>90 年只做一件事:让每一块积木,都能拼上另一块</em></p>
+      <p class="lede">
+        2025 年营收 <strong>835 亿丹麦克朗</strong>(+12%),净利 167 亿(+21%);2026 上半年再涨 <strong>21%</strong>。
+        全球玩具市场只涨 7%,它涨了 16%——<strong>它不是在分蛋糕,是在抢蛋糕。</strong>
+      </p>
+      <div class="hero-tags">
+        <span>1,112 家门店</span>
+        <span>860+ 款新品</span>
+        <span>宝可梦 / F1 / FIFA</span>
+        <span>成人市场</span>
+      </div>
+    </div>
+
+    <div class="wall-wrap">
+      <div class="wall">
+        <div class="brick b1"><i></i><i></i><i></i><i></i><b>系统</b><span>1958</span></div>
+        <div class="brick b2"><i></i><i></i><i></i><i></i><b>IP</b><span>STAR WARS</span></div>
+        <div class="brick b4"><i></i><i></i><i></i><i></i><b>零售</b><span>1,112 店</span></div>
+        <div class="brick b3"><i></i><i></i><i></i><i></i><b>成人</b><span>KIDULT</span></div>
+        <div class="brick b5"><i></i><i></i><i></i><i></i><b>数字</b><span>SMART PLAY</span></div>
+        <div class="brick b6"><i></i><i></i><i></i><i></i><b>中国</b><span>400+ 店</span></div>
+      </div>
+      <div class="btag t1"><b>835 亿</b>DKK · 2025 营收</div>
+      <div class="btag t2"><b>+21%</b>2026 H1 营收</div>
+      <div class="btag t3"><b>167 亿</b>DKK · 净利润</div>
+    </div>
+  </header>
+
+  <!-- METRICS -->
+  <section class="metrics">
+    <div class="metric"><div class="v"><span class="rd">835</span><small>亿 DKK</small></div><div class="k">2025 营收(+12%)</div></div>
+    <div class="metric"><div class="v"><span class="rd">167</span><small>亿 DKK</small></div><div class="k">2025 净利(+21%)</div></div>
+    <div class="metric"><div class="v"><span class="bl">419</span><small>亿 DKK</small></div><div class="k">2026 H1 营收(+21%)</div></div>
+    <div class="metric"><div class="v"><span class="bl">1,112</span><small>家</small></div><div class="k">全球门店(54 市场)</div></div>
+    <div class="metric"><div class="v"><span class="rd">33,801</span><small>人</small></div><div class="k">全球员工</div></div>
+    <div class="metric"><div class="v"><span class="bl">52</span><small>%</small></div><div class="k">可持续材料占比</div></div>
+  </section>
+
+  <!-- 01 它是什么 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">90 年,只做一块积木</h2><span class="sec-en">Company</span></div>
+    <div class="tl">
+      <div class="tl-row"><div class="y">1932</div><div class="w">奥勒·柯克·克里斯蒂安森在丹麦比隆创立乐高</div></div>
+      <div class="tl-row hot"><div class="y">1958</div><div class="w">确定「凸点 + 管柱」接口标准,<b>此后所有积木互相兼容</b></div></div>
+      <div class="tl-row"><div class="y">1978</div><div class="w">迷你人仔(minifigure)诞生</div></div>
+      <div class="tl-row"><div class="y">1999</div><div class="w">首个 IP 授权:星球大战</div></div>
+      <div class="tl-row"><div class="y">2025</div><div class="w">营收 835 亿 DKK,门店 1,112 家,员工 33,801 人</div></div>
+      <div class="tl-row hot"><div class="y">2026</div><div class="w">签下<b>宝可梦</b>;上海成人快闪店;SMART Play 上线</div></div>
+    </div>
+    <div class="quote">乐高不是「玩具公司」,是<b>「接口标准」公司</b>。</div>
+    <div class="tbl-wrap" style="margin-top:6px">
+      <table class="tbl">
+        <thead><tr><th>门店结构(2025)</th><th>数量</th></tr></thead>
+        <tbody>
+          <tr><td>乐高品牌直营店</td><td class="hl">214 家</td></tr>
+          <tr><td>乐高认证零售店</td><td>800 家</td></tr>
+          <tr><td>旅游零售店</td><td>57 家</td></tr>
+          <tr><td>合计</td><td class="hl">1,112 家(54 个市场)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 02 财务 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">财务:835 亿营收,20% 净利率</h2><span class="sec-en">Financials</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>指标</th><th>2025</th><th>2026 H1</th></tr></thead>
+        <tbody>
+          <tr><td>营收</td><td class="hl">835 亿 DKK(+12%)</td><td class="hl">419 亿 DKK(+21%)</td></tr>
+          <tr><td>销售额(零售端)</td><td>+16%</td><td>+22%</td></tr>
+          <tr><td>营业利润</td><td>220 亿(+18%)</td><td>109 亿(+22%)</td></tr>
+          <tr><td>净利润</td><td>167 亿(+21%)</td><td>86 亿(+32%)</td></tr>
+          <tr><td>投资</td><td>92 亿</td><td>—</td></tr>
+          <tr><td>自由现金流</td><td>108 亿</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">增长由「销量」驱动,不是涨价——CEO 明确表示<b>「暂无提价计划」</b>。</div>
+    <p class="note">2025 年全球玩具市场 +7%,乐高零售端 +16%——增速是行业的两倍多。</p>
+  </section>
+
+  <!-- 03 增长引擎 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">增长引擎:IP × 成人 × 数字</h2><span class="sec-en">Growth</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Products</span><h3>860+ 款产品</h3><p>2025 年推出史上最大产品组合,约半数是全新;2026 H1 再推 330+ 款。</p></div>
+      <div class="card"><span class="tag">IP</span><h3>从星战到宝可梦</h3><p>星战、哈利·波特、漫威、F1、宝可梦、FIFA 世界杯、Netflix《猎魔女团》。</p></div>
+      <div class="card"><span class="tag">Adults</span><h3>成人市场</h3><p>植物、F1、建筑、收藏级;2026 H1 增长由这三类带动。</p></div>
+      <div class="card"><span class="tag">Digital</span><h3>SMART Play</h3><p>智能积木系统,已用于星战、宝可梦;Fortnite 乐高模式。</p></div>
+      <div class="card"><span class="tag">Parks</span><h3>乐高乐园</h3><p>默林娱乐运营;上海乐园 2025 开园。</p></div>
+      <div class="card"><span class="tag">Material</span><h3>52% 可持续</h3><p>可再生/回收材料占比从 33% 提升到 52%。</p></div>
+    </div>
+    <div class="quote">IP 负责「拉新」,成人负责「客单」,数字负责「未来」。</div>
+  </section>
+
+  <!-- 04 商业模式 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">商业模式:系统 + IP + 零售</h2><span class="sec-en">Model</span></div>
+    <div class="econ">
+<div><span class="c">// 三层结构</span></div>
+<div><span class="k">系统</span>  积木接口 / 模具精度 / 色彩体系  <span class="c">→ 护城河</span></div>
+<div><span class="k">IP</span>    星战 / HP / 漫威 / F1 / 宝可梦  <span class="c">→ 拉新与溢价</span></div>
+<div><span class="k">零售</span>  直营 / 认证 / 电商 / 乐园      <span class="c">→ 体验与复购</span></div>
+<div style="margin-top:6px"><span class="v">每多一个 IP,系统就多一次「被重新使用」的机会。</span></div>
+    </div>
+    <div class="grid-3" style="margin-top:15px">
+      <div class="card"><span class="tag">Moat 01</span><h3>模具精度</h3><p>误差以微米计,仿品手感差一截。</p></div>
+      <div class="card"><span class="tag">Moat 02</span><h3>接口标准</h3><p>60 年兼容,用户资产锁定。</p></div>
+      <div class="card"><span class="tag">Moat 03</span><h3>IP 信任</h3><p>顶级 IP 愿意合作,因为乐高「不毁 IP」。</p></div>
+    </div>
+    <div class="quote">乐高把「玩具」做成了<b>「基础设施」</b>。</div>
+  </section>
+
+  <!-- 05 中国 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">中国:400+ 店,从孩子到成人</h2><span class="sec-en">China</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">Stores</span><h3>400+ 家</h3><p>覆盖 120+ 城市。</p></div>
+      <div class="card"><span class="tag">Factory</span><h3>嘉兴工厂</h3><p>供应中国大部分产品。</p></div>
+      <div class="card"><span class="tag">Park</span><h3>上海乐园</h3><p>2025 年开园。</p></div>
+      <div class="card"><span class="tag">Adults</span><h3>TX 淮海快闪</h3><p>2026-11 开出成人店,测试「成人空间」。</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card"><span class="tag">Why</span><h3>为什么加码成人</h3><p>出生率下降、儿童市场承压;成人消费力强、复购高、客单价高。</p></div>
+      <div class="card"><span class="tag">Rivals</span><h3>对手不是「玩具」</h3><p>布鲁可(性价比 + 中国 IP)、泡泡玛特(潮玩/盲盒)——抢的是成年人的注意力。</p></div>
+    </div>
+    <div class="quote">在中国,乐高要打的不是「玩具战」,是<b>「成年人注意力战」</b>。</div>
+  </section>
+
+  <!-- 06 人群 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">人群:五类人,五种「为什么买乐高」</h2><span class="sec-en">Audience</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01</span><h3>儿童(4-12 岁)</h3><p>好玩、能拼、能拆。</p><p><b>家长要:安全、益智、能陪玩。</b></p></div>
+      <div class="card"><span class="tag">02</span><h3>成人收藏者</h3><p>建筑、F1、植物、限定。</p><p><b>「拼的不是积木,是两个小时的平静。」</b></p></div>
+      <div class="card"><span class="tag">03</span><h3>亲子家庭</h3><p>周末活动、共同完成。</p><p><b>乐园、门店、家庭时光。</b></p></div>
+      <div class="card"><span class="tag">04</span><h3>IP 粉丝</h3><p>星战、HP、宝可梦、F1。</p><p><b>「我要的是那个世界,不是那块塑料。」</b></p></div>
+      <div class="card"><span class="tag">05</span><h3>礼品购买者</h3><p>拿得出手、有面子、不踩雷。</p><p><b>生日、节日、商务。</b></p></div>
+      <div class="card"><span class="tag">Insight</span><h3>共同点</h3><p>他们买的不是「塑料」,是「一段可以掌控的时间」。</p><p><b>乐高卖的是专注。</b></p></div>
+    </div>
+  </section>
+
+  <!-- 07 场景 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">场景:八个具体时刻</h2><span class="sec-en">Scenes</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">01</span><h3>周末下午</h3><p>一家人拼一盒 1,000 片的套装。</p></div>
+      <div class="card"><span class="tag">02</span><h3>深夜独处</h3><p>成年人拼植物系列,「解压」。</p></div>
+      <div class="card"><span class="tag">03</span><h3>F1 比赛日</h3><p>拼一辆 Speed Champions。</p></div>
+      <div class="card"><span class="tag">04</span><h3>电影上映</h3><p>星战/HP 新品,粉丝打卡。</p></div>
+      <div class="card"><span class="tag">05</span><h3>生日礼物</h3><p>拎一盒乐高,不会出错。</p></div>
+      <div class="card"><span class="tag">06</span><h3>乐园旅行</h3><p>上海乐高乐园,住一晚。</p></div>
+      <div class="card"><span class="tag">07</span><h3>门店体验</h3><p>拼砌墙、迷你人仔。</p></div>
+      <div class="card"><span class="tag">08</span><h3>二手市场</h3><p>绝版套装,溢价交易。</p></div>
+    </div>
+    <p class="note">乐高的生意,藏在「时间」里——它卖的是一段不被打扰的专注。</p>
+  </section>
+
+  <!-- 08 需求 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">需求:五层金字塔</h2><span class="sec-en">Needs</span></div>
+    <div class="pyr">
+      <div class="l1">玩具<span>一块塑料积木</span></div>
+      <div class="l2">娱乐<span>好玩、好看</span></div>
+      <div class="l3">创造<span>按图纸拼出世界</span></div>
+      <div class="l4">身份<span>我是「玩家」</span></div>
+      <div class="l5">本质:「我能掌控这件事」<span>掌控感与平静</span></div>
+    </div>
+    <div class="quote">在焦虑的时代,「拼积木」是一种<b>低成本的冥想</b>。</div>
+  </section>
+
+  <!-- 09 竞争 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">竞争:玩具之王,也有对手</h2><span class="sec-en">Competition</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>对手</th><th>领域</th><th>威胁</th></tr></thead>
+        <tbody>
+          <tr><td>美泰 Mattel</td><td>芭比、风火轮、UNO</td><td>中</td></tr>
+          <tr><td>孩之宝 Hasbro</td><td>变形金刚、万智牌</td><td>中</td></tr>
+          <tr><td>万代 Bandai</td><td>高达、动漫 IP</td><td>中</td></tr>
+          <tr><td>布鲁可 Blokees</td><td>中国拼搭、IP</td><td class="neg">高(中国)</td></tr>
+          <tr><td>泡泡玛特</td><td>潮玩、盲盒</td><td class="neg">高(成人)</td></tr>
+          <tr><td>兼容积木仿品</td><td>低价</td><td>中</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">乐高最大的对手,不是「另一个玩具」,是<b>「成年人的其他娱乐」</b>。</div>
+  </section>
+
+  <!-- 10 风险 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">10</span><h2 class="sec-title">隐忧:六个可能死掉的地方</h2><span class="sec-en">Risks</span></div>
+    <div class="risk-row"><div class="i">01</div><div class="n">出生率下降</div><div class="d">儿童市场萎缩,靠成人补。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">02</div><div class="n">成人市场</div><div class="d">潮玩、游戏、流媒体抢时间。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">03</div><div class="n">IP 依赖</div><div class="d">顶级 IP 授权费高、续约不确定。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">04</div><div class="n">关税</div><div class="d">美国工厂投产前,进口成本高。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">05</div><div class="n">仿品</div><div class="d">兼容积木,价格战。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">06</div><div class="n">价格</div><div class="d">高价在消费降级中承压。</div><div class="lv m">中</div></div>
+    <div class="quote">最危险的不是「孩子不玩」,是<b>「成年人有更多更好玩的东西」</b>。</div>
+  </section>
+
+  <!-- JUDGMENTS -->
+  <section class="judgments">
+    <div class="jh"><h2>六个判断</h2><span>JUDGMENTS</span></div>
+    <div class="jgrid">
+      <div class="jitem"><div class="jn">01</div><div><h4>乐高卖的是「系统」,不是「玩具」</h4><p>60 年接口兼容,用户资产锁定——这是它最深的护城河。</p></div></div>
+      <div class="jitem"><div class="jn">02</div><div><h4>增长靠「销量」,不靠「涨价」</h4><p>860+ 款新品、成人市场、IP 联名——用「更多选择」换「更多购买」。</p></div></div>
+      <div class="jitem"><div class="jn">03</div><div><h4>成人市场是「第二增长曲线」</h4><p>植物、F1、建筑、收藏级——成年人买的不是玩具,是「解压」。</p></div></div>
+      <div class="jitem"><div class="jn">04</div><div><h4>中国是「反弹 + 成人化」</h4><p>400+ 店、上海乐园、成人快闪——从儿童市场转向成年人注意力。</p></div></div>
+      <div class="jitem"><div class="jn">05</div><div><h4>它的对手是「时间」</h4><p>游戏、短视频、潮玩——所有占用成年人时间的东西,都是乐高的对手。</p></div></div>
+      <div class="jitem"><div class="jn">06</div><div><h4>终局:从「玩具公司」到「IP 操作系统」</h4><p>把任何 IP 变成可拼装体验的平台——这是它比「卖积木」更大的想象。</p></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="src">
+      <span><b>乐高集团 2025 全年业绩(2026-03-10)</b> · 营收 835 亿、营业利润 220 亿、净利 167 亿</span>
+      <span><b>乐高集团 2026 上半年业绩(2026-08-25)</b> · 营收 419 亿、营业利润 109 亿、净利 86 亿</span>
+      <span><b>乐高 2025 年报</b> · 1,112 店、54 市场、33,801 员工</span>
+      <span><b>经济日报 2026-03-11</b> · 860+ 款产品、投资 92 亿、52% 可持续材料</span>
+      <span><b>China Daily 2026-11-27</b> · 中国 400+ 店、120+ 城市、成人快闪</span>
+      <span><b>公开报道</b> · 宝可梦/F1/FIFA/猎魔女团 IP、SMART Play</span>
+    </div>
+    配套长文:<a href="analysis.md">analysis.md</a> · 完整拆解(系统 / 财务 / IP / 中国 / 人群 / 竞争 / 判断)
+    <span style="margin-left:12px">系列:<a href="../README.md">180 个广告 / 产品拆解</a></span>
+    <div class="disc">营收为丹麦克朗;「销售额 +16%」为零售端口径,与营收增速不同;门店 1,112 家含直营/认证/旅游零售;中国市场数据为公开报道口径。个人研究记录,不构成投资建议。</div>
+  </footer>
+
+</div>
+</body>
+</html>
