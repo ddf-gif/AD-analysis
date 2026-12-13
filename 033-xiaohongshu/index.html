@@ -1,0 +1,459 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小红书 · 8 亿次搜索背后的「决策流量」 | 033</title>
+<style>
+  :root{
+    --bg:#FFF8F5;
+    --card:#FFFFFF;
+    --ink:#1A1A1A;
+    --ink2:#5A5652;
+    --ink3:#948C86;
+    --line:#F0E4DE;
+    --line2:#E3D3CB;
+    --red:#FF2442;
+    --red-d:#D41B36;
+    --peach:#FFD9CC;
+    --soft:#FFECEF;
+    --shadow:0 20px 44px -28px rgba(120,40,40,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 10% 6%, rgba(255,36,66,.05), transparent 42%),
+      radial-gradient(circle at 88% 20%, rgba(255,217,204,.5), transparent 40%);
+  }
+  .page{max-width:1180px;margin:0 auto;padding:34px 40px 80px;}
+
+  .hud{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.18em;color:var(--ink3);
+    text-transform:uppercase;padding-bottom:13px;border-bottom:2px solid var(--ink);margin-bottom:40px;}
+  .hud .sp{flex:1;}
+  .hud b{color:var(--ink2);}
+  .hud .chip{background:var(--red);color:#fff;padding:2px 8px;font-size:9.5px;border-radius:2px;letter-spacing:.1em;}
+
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-bottom:44px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;color:var(--red);
+    font-weight:700;margin-bottom:18px;text-transform:uppercase;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--red);display:block;}
+  h1{font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.04em;font-weight:900;margin-bottom:14px;}
+  h1 .mark{color:var(--red);}
+  .kicker{font-size:11.5px;letter-spacing:.28em;color:var(--ink3);margin-bottom:16px;font-weight:700;}
+  .subtitle{font-size:clamp(20px,2.2vw,27px);line-height:1.5;font-weight:600;margin-bottom:18px;}
+  .subtitle em{font-style:normal;border-bottom:3px solid var(--peach);padding-bottom:2px;}
+  .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:600px;}
+  .lede strong{color:var(--ink);font-weight:700;background:linear-gradient(transparent 62%, rgba(255,36,66,.16) 62%);}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-tags span{font-size:10.5px;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--line2);
+    border-radius:999px;padding:4px 11px;background:#fff;}
+
+  /* note card */
+  .note-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:400px;}
+  .note{width:300px;background:#fff;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line);
+    overflow:hidden;position:relative;}
+  .search{display:flex;align-items:center;gap:6px;margin:10px 10px 8px;background:#F7F4F2;border-radius:999px;
+    padding:7px 11px;font-size:10.5px;color:var(--ink2);}
+  .search b{color:var(--ink);font-weight:700;}
+  .search .ic{color:var(--ink3);font-size:11px;}
+  .search .go{margin-left:auto;background:var(--red);color:#fff;font-size:8.5px;padding:2px 7px;border-radius:999px;}
+  .cover{position:relative;margin:0 10px;height:150px;border-radius:10px;overflow:hidden;
+    background:linear-gradient(150deg,#FFB3A0,#FFD9CC 45%,#FFF0E8);}
+  .cover::before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #FFF7F1, #FFC9B8);right:-20px;top:-20px;opacity:.9;}
+  .cover .lab{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.9);color:var(--red);
+    font-size:8.5px;letter-spacing:.12em;padding:3px 7px;border-radius:4px;font-weight:800;}
+  .cover .big{position:absolute;left:12px;bottom:10px;color:#7A2A22;font-size:17px;font-weight:900;letter-spacing:-.02em;}
+  .ntitle{margin:10px 12px 6px;font-size:13px;font-weight:800;line-height:1.5;}
+  .ntags{margin:0 12px 10px;display:flex;gap:5px;flex-wrap:wrap;}
+  .ntags span{font-size:8.5px;color:#3B6EA5;background:#F0F5FB;padding:2px 6px;border-radius:3px;}
+  .nauthor{display:flex;align-items:center;gap:6px;margin:0 12px 12px;font-size:9px;color:var(--ink3);}
+  .avatar{width:16px;height:16px;border-radius:50%;background:linear-gradient(140deg,#F6B79F,#E88B72);}
+  .nauthor .likes{margin-left:auto;color:var(--ink2);}
+  .ntag{position:absolute;background:#fff;border:1px solid var(--line2);border-radius:8px;padding:6px 10px;
+    font-size:10px;color:var(--ink2);line-height:1.3;box-shadow:var(--shadow);white-space:nowrap;z-index:3;}
+  .ntag b{display:block;font-size:13px;color:var(--ink);font-weight:800;}
+  .n1{top:4px;right:-26px;border-color:rgba(255,36,66,.35);}
+  .n2{bottom:92px;left:-30px;border-color:rgba(255,179,160,.8);}
+  .n3{bottom:-10px;right:-14px;border-color:rgba(26,26,26,.18);}
+
+  .metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:60px;}
+  .metric{padding:20px 13px 18px;border-right:1px solid var(--line);}
+  .metric:last-child{border-right:none;}
+  .metric .v{font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .metric .v small{font-size:11px;font-weight:600;margin-left:1px;color:var(--ink2);}
+  .metric .v .rd{color:var(--red);}
+  .metric .v .dk{color:#1A1A1A;}
+  .metric .k{font-size:10.5px;color:var(--ink3);margin-top:6px;}
+
+  .sec{margin-bottom:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:22px;border-bottom:1px solid var(--line2);padding-bottom:10px;}
+  .sec-num{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#fff;background:var(--red);border-radius:2px;padding:2px 7px;}
+  .sec-title{font-size:21px;font-weight:800;letter-spacing:-.01em;}
+  .sec-en{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-left:auto;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--red);opacity:.8;}
+  .card .tag{display:inline-block;font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:9px;text-transform:uppercase;}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:7px;line-height:1.4;}
+  .card p{font-size:13px;line-height:1.8;color:var(--ink2);}
+  .card p + p{margin-top:7px;}
+
+  .quote{border-left:3px solid var(--red);padding:3px 0 3px 15px;margin:18px 0;font-size:13.5px;color:var(--ink2);line-height:1.85;}
+  .quote b{color:var(--ink);}
+  .note-t{font-size:11.5px;color:var(--ink3);line-height:1.75;margin-top:10px;}
+  .warn{background:#FFF1F0;border:1px dashed rgba(255,36,66,.35);padding:12px 15px;font-size:12px;
+    color:#7A2A22;line-height:1.75;margin-top:13px;border-radius:6px;}
+
+  .tbl-wrap{overflow-x:auto;}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tbl th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;text-transform:uppercase;
+    padding:9px 10px;border-bottom:2px solid var(--ink);white-space:nowrap;}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.6;}
+  .tbl td:first-child{color:var(--ink);font-weight:700;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl .hl{color:var(--red);font-weight:800;}
+  .tbl .dk{color:#1A1A1A;font-weight:700;}
+  .tbl .neg{color:#B23A2A;font-weight:700;}
+
+  .tl{position:relative;padding-left:22px;}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line2);}
+  .tl-row{position:relative;display:grid;grid-template-columns:96px 1fr;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .tl-row:last-child{border-bottom:none;}
+  .tl-row::before{content:"";position:absolute;left:-21px;top:19px;width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:1.5px solid var(--line2);}
+  .tl-row.hot::before{background:var(--red);border-color:var(--red);}
+  .tl-row .y{font-size:11.5px;color:var(--ink3);font-weight:700;padding-top:2px;}
+  .tl-row .w{font-size:13.5px;line-height:1.7;}
+
+  .pyr{display:flex;flex-direction:column;gap:7px;align-items:center;margin:6px 0 8px;}
+  .pyr div{background:#fff;border:1px solid var(--line2);border-radius:4px;padding:10px 14px;text-align:center;
+    font-size:12.5px;font-weight:700;box-shadow:0 6px 14px -12px rgba(0,0,0,.2);}
+  .pyr div span{display:block;font-size:10px;font-weight:500;color:var(--ink3);margin-top:2px;}
+  .pyr div.l1{width:44%;}
+  .pyr div.l2{width:58%;}
+  .pyr div.l3{width:72%;}
+  .pyr div.l4{width:86%;}
+  .pyr div.l5{width:100%;background:linear-gradient(90deg,var(--red),#FF7A6B);border-color:var(--red);color:#fff;}
+  .pyr div.l5 span{color:#FFE0E4;}
+
+  .econ{background:#FFFBF9;border:1px solid var(--line);border-radius:10px;padding:18px;font-family:"Consolas","Menlo",monospace;
+    font-size:12px;line-height:1.9;color:#4A4440;overflow-x:auto;}
+  .econ .k{color:var(--red);}
+  .econ .v{color:#1A1A1A;font-weight:700;}
+  .econ .c{color:#A89E98;}
+
+  .risk-row{display:grid;grid-template-columns:24px 116px 1fr 64px;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+  .risk-row:last-child{border-bottom:none;}
+  .risk-row .i{font-size:11px;color:var(--ink3);font-weight:700;}
+  .risk-row .n{font-size:13.5px;font-weight:800;}
+  .risk-row .d{font-size:12.5px;color:var(--ink2);line-height:1.65;}
+  .risk-row .lv{font-size:10px;letter-spacing:.1em;text-align:center;padding:3px 0;border:1px solid;border-radius:3px;}
+  .lv.h{color:#9E1B2C;border-color:rgba(255,36,66,.4);background:rgba(255,36,66,.06);}
+  .lv.m{color:#8A5A4A;border-color:rgba(255,179,160,.8);background:rgba(255,217,204,.3);}
+
+  .judgments{background:var(--ink);color:#FFF6F2;border-radius:14px;padding:30px 28px;margin-bottom:52px;}
+  .jh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .jh h2{font-size:22px;font-weight:900;letter-spacing:-.02em;}
+  .jh span{font-size:10px;letter-spacing:.2em;color:#8E8680;margin-left:auto;}
+  .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;}
+  .jitem{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);}
+  .jitem .jn{font-size:11px;font-weight:900;color:#FF7A8C;padding-top:2px;}
+  .jitem h4{font-size:14px;font-weight:800;margin-bottom:3px;line-height:1.4;}
+  .jitem p{font-size:12px;color:#C9C0BC;line-height:1.7;}
+
+  .foot{border-top:2px solid var(--ink);padding-top:22px;font-size:11px;color:var(--ink3);line-height:1.9;}
+  .foot .src{display:grid;grid-template-columns:1fr 1fr;gap:1px 28px;margin-bottom:16px;}
+  .foot .src span{font-size:10.5px;}
+  .foot .src b{color:var(--ink2);}
+  .foot a{color:var(--red);text-decoration:none;border-bottom:1px solid rgba(255,36,66,.35);}
+  .foot .disc{margin-top:10px;font-size:10.5px;color:#A89E98;}
+
+  @media (max-width:980px){
+    .page{padding:24px 20px 60px;}
+    .hero{grid-template-columns:1fr;gap:28px;padding-bottom:30px;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(3,1fr);}
+    .metric:nth-child(3n){border-right:none;}
+    .metric:nth-child(-n+3){border-bottom:1px solid var(--line);}
+    .jgrid{grid-template-columns:1fr;}
+    .risk-row{grid-template-columns:22px 1fr 56px;gap:10px;}
+    .risk-row .d{grid-column:2 / span 2;font-size:12px;}
+    .tbl{min-width:560px;}
+    .sec-en{display:none;}
+    .note{width:280px;}
+  }
+  @media (max-width:560px){
+    h1{font-size:31px;}
+    .metrics{grid-template-columns:1fr 1fr;}
+    .metric:nth-child(3n){border-right:1px solid var(--line);}
+    .metric:nth-child(2n){border-right:none;}
+    .metric:nth-child(-n+4){border-bottom:1px solid var(--line);}
+    .metric:nth-child(n+5){border-bottom:none;}
+    .hud .hide-s{display:none;}
+    .tbl-wrap{overflow-x:visible;}
+    .tbl{min-width:0;font-size:11px;}
+    .tbl th,.tbl td{padding:8px 6px;}
+    .judgments{padding:22px 18px;}
+    .note{width:264px;}
+    .ntag{font-size:9px;padding:5px 8px;}
+    .ntag b{font-size:11px;}
+    .n1{right:-4px;} .n2{top:auto;bottom:-18px;left:2px;} .n3{top:auto;bottom:-18px;right:2px;}
+  }
+  @media print{
+    html,body{background:#fff !important;color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .page{max-width:100%;padding:0;}
+    .sec{margin-bottom:32px;}
+    .card,.judgments{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hud">
+    <span><b>AD ANALYSIS</b> / 033</span>
+    <span class="chip">RED</span>
+    <span class="sp"></span>
+    <span>2026-12-13</span>
+    <span class="hide-s">· 社区 / 种草</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">033 / 180 · 小红书 RED</div>
+      <div class="kicker">DECISION TRAFFIC, NOT GMV</div>
+      <h1>8 亿次搜索背后的<br>「<span class="mark">决策流量</span>」</h1>
+      <p class="subtitle">小红书<br><em>它不靠「成交」赚钱,靠「决策」赚钱</em></p>
+      <p class="lede">
+        2025 年营收 <strong>420 亿元</strong>,广告占 <strong>76%</strong>;净利预计 30 亿美元,估值目标 <strong>700 亿美元</strong>。
+        电商 GMV 8,500 亿,站内转化率却只有 <strong>0.7%-1.2%</strong>。
+      </p>
+      <div class="hero-tags">
+        <span>MAU 4 亿</span>
+        <span>日搜 8 亿次</span>
+        <span>世界杯转播</span>
+        <span>Redshop 出海</span>
+      </div>
+    </div>
+
+    <div class="note-wrap">
+      <div class="note">
+        <div class="search"><span class="ic">⌕</span><b>干皮 面霜</b><span>· 8 亿次/天</span><span class="go">搜索</span></div>
+        <div class="cover">
+          <span class="lab">秋冬自救</span>
+          <span class="big">干皮救星</span>
+        </div>
+        <div class="ntitle">秋冬干皮自救|这瓶面霜我回购了 3 次,真的不搓泥</div>
+        <div class="ntags"><span>#干皮</span><span>#面霜推荐</span><span>#秋冬护肤</span></div>
+        <div class="nauthor"><span class="avatar"></span>小圆同学<span class="likes">♡ 2.3万</span></div>
+      </div>
+      <div class="ntag n1"><b>4 亿</b>MAU</div>
+      <div class="ntag n2"><b>420 亿</b>2025 营收</div>
+      <div class="ntag n3"><b>700 亿美元</b>估值目标</div>
+    </div>
+  </header>
+
+  <!-- METRICS -->
+  <section class="metrics">
+    <div class="metric"><div class="v"><span class="rd">4</span><small>亿</small></div><div class="k">MAU</div></div>
+    <div class="metric"><div class="v"><span class="rd">8</span><small>亿次/天</small></div><div class="k">日搜索量</div></div>
+    <div class="metric"><div class="v"><span class="dk">420</span><small>亿元</small></div><div class="k">2025 营收</div></div>
+    <div class="metric"><div class="v"><span class="dk">76</span><small>%</small></div><div class="k">广告收入占比</div></div>
+    <div class="metric"><div class="v"><span class="rd">8,500</span><small>亿</small></div><div class="k">2025 电商 GMV</div></div>
+    <div class="metric"><div class="v"><span class="rd">700</span><small>亿美元</small></div><div class="k">IPO 估值目标</div></div>
+  </section>
+
+  <!-- 01 它是什么 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">从 PDF 到「超级社区」</h2><span class="sec-en">Company</span></div>
+    <div class="tl">
+      <div class="tl-row"><div class="y">2013</div><div class="w">上线「海外购物指南」PDF,后转 UGC 社区</div></div>
+      <div class="tl-row"><div class="y">2014</div><div class="w">试水跨境电商(自营)</div></div>
+      <div class="tl-row"><div class="y">2016-2018</div><div class="w">放弃自营,转「社区 + 广告」</div></div>
+      <div class="tl-row hot"><div class="y">2023</div><div class="w">第一次规模化盈利(净利 5 亿美元);确立<b>买手电商</b></div></div>
+      <div class="tl-row"><div class="y">2025</div><div class="w">净利 10 亿美元;TikTok 难民涌入</div></div>
+      <div class="tl-row hot"><div class="y">2026</div><div class="w">世界杯转播权(17 亿)、Redshop 出海、港股 IPO 传闻</div></div>
+    </div>
+    <div class="grid-4" style="margin-top:15px">
+      <div class="card"><span class="tag">MAU</span><h3>4 亿</h3><p>官方口径。</p></div>
+      <div class="card"><span class="tag">DAU</span><h3>1.35-1.7 亿</h3><p>日活跃用户区间。</p></div>
+      <div class="card"><span class="tag">Search</span><h3>8 亿次/天</h3><p>中文互联网的「决策入口」。</p></div>
+      <div class="card"><span class="tag">Gender</span><h3>女性 70%+</h3><p>男性用户正在被世界杯拉进来。</p></div>
+    </div>
+    <div class="warn"><b>口径提醒:</b>QuestMobile 监测 MAU 约 <b>2.45 亿</b>,与官方「4 亿」差异较大——面板数据 vs 官方口径,引用时需注明。</div>
+  </section>
+
+  <!-- 02 财务 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">财务:420 亿营收,30 亿美元净利</h2><span class="sec-en">Financials</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>指标</th><th>2025</th></tr></thead>
+        <tbody>
+          <tr><td>营收</td><td class="hl">420 亿元</td></tr>
+          <tr><td>广告收入</td><td class="hl">320 亿元(76%)</td></tr>
+          <tr><td>单品牌广告</td><td>144 亿元(占广告 45%)</td></tr>
+          <tr><td>净利润</td><td class="hl">约 30 亿美元</td></tr>
+          <tr><td>净利率</td><td>约 50%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-3" style="margin-top:15px">
+      <div class="card"><span class="tag">2023</span><div style="font-size:24px;font-weight:900;color:var(--red)">5 亿美元</div><p style="margin-top:5px">第一次规模化盈利。</p></div>
+      <div class="card"><span class="tag">2024</span><div style="font-size:24px;font-weight:900;color:var(--red)">10 亿美元</div><p style="margin-top:5px">利润翻倍。</p></div>
+      <div class="card"><span class="tag">2025E</span><div style="font-size:24px;font-weight:900;color:var(--red)">30 亿美元</div><p style="margin-top:5px">利润涨了六倍。</p></div>
+    </div>
+    <div class="quote">30 亿美元净利,对应 420 亿营收,净利率约 <b>50%</b>——这是「广告生意」的典型特征。</div>
+  </section>
+
+  <!-- 03 商业模式 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">商业模式:广告是现金牛,电商是想象力</h2><span class="sec-en">Model</span></div>
+    <div class="econ">
+<div><span class="c">// 收入结构(2025)</span></div>
+<div><span class="k">广告</span>  320 亿(76%)  <span class="c">← 信息流 / 搜索 / 蒲公英 / 开屏</span></div>
+<div><span class="k">电商</span>  其余        <span class="c">← 买手直播 / 店铺 / 笔记带货</span></div>
+<div><span class="k">出海</span>  Redshop 9 国 <span class="c">← 2026-06 上线</span></div>
+<div style="margin-top:6px"><span class="v">用户搜「干皮面霜」的那一刻,广告位就值钱了。</span></div>
+    </div>
+    <div class="grid-3" style="margin-top:15px">
+      <div class="card"><span class="tag">Ads</span><h3>76% 收入</h3><p>美妆、服饰、母婴、家居、旅游——品牌为「意图」付溢价。</p></div>
+      <div class="card"><span class="tag">E-com</span><h3>8,500 亿 GMV</h3><p>但站内转化率只有 0.7%-1.2%,「看而不买」。</p></div>
+      <div class="card"><span class="tag">Global</span><h3>Redshop</h3><p>美、英、澳等 9 国;TikTok 难民给了一次窗口。</p></div>
+    </div>
+    <div class="quote">广告养现在,电商赌未来,<b>出海和体育赌「下一个 4 亿」</b>。</div>
+  </section>
+
+  <!-- 04 电商 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">电商:买手,不是主播</h2><span class="sec-en">Commerce</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>角色</th><th>核心能力</th><th>代表</th></tr></thead>
+        <tbody>
+          <tr><td>主播</td><td>逼单、低价</td><td>抖音 / 快手</td></tr>
+          <tr><td class="hl">买手</td><td>选品、审美、种草</td><td>董洁、章小蕙、吴千语</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-4" style="margin-top:15px">
+      <div class="card"><span class="tag">1.6×</span><h3>爆品混资</h3><p>商品 GMV 为日常 1.6 倍。</p></div>
+      <div class="card"><span class="tag">2×</span><h3>买手福利券</h3><p>直播间 GMV 为日常 2 倍。</p></div>
+      <div class="card"><span class="tag">5×</span><h3>美妆个护</h3><p>报名买手 GMV 增长 5 倍。</p></div>
+      <div class="card"><span class="tag">3.4×</span><h3>文玩珠宝</h3><p>买手 GMV 为日常 3.4 倍。</p></div>
+    </div>
+    <div class="warn"><b>问题:</b>头部买手依赖(董洁一场几千万,难复制)、货盘同质化、用户「看」多于「买」——<b>买手电商的天花板,是「买手」本身。</b></div>
+  </section>
+
+  <!-- 05 人群 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">人群:五类人,五种「为什么刷小红书」</h2><span class="sec-en">Audience</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01</span><h3>一二线年轻女性</h3><p>美妆、穿搭、家居、旅行攻略。</p><p><b>「买之前,先搜一下。」</b></p></div>
+      <div class="card"><span class="tag">02</span><h3>精致妈妈</h3><p>母婴、教育、家庭收纳。</p><p><b>育儿决策、避坑。</b></p></div>
+      <div class="card"><span class="tag">03</span><h3>男性新用户</h3><p>数码、汽车、户外、球赛。</p><p><b>世界杯、TikTok 难民。</b></p></div>
+      <div class="card"><span class="tag">04</span><h3>品牌 / 商家</h3><p>种草、投放、转化。</p><p><b>「预算有限,先投小红书。」</b></p></div>
+      <div class="card"><span class="tag">05</span><h3>买手 / 创作者</h3><p>流量、选品、佣金。</p><p><b>「我不是卖货,我是分享。」</b></p></div>
+      <div class="card"><span class="tag">Insight</span><h3>共同点</h3><p>他们来小红书,不是「逛」,是「找答案」。</p><p><b>答案是它的产品。</b></p></div>
+    </div>
+  </section>
+
+  <!-- 06 场景 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">场景:八个具体时刻</h2><span class="sec-en">Scenes</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">01</span><h3>买面霜前</h3><p>搜「干皮 面霜」,看 20 篇笔记。</p></div>
+      <div class="card"><span class="tag">02</span><h3>装修前</h3><p>搜「小户型 收纳」,避坑。</p></div>
+      <div class="card"><span class="tag">03</span><h3>旅行前</h3><p>搜「大阪 攻略」,做行程。</p></div>
+      <div class="card"><span class="tag">04</span><h3>双 11</h3><p>蹲买手直播间,领券。</p></div>
+      <div class="card"><span class="tag">05</span><h3>世界杯</h3><p>看球、发弹幕、刷梗。</p></div>
+      <div class="card"><span class="tag">06</span><h3>求职 / 留学</h3><p>搜经验帖。</p></div>
+      <div class="card"><span class="tag">07</span><h3>探店</h3><p>搜「附近 咖啡」。</p></div>
+      <div class="card"><span class="tag">08</span><h3>送礼</h3><p>搜「送女友 礼物」。</p></div>
+    </div>
+    <p class="note-t">小红书的核心场景,是「决策前的那一次搜索」。</p>
+  </section>
+
+  <!-- 07 需求 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">需求:五层金字塔</h2><span class="sec-en">Needs</span></div>
+    <div class="pyr">
+      <div class="l1">内容<span>好看的图文/视频</span></div>
+      <div class="l2">信息<span>攻略、测评、避坑</span></div>
+      <div class="l3">审美<span>我也想这样生活</span></div>
+      <div class="l4">信任<span>真实分享</span></div>
+      <div class="l5">本质:「别买错、别踩坑」<span>降低决策风险</span></div>
+    </div>
+    <div class="quote">小红书卖的是<b>「决策的确定性」</b>。</div>
+  </section>
+
+  <!-- 08 竞争 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">竞争:抖音、淘宝、AI</h2><span class="sec-en">Competition</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>对手</th><th>威胁</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>抖音</td><td class="hl">高</td><td>流量更大、电商更强、也在做种草</td></tr>
+          <tr><td>淘宝 / 天猫</td><td class="hl">高</td><td>「种草→拔草」的终点,推「逛逛」</td></tr>
+          <tr><td>得物</td><td>中</td><td>年轻男性、潮流</td></tr>
+          <tr><td>B 站</td><td>中</td><td>中长视频、知识种草</td></tr>
+          <tr><td>大众点评 / 高德</td><td>中</td><td>本地生活</td></tr>
+          <tr><td>AI 搜索</td><td class="neg">高(长期)</td><td>直接给答案,替代「翻笔记」</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">小红书最怕的,不是「另一个社区」,是<b>「不用搜了」</b>。</div>
+  </section>
+
+  <!-- 09 风险 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">隐忧:六个可能死掉的地方</h2><span class="sec-en">Risks</span></div>
+    <div class="risk-row"><div class="i">01</div><div class="n">商业化侵蚀社区</div><div class="d">广告多了,信任就没了。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">02</div><div class="n">虚假种草</div><div class="d">63% 用户因「虚假信息」弃坑。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">03</div><div class="n">电商转化低</div><div class="d">0.7%-1.2%,看而不买。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">04</div><div class="n">IPO 对赌</div><div class="d">2026-12-31 前上市的对赌传闻。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">05</div><div class="n">AI 搜索替代</div><div class="d">大模型直接给答案。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">06</div><div class="n">监管</div><div class="d">内容治理、未成年人保护。</div><div class="lv m">中</div></div>
+    <div class="quote">最危险的不是「不赚钱」,是<b>「赚了钱,但用户不再信」</b>。</div>
+  </section>
+
+  <!-- JUDGMENTS -->
+  <section class="judgments">
+    <div class="jh"><h2>六个判断</h2><span>JUDGMENTS</span></div>
+    <div class="jgrid">
+      <div class="jitem"><div class="jn">01</div><div><h4>小红书是「决策流量」的生意</h4><p>用户带着问题来,品牌为「答案旁边的位置」付费——这是它和抖音最本质的区别。</p></div></div>
+      <div class="jitem"><div class="jn">02</div><div><h4>广告是现金牛,也是天花板</h4><p>76% 的收入来自广告,经济下行时,它比电商平台更脆弱。</p></div></div>
+      <div class="jitem"><div class="jn">03</div><div><h4>电商是「想象力」,不是「现在」</h4><p>8,500 亿 GMV 听着大,但转化率只有 1%——离「交易平台」还很远。</p></div></div>
+      <div class="jitem"><div class="jn">04</div><div><h4>世界杯是「破圈」,也是「冒险」</h4><p>17 亿版权换男性用户,但「看完球就走」的比例很高——拉新容易,留存难。</p></div></div>
+      <div class="jitem"><div class="jn">05</div><div><h4>出海是「第二曲线」,也是「第二次考试」</h4><p>Redshop 9 国上线;TikTok 难民给了一次窗口,但海外用户会不会「种草」还是未知数。</p></div></div>
+      <div class="jitem"><div class="jn">06</div><div><h4>终局:成为「消费决策入口」,或被 AI 绕过</h4><p>如果 AI 能直接回答「买什么」,小红书就从「入口」退到「内容库」——这是最大的长期风险。</p></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="src">
+      <span><b>CBNData/鲸商 2026-06-30</b> · 420 亿营收、广告 76%、净利 30 亿美元、估值</span>
+      <span><b>钛媒体/融中财经 2026-06-22</b> · 净利与营收指引、估值变化</span>
+      <span><b>36 氪 2026-06-18</b> · MAU 4 亿、DAU 1.7 亿、日搜 8 亿</span>
+      <span><b>QuestMobile 2026</b> · MAU 2.45 亿(面板口径)</span>
+      <span><b>网经社/亿邦 2026-11</b> · 双 11 战报、买手 GMV</span>
+      <span><b>证券时报 2026-07-22</b> · IPO 传闻辟谣</span>
+    </div>
+    配套长文:<a href="analysis.md">analysis.md</a> · 完整拆解(用户 / 财务 / 模式 / 电商 / 竞争 / 判断)
+    <span style="margin-left:12px">系列:<a href="../README.md">180 个广告 / 产品拆解</a></span>
+    <div class="disc">营收与净利为媒体测算/公司指引,非审计财报;MAU 存在「官方 4 亿」与「QuestMobile 2.45 亿」两个口径;GMV 为平台口径,不等于收入;估值来自一级/二级市场传闻。个人研究记录,不构成投资建议。</div>
+  </footer>
+
+</div>
+</body>
+</html>

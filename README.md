@@ -7,7 +7,7 @@
 
 ## 进度
 
-**32 / 180**
+**33 / 180**
 
 | # | 对象 | 赛道 | 日期 | 可视化 | 长文 |
 |:--:|---|---|---|:--:|:--:|
@@ -43,6 +43,7 @@
 | 030 | **安克创新** | 消费电子出海 / 品牌矩阵 | 2026-12-10 | [HTML](030-anker/index.html) · [预览图](030-anker/preview.png) | [analysis.md](030-anker/analysis.md) |
 | 031 | **乐高** | 玩具 / IP 与系统 | 2026-12-11 | [HTML](031-lego/index.html) · [预览图](031-lego/preview.png) | [analysis.md](031-lego/analysis.md) |
 | 032 | **波司登** | 羽绒服 / 服装品牌 | 2026-12-12 | [HTML](032-bosideng/index.html) · [预览图](032-bosideng/preview.png) | [analysis.md](032-bosideng/analysis.md) |
+| 033 | **小红书** | 社区 / 种草经济 | 2026-12-13 | [HTML](033-xiaohongshu/index.html) · [预览图](033-xiaohongshu/preview.png) | [analysis.md](033-xiaohongshu/analysis.md) |
 
 ## 每篇包含什么
 
