@@ -1,0 +1,462 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopee · 东南亚电商的「三国杀」赢家 | 034</title>
+<style>
+  :root{
+    --bg:#0B0F16;
+    --card:#121924;
+    --card2:#0E141D;
+    --line:#1F2A38;
+    --line2:#2C3B4D;
+    --ink:#EDF2F7;
+    --ink2:#A6B3C2;
+    --ink3:#6B7A8B;
+    --orange:#EE4D2D;
+    --orange-d:#B93A1F;
+    --teal:#2BB3A3;
+    --yellow:#FFC53D;
+    --shadow:0 24px 48px -30px rgba(0,0,0,.95);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 500px at 84% -8%, rgba(238,77,45,.10), transparent 60%),
+      radial-gradient(700px 420px at 2% 45%, rgba(43,179,163,.05), transparent 60%);
+  }
+  .page{max-width:1180px;margin:0 auto;padding:34px 40px 80px;}
+
+  .hud{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.18em;color:var(--ink3);
+    text-transform:uppercase;padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:40px;}
+  .hud .dot{width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange);}
+  .hud .sp{flex:1;}
+  .hud b{color:var(--ink2);}
+
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-bottom:44px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;color:var(--orange);
+    font-weight:700;margin-bottom:18px;text-transform:uppercase;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--orange);display:block;}
+  h1{font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.04em;font-weight:900;margin-bottom:14px;}
+  h1 .mark{color:var(--orange);}
+  .kicker{font-size:11.5px;letter-spacing:.28em;color:var(--ink3);margin-bottom:16px;font-weight:700;}
+  .subtitle{font-size:clamp(20px,2.2vw,27px);line-height:1.5;font-weight:600;margin-bottom:18px;}
+  .subtitle em{font-style:normal;border-bottom:3px solid rgba(238,77,45,.4);padding-bottom:2px;}
+  .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:600px;}
+  .lede strong{color:var(--ink);font-weight:700;border-bottom:2px solid rgba(255,197,61,.5);}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-tags span{font-size:10.5px;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--line2);
+    border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.02);}
+
+  /* phone */
+  .ph-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:410px;}
+  .phone{width:280px;height:400px;border-radius:28px;background:#0E141D;border:6px solid #1D2937;
+    box-shadow:var(--shadow);overflow:hidden;position:relative;}
+  .p-top{background:var(--orange);padding:12px 12px 10px;}
+  .p-top .brand{font-size:9px;letter-spacing:.16em;color:#FFE3DB;font-weight:800;}
+  .p-search{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:5px 9px;margin-top:7px;
+    font-size:9.5px;color:#5A5652;}
+  .p-search .go{margin-left:auto;color:var(--orange);font-weight:800;}
+  .p-banner{margin:9px 10px 0;height:64px;border-radius:8px;position:relative;overflow:hidden;
+    background:linear-gradient(120deg,#FF7A4D,#EE4D2D 55%,#B93A1F);}
+  .p-banner b{position:absolute;left:10px;top:11px;font-size:14px;letter-spacing:.02em;color:#fff;}
+  .p-banner span{position:absolute;left:10px;bottom:9px;font-size:8px;color:#FFE0D8;letter-spacing:.08em;}
+  .p-banner i{position:absolute;right:-14px;top:-14px;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.14);}
+  .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:8px 10px 0;}
+  .p-item{background:#141D29;border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+  .p-img{height:56px;background:linear-gradient(140deg,#FFD9CC,#FFB3A0);}
+  .p-item:nth-child(2) .p-img{background:linear-gradient(140deg,#BFE8E2,#7FCFC6);}
+  .p-item:nth-child(3) .p-img{background:linear-gradient(140deg,#FFE7B0,#FFC53D);}
+  .p-item:nth-child(4) .p-img{background:linear-gradient(140deg,#C9D6FF,#91A8F5);}
+  .p-item .pr{display:flex;align-items:baseline;gap:3px;padding:4px 6px 5px;}
+  .p-item .pr b{font-size:10px;color:var(--orange);font-weight:900;}
+  .p-item .pr span{font-size:7px;color:var(--ink3);}
+  .p-nav{position:absolute;left:0;right:0;bottom:0;height:34px;background:#0B1119;border-top:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-around;font-size:7.5px;color:var(--ink3);}
+  .p-nav .on{color:var(--orange);}
+  .ptag{position:absolute;background:rgba(11,15,22,.95);border:1px solid var(--line2);border-radius:8px;padding:6px 10px;
+    font-size:10px;color:var(--ink2);line-height:1.3;box-shadow:var(--shadow);white-space:nowrap;z-index:3;}
+  .ptag b{display:block;font-size:13px;color:var(--ink);font-weight:800;}
+  .p1{top:6px;left:-18px;border-color:rgba(238,77,45,.45);}
+  .p2{top:150px;right:-26px;border-color:rgba(43,179,163,.45);}
+  .p3{bottom:-14px;right:-8px;left:auto;border-color:rgba(255,197,61,.45);}
+
+  .metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--orange);border-bottom:1px solid var(--line);margin-bottom:60px;}
+  .metric{padding:20px 13px 18px;border-right:1px solid var(--line);}
+  .metric:last-child{border-right:none;}
+  .metric .v{font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .metric .v small{font-size:11px;font-weight:600;margin-left:1px;color:var(--ink2);}
+  .metric .v .or{color:var(--orange);}
+  .metric .v .te{color:var(--teal);}
+  .metric .k{font-size:10.5px;color:var(--ink3);margin-top:6px;}
+
+  .sec{margin-bottom:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:11px;}
+  .sec-num{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#0B0F16;background:var(--orange);border-radius:3px;padding:2px 7px;}
+  .sec-title{font-size:21px;font-weight:800;letter-spacing:-.01em;}
+  .sec-en{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-left:auto;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--orange),transparent 72%);opacity:.6;}
+  .card .tag{display:inline-block;font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:9px;text-transform:uppercase;}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:7px;line-height:1.4;}
+  .card p{font-size:13px;line-height:1.8;color:var(--ink2);}
+  .card p + p{margin-top:7px;}
+
+  .quote{border-left:2px solid var(--orange);padding:3px 0 3px 15px;margin:18px 0;font-size:13.5px;color:var(--ink2);line-height:1.85;}
+  .quote b{color:var(--ink);}
+  .note{font-size:11.5px;color:var(--ink3);line-height:1.75;margin-top:10px;}
+  .warn{background:rgba(238,77,45,.09);border:1px solid rgba(238,77,45,.28);border-radius:8px;padding:12px 15px;
+    font-size:12px;color:#F2B5A6;line-height:1.75;margin-top:13px;}
+
+  .tbl-wrap{overflow-x:auto;}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tbl th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;text-transform:uppercase;
+    padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.6;}
+  .tbl td:first-child{color:var(--ink);font-weight:700;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl .hl{color:var(--orange);font-weight:800;}
+  .tbl .te{color:var(--teal);font-weight:700;}
+  .tbl .neg{color:#E58A8A;font-weight:700;}
+
+  .tl{position:relative;padding-left:22px;}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line2);}
+  .tl-row{position:relative;display:grid;grid-template-columns:96px 1fr;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .tl-row:last-child{border-bottom:none;}
+  .tl-row::before{content:"";position:absolute;left:-21px;top:19px;width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:1.5px solid var(--line2);}
+  .tl-row.hot::before{background:var(--orange);border-color:var(--orange);}
+  .tl-row .y{font-size:11.5px;color:var(--ink3);font-weight:700;padding-top:2px;}
+  .tl-row .w{font-size:13.5px;line-height:1.7;}
+
+  .pyr{display:flex;flex-direction:column;gap:7px;align-items:center;margin:6px 0 8px;}
+  .pyr div{background:linear-gradient(180deg,rgba(238,77,45,.12),rgba(238,77,45,.03));
+    border:1px solid rgba(238,77,45,.3);border-radius:6px;padding:10px 14px;text-align:center;
+    font-size:12.5px;font-weight:700;}
+  .pyr div span{display:block;font-size:10px;font-weight:500;color:var(--ink3);margin-top:2px;}
+  .pyr div.l1{width:44%;}
+  .pyr div.l2{width:58%;}
+  .pyr div.l3{width:72%;}
+  .pyr div.l4{width:86%;}
+  .pyr div.l5{width:100%;background:linear-gradient(90deg,var(--orange),var(--yellow));border-color:var(--orange);color:#1A0B06;}
+  .pyr div.l5 span{color:#3A1B10;font-weight:700;}
+
+  .econ{background:#0C1219;border:1px solid var(--line);border-radius:10px;padding:18px;font-family:"Consolas","Menlo",monospace;
+    font-size:12px;line-height:1.9;color:#D2DEE9;overflow-x:auto;}
+  .econ .k{color:var(--orange);}
+  .econ .v{color:var(--teal);}
+  .econ .c{color:#5A6B7B;}
+
+  .risk-row{display:grid;grid-template-columns:24px 116px 1fr 64px;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+  .risk-row:last-child{border-bottom:none;}
+  .risk-row .i{font-size:11px;color:var(--ink3);font-weight:700;}
+  .risk-row .n{font-size:13.5px;font-weight:800;}
+  .risk-row .d{font-size:12.5px;color:var(--ink2);line-height:1.65;}
+  .risk-row .lv{font-size:10px;letter-spacing:.1em;text-align:center;padding:3px 0;border:1px solid;border-radius:3px;}
+  .lv.h{color:#F0A79D;border-color:rgba(238,77,45,.45);background:rgba(238,77,45,.1);}
+  .lv.m{color:#9FE0D8;border-color:rgba(43,179,163,.4);background:rgba(43,179,163,.08);}
+
+  .judgments{background:linear-gradient(180deg,rgba(238,77,45,.08),rgba(238,77,45,.012));
+    border:1px solid rgba(238,77,45,.24);border-radius:14px;padding:30px 28px;margin-bottom:52px;}
+  .jh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .jh h2{font-size:22px;font-weight:900;letter-spacing:-.02em;}
+  .jh span{font-size:10px;letter-spacing:.2em;color:var(--ink3);margin-left:auto;}
+  .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;}
+  .jitem{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07);}
+  .jitem .jn{font-size:11px;font-weight:900;color:var(--orange);padding-top:2px;}
+  .jitem h4{font-size:14px;font-weight:800;margin-bottom:3px;line-height:1.4;}
+  .jitem p{font-size:12px;color:var(--ink2);line-height:1.7;}
+
+  .foot{border-top:1px solid var(--line);padding-top:22px;font-size:11px;color:var(--ink3);line-height:1.9;}
+  .foot .src{display:grid;grid-template-columns:1fr 1fr;gap:1px 28px;margin-bottom:16px;}
+  .foot .src span{font-size:10.5px;}
+  .foot .src b{color:var(--ink2);}
+  .foot a{color:var(--orange);text-decoration:none;border-bottom:1px solid rgba(238,77,45,.35);}
+  .foot .disc{margin-top:10px;font-size:10.5px;color:#4F5F6D;}
+
+  @media (max-width:980px){
+    .page{padding:24px 20px 60px;}
+    .hero{grid-template-columns:1fr;gap:28px;padding-bottom:30px;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(3,1fr);}
+    .metric:nth-child(3n){border-right:none;}
+    .metric:nth-child(-n+3){border-bottom:1px solid var(--line);}
+    .jgrid{grid-template-columns:1fr;}
+    .risk-row{grid-template-columns:22px 1fr 56px;gap:10px;}
+    .risk-row .d{grid-column:2 / span 2;font-size:12px;}
+    .tbl{min-width:560px;}
+    .sec-en{display:none;}
+    .phone{width:260px;height:380px;}
+  }
+  @media (max-width:560px){
+    h1{font-size:31px;}
+    .metrics{grid-template-columns:1fr 1fr;}
+    .metric:nth-child(3n){border-right:1px solid var(--line);}
+    .metric:nth-child(2n){border-right:none;}
+    .metric:nth-child(-n+4){border-bottom:1px solid var(--line);}
+    .metric:nth-child(n+5){border-bottom:none;}
+    .hud .hide-s{display:none;}
+    .tbl-wrap{overflow-x:visible;}
+    .tbl{min-width:0;font-size:11px;}
+    .tbl th,.tbl td{padding:8px 6px;}
+    .judgments{padding:22px 18px;}
+    .phone{width:238px;height:350px;}
+    .ptag{font-size:9px;padding:5px 8px;}
+    .ptag b{font-size:11px;}
+    .p1{left:0;} .p2{right:0;} .p3{left:auto;right:0;}
+  }
+  @media print{
+    html,body{background:#fff !important;color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .page{max-width:100%;padding:0;}
+    .sec{margin-bottom:32px;}
+    .card,.judgments{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hud">
+    <span class="dot"></span>
+    <span><b>AD ANALYSIS</b> / 034</span>
+    <span class="sp"></span>
+    <span>2026-12-14</span>
+    <span class="hide-s">· 东南亚电商</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">034 / 180 · Shopee · Sea Limited</div>
+      <div class="kicker">THE TAKER OF SOUTHEAST ASIA</div>
+      <h1>东南亚电商的<br>「<span class="mark">三国杀</span>」赢家</h1>
+      <p class="subtitle">Shopee<br><em>用「补贴 + 物流 + 金融」把规模,换成了利润</em></p>
+      <p class="lede">
+        2025 年 GMV <strong>1,274 亿美元</strong>,Sea 净利 <strong>16.1 亿美元</strong>;2026 Q3 Shopee GMV 397 亿(+23.3%),
+        收入却涨了 <strong>41.3%</strong>——<strong>它的利润,来自「抽成」,不是「卖货」。</strong>
+      </p>
+      <div class="hero-tags">
+        <span>GMV $127.4B</span>
+        <span>4 亿买家</span>
+        <span>Take rate 11.6%</span>
+        <span>巴西第二战场</span>
+      </div>
+    </div>
+
+    <div class="ph-wrap">
+      <div class="phone">
+        <div class="p-top">
+          <div class="brand">S H O P E E</div>
+          <div class="p-search"><span>⌕</span>手机壳 9.9 包邮<span class="go">搜索</span></div>
+        </div>
+        <div class="p-banner"><i></i><b>12.12 大促</b><span>整点抢券 · 免运费</span></div>
+        <div class="p-grid">
+          <div class="p-item"><div class="p-img"></div><div class="pr"><b>¥9.9</b><span>已售 1.2万</span></div></div>
+          <div class="p-item"><div class="p-img"></div><div class="pr"><b>¥19.9</b><span>已售 8600</span></div></div>
+          <div class="p-item"><div class="p-img"></div><div class="pr"><b>¥29.9</b><span>已售 5400</span></div></div>
+          <div class="p-item"><div class="p-img"></div><div class="pr"><b>¥49.0</b><span>已售 3100</span></div></div>
+        </div>
+        <div class="p-nav"><span class="on">首页</span><span>直播</span><span>购物车</span><span>我的</span></div>
+      </div>
+      <div class="ptag p1"><b>$127.4B</b>2025 GMV</div>
+      <div class="ptag p2"><b>11.6%</b>Take rate</div>
+      <div class="ptag p3"><b>4 亿</b>活跃买家</div>
+    </div>
+  </header>
+
+  <!-- METRICS -->
+  <section class="metrics">
+    <div class="metric"><div class="v"><span class="or">127.4</span><small>十亿美元</small></div><div class="k">2025 GMV(+26.8%)</div></div>
+    <div class="metric"><div class="v"><span class="or">16.6</span><small>十亿美元</small></div><div class="k">2025 Shopee 收入</div></div>
+    <div class="metric"><div class="v"><span class="te">16.1</span><small>十亿美元</small></div><div class="k">2025 Sea 净利</div></div>
+    <div class="metric"><div class="v"><span class="te">39.7</span><small>十亿美元</small></div><div class="k">2026 Q3 Shopee GMV</div></div>
+    <div class="metric"><div class="v"><span class="or">11.6</span><small>%</small></div><div class="k">核心 take rate</div></div>
+    <div class="metric"><div class="v"><span class="or">53</span><small>%</small></div><div class="k">东南亚 GMV 份额</div></div>
+  </section>
+
+  <!-- 01 它是什么 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">Sea 的三驾马车</h2><span class="sec-en">Company</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Shopee</span><h3>电商平台</h3><p>2025 GMV <b>1,274 亿美元</b>,收入 166 亿;<b>约 4 亿活跃买家</b>、2,000 万卖家。</p></div>
+      <div class="card"><span class="tag">Monee</span><h3>消费金融</h3><p>2025 贷款余额 <b>92 亿美元</b>(+80.4%),收入 38 亿(+60.1%)。</p></div>
+      <div class="card"><span class="tag">Garena</span><h3>游戏</h3><p>Free Fire、Arena of Valor;2025 收入 24 亿,bookings 29 亿。</p></div>
+    </div>
+    <div class="econ" style="margin-top:15px">
+<div><span class="c">// 三段式飞轮</span></div>
+<div><span class="k">Shopee</span>  电商 → 拉新 / 交易 / 数据</div>
+<div><span class="k">Monee</span>   金融 → 放贷 / 支付 / 保险</div>
+<div><span class="k">Garena</span>  游戏 → 现金流 / 用户时长</div>
+<div style="margin-top:6px"><span class="v">电商是入口,金融是利润,游戏是现金牛。</span></div>
+    </div>
+    <div class="quote">一句话:<b>Shopee 不是「卖货的」,是「收租的」。</b></div>
+  </section>
+
+  <!-- 02 财务 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">财务:2025 净利 16 亿美元</h2><span class="sec-en">Financials</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>指标</th><th>2025</th><th>2026 Q3</th></tr></thead>
+        <tbody>
+          <tr><td>Sea 营收</td><td class="hl">229.4 亿(+36.4%)</td><td class="hl">85.8 亿(+43.4%)</td></tr>
+          <tr><td>Sea 净利</td><td class="hl">16.1 亿(2024:4.48 亿)</td><td>5.03 亿(+34.0%)</td></tr>
+          <tr><td>Sea 调整后 EBITDA</td><td>34.4 亿(+75.2%)</td><td>9.31 亿(+28.9%)</td></tr>
+          <tr><td>Shopee GMV</td><td>1,274 亿(+26.8%)</td><td>397 亿(+23.3%)</td></tr>
+          <tr><td>Shopee 收入</td><td>166 亿(+33.4%)</td><td>61 亿(+41.3%)</td></tr>
+          <tr><td>Shopee EBITDA</td><td>8.81 亿(2024:1.56 亿)</td><td>2.69 亿(+44.7%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn"><b>注意:</b>2026 Q3 收入增速(41.3%)远高于 GMV 增速(23.3%)——<b>增长来自「变现率」,不是「多卖货」。</b></div>
+  </section>
+
+  <!-- 03 商业模式 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">商业模式:从「补贴」到「抽成」</h2><span class="sec-en">Model</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>收入</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>佣金</td><td>交易抽成</td></tr>
+          <tr><td>广告</td><td>站内搜索 / 展示广告</td></tr>
+          <tr><td>增值服务</td><td>物流、支付、营销工具</td></tr>
+          <tr><td>自营(1P)</td><td>占比小</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-3" style="margin-top:15px">
+      <div class="card"><span class="tag">Take rate</span><h3>11.6%</h3><p>2026 Q3 核心市场收入 / GMV;一年前 9.5%。</p></div>
+      <div class="card"><span class="tag">Math</span><h3>每 1 个点</h3><p>≈ 400 亿美元 GMV → 4 亿美元收入。</p></div>
+      <div class="card"><span class="tag">Result</span><h3>利润引擎</h3><p>Shopee EBITDA 从 1.56 亿 → 8.81 亿(两年)。</p></div>
+    </div>
+    <div class="quote">Shopee 的利润,不是从「卖货」里省出来的,<b>是从「抽成」里长出来的。</b></div>
+  </section>
+
+  <!-- 04 市场 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">市场:东南亚 53%,TikTok Shop 在追</h2><span class="sec-en">Market</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Share</span><h3>53%</h3><p>2025 年东南亚平台电商 GMV 份额(Momentum Works),六市场第一。</p></div>
+      <div class="card"><span class="tag">Rival</span><h3>TikTok Shop</h3><p>GMV 从 2024 年 226 亿 → 2025 年 <b>456 亿美元</b>,一年翻倍。</p></div>
+      <div class="card"><span class="tag">Cube</span><h3>61% → 55%</h3><p>2026 H1 份额(Cube,物理商品 GMV),被内容电商侵蚀。</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card"><span class="tag">Brazil</span><h3>第二战场</h3><p>Q3 2026 GMV <b>379 亿雷亚尔</b>(2025 同期 288 亿),年化约 290 亿美元;物流中心 26 个(+60%)。</p></div>
+      <div class="card"><span class="tag">Guidance</span><h3>2026 指引</h3><p>GMV 增长约 <b>25%</b>;全年 EBITDA 不低于 2025 年。</p></div>
+    </div>
+    <div class="quote">东南亚是「守城」,<b>巴西是「攻城」</b>。</div>
+  </section>
+
+  <!-- 05 人群 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">人群:五类人,五种「为什么用 Shopee」</h2><span class="sec-en">Audience</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01</span><h3>价格敏感消费者</h3><p>要便宜、包邮、优惠券。</p><p><b>「同样的东西,这里最便宜。」</b></p></div>
+      <div class="card"><span class="tag">02</span><h3>中小卖家</h3><p>要低门槛开店、流量、物流。</p><p><b>「不用建站,不用仓储,就能卖到全国。」</b></p></div>
+      <div class="card"><span class="tag">03</span><h3>品牌商家</h3><p>要旗舰店、广告、达人。</p><p><b>新品首发、大促。</b></p></div>
+      <div class="card"><span class="tag">04</span><h3>跨境卖家</h3><p>要从中国直发东南亚。</p><p><b>义乌 / 深圳产业带。</b></p></div>
+      <div class="card"><span class="tag">05</span><h3>借款用户</h3><p>要消费分期、小微贷款。</p><p><b>品牌: Monee。</b></p></div>
+      <div class="card"><span class="tag">Insight</span><h3>共同点</h3><p>他们来 Shopee,是因为「便宜 + 方便 + 有人送货」。</p><p><b>省钱的确定性。</b></p></div>
+    </div>
+  </section>
+
+  <!-- 06 场景 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">场景:八个具体时刻</h2><span class="sec-en">Scenes</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">01</span><h3>双 11</h3><p>整点抢券、免运费。</p></div>
+      <div class="card"><span class="tag">02</span><h3>日常下单</h3><p>9.9 包邮的手机壳。</p></div>
+      <div class="card"><span class="tag">03</span><h3>直播带货</h3><p>主播喊「3、2、1,上链接」。</p></div>
+      <div class="card"><span class="tag">04</span><h3>跨境购物</h3><p>中国卖家直发。</p></div>
+      <div class="card"><span class="tag">05</span><h3>大促</h3><p>9.9 / 10.10 / 11.11 / 12.12。</p></div>
+      <div class="card"><span class="tag">06</span><h3>支付</h3><p>ShopeePay 扫码。</p></div>
+      <div class="card"><span class="tag">07</span><h3>借款</h3><p>先用后付、分期。</p></div>
+      <div class="card"><span class="tag">08</span><h3>收货</h3><p>SPX 快递,2-3 天到。</p></div>
+    </div>
+    <p class="note">Shopee 的核心场景,是「每一次想省钱的瞬间」。</p>
+  </section>
+
+  <!-- 07 需求 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">需求:五层金字塔</h2><span class="sec-en">Needs</span></div>
+    <div class="pyr">
+      <div class="l1">价格<span>全网最低</span></div>
+      <div class="l2">选择<span>什么都买得到</span></div>
+      <div class="l3">便利<span>配送快、支付顺</span></div>
+      <div class="l4">信任<span>正品、退款、售后</span></div>
+      <div class="l5">本质:「用更少的钱,过得更好」<span>省钱的确定性</span></div>
+    </div>
+    <div class="quote">Shopee 卖的是<b>「省钱的确定性」</b>。</div>
+  </section>
+
+  <!-- 08 竞争 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">竞争:三场战争</h2><span class="sec-en">Competition</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>战场</th><th>对手</th><th>威胁</th></tr></thead>
+        <tbody>
+          <tr><td>东南亚</td><td>TikTok Shop / Tokopedia</td><td class="neg">高(内容电商)</td></tr>
+          <tr><td>东南亚</td><td>Lazada(阿里)</td><td>中</td></tr>
+          <tr><td>东南亚</td><td>Temu</td><td>中</td></tr>
+          <tr><td>拉美</td><td>Mercado Libre</td><td class="neg">高</td></tr>
+          <tr><td>拉美</td><td>Amazon</td><td>中</td></tr>
+          <tr><td>金融</td><td>本地银行 / 钱包</td><td>中</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">Shopee 最大的对手,不是「另一个货架」,是<b>「内容 + 低价」的 TikTok Shop</b>。</div>
+  </section>
+
+  <!-- 09 风险 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">隐忧:六个可能死掉的地方</h2><span class="sec-en">Risks</span></div>
+    <div class="risk-row"><div class="i">01</div><div class="n">TikTok Shop 竞争</div><div class="d">GMV 一年翻倍,份额被抢。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">02</div><div class="n">巴西投入</div><div class="d">物流、补贴烧钱,盈利难。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">03</div><div class="n">金融坏账</div><div class="d">Monee 贷款 126 亿,NPL 1.3%。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">04</div><div class="n">游戏依赖</div><div class="d">Garena 贡献 16.6 亿美元 EBITDA。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">05</div><div class="n">监管</div><div class="d">印尼 / 越南 / 泰国电商规则。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">06</div><div class="n">汇率</div><div class="d">雷亚尔、印尼盾波动。</div><div class="lv m">中</div></div>
+    <div class="quote">最危险的不是「份额掉了」,是<b>「为了份额,又回到烧钱模式」</b>。</div>
+  </section>
+
+  <!-- JUDGMENTS -->
+  <section class="judgments">
+    <div class="jh"><h2>六个判断</h2><span>JUDGMENTS</span></div>
+    <div class="jgrid">
+      <div class="jitem"><div class="jn">01</div><div><h4>Shopee 是「三段式飞轮」,不是单一电商</h4><p>电商拉新、金融变现、游戏供血——三条腿走路,比一条腿稳。</p></div></div>
+      <div class="jitem"><div class="jn">02</div><div><h4>利润来自「take rate」,不是「GMV」</h4><p>GMV 增长 23%,收入增长 41%——变现率提升,才是利润的来源。</p></div></div>
+      <div class="jitem"><div class="jn">03</div><div><h4>份额在掉,但这不是坏事</h4><p>从 61% 到 55%,但 EBITDA 从 1.56 亿涨到 8.8 亿——少赚份额、多赚利润。</p></div></div>
+      <div class="jitem"><div class="jn">04</div><div><h4>TikTok Shop 是「内容电商」的降维打击</h4><p>它用「刷视频」替代「搜商品」——这是 Shopee 货架模式的结构性威胁。</p></div></div>
+      <div class="jitem"><div class="jn">05</div><div><h4>巴西是「第二曲线」,也是「第二战场」</h4><p>年化 290 亿美元,26 个物流中心——拉美赢了,Shopee 就是全球电商第三极。</p></div></div>
+      <div class="jitem"><div class="jn">06</div><div><h4>终局:从「东南亚淘宝」到「东南亚的支付宝 + 拼多多」</h4><p>未来的 Shopee,不只是卖货,而是支付、金融、物流、内容的本地生活基础设施。</p></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="src">
+      <span><b>Sea FY2025 财报(2026-03-03)</b> · 营收 229.4 亿、净利 16.1 亿、Shopee GMV</span>
+      <span><b>Sea Q3 2026 财报(2026-11-10)</b> · 营收 85.8 亿、净利 5.03 亿、Shopee GMV 397 亿</span>
+      <span><b>Momentum Works 2026-04</b> · 东南亚份额 53%</span>
+      <span><b>Cube 2026</b> · 份额 61%→55%、TikTok Shop 数据</span>
+      <span><b>Shopee 巴西官网 2026</b> · 26 个物流中心</span>
+      <span><b>公开报道</b> · TikTok Shop GMV 456 亿、巴西 GMV</span>
+    </div>
+    配套长文:<a href="analysis.md">analysis.md</a> · 完整拆解(三驾马车 / 财务 / 模式 / 市场 / 竞争 / 判断)
+    <span style="margin-left:12px">系列:<a href="../README.md">180 个广告 / 产品拆解</a></span>
+    <div class="disc">GMV 为平台口径,不等于收入;份额为第三方测算,口径不一(Momentum Works/Cube);「核心市场收入」不含物流等增值服务;巴西 GMV 以雷亚尔计。个人研究记录,不构成投资建议。</div>
+  </footer>
+
+</div>
+</body>
+</html>
