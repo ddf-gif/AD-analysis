@@ -1,0 +1,476 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify · 独立站的「卖铲人」 | 035</title>
+<style>
+  :root{
+    --bg:#F7F9F3;
+    --card:#FFFFFF;
+    --ink:#14181C;
+    --ink2:#565E66;
+    --ink3:#8C948C;
+    --line:#E6E9DD;
+    --line2:#D4DAC6;
+    --green:#5E8E3E;
+    --green-d:#3F6A28;
+    --lime:#B4E33D;
+    --purple:#5A31F4;
+    --soft:#EEF6E3;
+    --shadow:0 20px 40px -28px rgba(40,60,30,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 10% 6%, rgba(94,142,62,.07), transparent 42%),
+      radial-gradient(circle at 88% 20%, rgba(180,227,61,.18), transparent 40%);
+  }
+  .page{max-width:1180px;margin:0 auto;padding:34px 40px 80px;}
+
+  .hud{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.18em;color:var(--ink3);
+    text-transform:uppercase;padding-bottom:13px;border-bottom:2px solid var(--ink);margin-bottom:40px;}
+  .hud .sp{flex:1;}
+  .hud b{color:var(--ink2);}
+  .hud .chip{background:var(--green);color:#fff;padding:2px 8px;font-size:9.5px;border-radius:2px;letter-spacing:.1em;}
+
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-bottom:44px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;color:var(--green);
+    font-weight:700;margin-bottom:18px;text-transform:uppercase;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--green);display:block;}
+  h1{font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.04em;font-weight:900;margin-bottom:14px;}
+  h1 .mark{color:var(--green);}
+  .kicker{font-size:11.5px;letter-spacing:.28em;color:var(--ink3);margin-bottom:16px;font-weight:700;}
+  .subtitle{font-size:clamp(20px,2.2vw,27px);line-height:1.5;font-weight:600;margin-bottom:18px;}
+  .subtitle em{font-style:normal;border-bottom:3px solid var(--soft);padding-bottom:2px;}
+  .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:600px;}
+  .lede strong{color:var(--ink);font-weight:700;background:linear-gradient(transparent 62%, rgba(180,227,61,.4) 62%);}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-tags span{font-size:10.5px;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--line2);
+    border-radius:999px;padding:4px 11px;background:#fff;}
+
+  /* store */
+  .shop-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:430px;}
+  .shop{width:300px;background:#fff;border-radius:12px;border:1px solid var(--line2);box-shadow:var(--shadow);
+    overflow:hidden;position:relative;z-index:2;}
+  .sbar{display:flex;align-items:center;gap:5px;padding:9px 11px;background:#F2F4EC;border-bottom:1px solid var(--line);}
+  .sbar i{width:7px;height:7px;border-radius:50%;background:#D3D8C7;display:block;}
+  .sbar .url{margin-left:6px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:8px;
+    color:var(--ink3);padding:2px 9px;flex:1;text-align:center;}
+  .simg{height:130px;background:linear-gradient(140deg,#DCEBC9,#B4E33D 70%,#8FBF3F);position:relative;}
+  .simg b{position:absolute;left:12px;bottom:10px;font-size:9px;letter-spacing:.14em;color:#22350F;font-weight:800;}
+  .sinfo{padding:10px 12px 12px;}
+  .sinfo .p{font-size:12.5px;font-weight:800;}
+  .sinfo .d{font-size:9px;color:var(--ink3);margin-top:2px;}
+  .sprice{display:flex;align-items:baseline;gap:5px;margin-top:7px;}
+  .sprice b{font-size:16px;font-weight:900;}
+  .sprice span{font-size:8px;color:var(--ink3);text-decoration:line-through;}
+  .btn-add{margin-top:9px;background:var(--green);color:#fff;text-align:center;font-size:10px;font-weight:800;
+    padding:8px;border-radius:6px;letter-spacing:.06em;}
+  .btn-pay{margin-top:6px;background:var(--purple);color:#fff;text-align:center;font-size:10px;font-weight:800;
+    padding:8px;border-radius:6px;letter-spacing:.06em;}
+  .chat{background:#F7FAF0;border-top:1px solid var(--line);padding:10px 12px;}
+  .chat .q{font-size:9px;color:var(--ink2);line-height:1.5;}
+  .chat .q b{color:var(--ink);}
+  .chat .a{display:flex;align-items:center;gap:6px;margin-top:7px;background:#F6F8EF;border-radius:7px;padding:6px;}
+  .chat .a .th{width:26px;height:26px;border-radius:5px;background:linear-gradient(140deg,#DCEBC9,#B4E33D);flex:0 0 auto;}
+  .chat .a .t{font-size:8.5px;line-height:1.4;}
+  .chat .a .t b{display:block;font-size:9px;}
+  .chat .a .t span{color:var(--green);font-weight:800;}
+  .stag{position:absolute;background:#fff;border:1px solid var(--line2);border-radius:8px;padding:6px 10px;
+    font-size:10px;color:var(--ink2);line-height:1.3;box-shadow:var(--shadow);white-space:nowrap;z-index:4;}
+  .stag b{display:block;font-size:13px;color:var(--ink);font-weight:800;}
+  .s1{top:4px;right:-24px;border-color:rgba(94,142,62,.35);}
+  .s2{top:170px;right:-30px;border-color:rgba(90,49,244,.3);}
+  .s3{top:70px;left:-30px;border-color:rgba(180,227,61,.8);}
+
+  .metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:60px;}
+  .metric{padding:20px 13px 18px;border-right:1px solid var(--line);}
+  .metric:last-child{border-right:none;}
+  .metric .v{font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .metric .v small{font-size:11px;font-weight:600;margin-left:1px;color:var(--ink2);}
+  .metric .v .gr{color:var(--green);}
+  .metric .v .dk{color:#14181C;}
+  .metric .k{font-size:10.5px;color:var(--ink3);margin-top:6px;}
+
+  .sec{margin-bottom:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:22px;border-bottom:1px solid var(--line2);padding-bottom:10px;}
+  .sec-num{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#fff;background:var(--green);border-radius:2px;padding:2px 7px;}
+  .sec-title{font-size:21px;font-weight:800;letter-spacing:-.01em;}
+  .sec-en{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-left:auto;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--green);}
+  .card .tag{display:inline-block;font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:9px;text-transform:uppercase;}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:7px;line-height:1.4;}
+  .card p{font-size:13px;line-height:1.8;color:var(--ink2);}
+  .card p + p{margin-top:7px;}
+
+  .quote{border-left:3px solid var(--green);padding:3px 0 3px 15px;margin:18px 0;font-size:13.5px;color:var(--ink2);line-height:1.85;}
+  .quote b{color:var(--ink);}
+  .note{font-size:11.5px;color:var(--ink3);line-height:1.75;margin-top:10px;}
+  .warn{background:#FFF8E8;border:1px dashed rgba(94,142,62,.4);padding:12px 15px;font-size:12px;
+    color:#5A4A18;line-height:1.75;margin-top:13px;border-radius:6px;}
+
+  .tbl-wrap{overflow-x:auto;}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tbl th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;text-transform:uppercase;
+    padding:9px 10px;border-bottom:2px solid var(--ink);white-space:nowrap;}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.6;}
+  .tbl td:first-child{color:var(--ink);font-weight:700;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl .hl{color:var(--green);font-weight:800;}
+  .tbl .dk{color:#14181C;font-weight:700;}
+  .tbl .neg{color:#A8442E;font-weight:700;}
+
+  .tl{position:relative;padding-left:22px;}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line2);}
+  .tl-row{position:relative;display:grid;grid-template-columns:96px 1fr;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .tl-row:last-child{border-bottom:none;}
+  .tl-row::before{content:"";position:absolute;left:-21px;top:19px;width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:1.5px solid var(--line2);}
+  .tl-row.hot::before{background:var(--green);border-color:var(--green);}
+  .tl-row .y{font-size:11.5px;color:var(--ink3);font-weight:700;padding-top:2px;}
+  .tl-row .w{font-size:13.5px;line-height:1.7;}
+
+  .pyr{display:flex;flex-direction:column;gap:7px;align-items:center;margin:6px 0 8px;}
+  .pyr div{background:#fff;border:1px solid var(--line2);border-radius:4px;padding:10px 14px;text-align:center;
+    font-size:12.5px;font-weight:700;box-shadow:0 6px 14px -12px rgba(0,0,0,.2);}
+  .pyr div span{display:block;font-size:10px;font-weight:500;color:var(--ink3);margin-top:2px;}
+  .pyr div.l1{width:44%;}
+  .pyr div.l2{width:58%;}
+  .pyr div.l3{width:72%;}
+  .pyr div.l4{width:86%;}
+  .pyr div.l5{width:100%;background:linear-gradient(90deg,var(--green),var(--lime));border-color:var(--green);color:#12200A;}
+  .pyr div.l5 span{color:#2A3A1A;font-weight:700;}
+
+  .econ{background:#FBFDF7;border:1px solid var(--line);border-radius:10px;padding:18px;font-family:"Consolas","Menlo",monospace;
+    font-size:12px;line-height:1.9;color:#48503F;overflow-x:auto;}
+  .econ .k{color:var(--green);}
+  .econ .v{color:var(--purple);font-weight:700;}
+  .econ .c{color:#A3AB98;}
+
+  .risk-row{display:grid;grid-template-columns:24px 116px 1fr 64px;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+  .risk-row:last-child{border-bottom:none;}
+  .risk-row .i{font-size:11px;color:var(--ink3);font-weight:700;}
+  .risk-row .n{font-size:13.5px;font-weight:800;}
+  .risk-row .d{font-size:12.5px;color:var(--ink2);line-height:1.65;}
+  .risk-row .lv{font-size:10px;letter-spacing:.1em;text-align:center;padding:3px 0;border:1px solid;border-radius:3px;}
+  .lv.h{color:#8C3A22;border-color:rgba(168,68,46,.45);background:rgba(168,68,46,.07);}
+  .lv.m{color:#3F6A28;border-color:rgba(94,142,62,.45);background:rgba(94,142,62,.07);}
+
+  .judgments{background:var(--ink);color:#F6F9EF;border-radius:14px;padding:30px 28px;margin-bottom:52px;}
+  .jh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .jh h2{font-size:22px;font-weight:900;letter-spacing:-.02em;}
+  .jh span{font-size:10px;letter-spacing:.2em;color:#8D9488;margin-left:auto;}
+  .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;}
+  .jitem{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);}
+  .jitem .jn{font-size:11px;font-weight:900;color:var(--lime);padding-top:2px;}
+  .jitem h4{font-size:14px;font-weight:800;margin-bottom:3px;line-height:1.4;}
+  .jitem p{font-size:12px;color:#C4CBB8;line-height:1.7;}
+
+  .foot{border-top:2px solid var(--ink);padding-top:22px;font-size:11px;color:var(--ink3);line-height:1.9;}
+  .foot .src{display:grid;grid-template-columns:1fr 1fr;gap:1px 28px;margin-bottom:16px;}
+  .foot .src span{font-size:10.5px;}
+  .foot .src b{color:var(--ink2);}
+  .foot a{color:var(--green);text-decoration:none;border-bottom:1px solid rgba(94,142,62,.4);}
+  .foot .disc{margin-top:10px;font-size:10.5px;color:#A3AB98;}
+
+  @media (max-width:980px){
+    .page{padding:24px 20px 60px;}
+    .hero{grid-template-columns:1fr;gap:28px;padding-bottom:30px;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(3,1fr);}
+    .metric:nth-child(3n){border-right:none;}
+    .metric:nth-child(-n+3){border-bottom:1px solid var(--line);}
+    .jgrid{grid-template-columns:1fr;}
+    .risk-row{grid-template-columns:22px 1fr 56px;gap:10px;}
+    .risk-row .d{grid-column:2 / span 2;font-size:12px;}
+    .tbl{min-width:560px;}
+    .sec-en{display:none;}
+    .shop{width:280px;}
+  }
+  @media (max-width:560px){
+    h1{font-size:31px;}
+    .metrics{grid-template-columns:1fr 1fr;}
+    .metric:nth-child(3n){border-right:1px solid var(--line);}
+    .metric:nth-child(2n){border-right:none;}
+    .metric:nth-child(-n+4){border-bottom:1px solid var(--line);}
+    .metric:nth-child(n+5){border-bottom:none;}
+    .hud .hide-s{display:none;}
+    .tbl-wrap{overflow-x:visible;}
+    .tbl{min-width:0;font-size:11px;}
+    .tbl th,.tbl td{padding:8px 6px;}
+    .judgments{padding:22px 18px;}
+    .shop{width:250px;}
+    .chat{width:190px;left:-4px;bottom:-20px;}
+    .stag{font-size:9px;padding:5px 8px;}
+    .stag b{font-size:11px;}
+    .s1{right:-4px;} .s2{right:-6px;} .s3{left:-6px;}
+  }
+  @media print{
+    html,body{background:#fff !important;color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .page{max-width:100%;padding:0;}
+    .sec{margin-bottom:32px;}
+    .card,.judgments{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hud">
+    <span><b>AD ANALYSIS</b> / 035</span>
+    <span class="chip">SHOP</span>
+    <span class="sp"></span>
+    <span>2026-12-15</span>
+    <span class="hide-s">· 独立站 / 电商 SaaS</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">035 / 180 · Shopify · NYSE: SHOP</div>
+      <div class="kicker">SELLING THE PICKAXES</div>
+      <h1>独立站的<br>「<span class="mark">卖铲人</span>」</h1>
+      <p class="subtitle">Shopify<br><em>它不卖货,它卖「卖货的能力」</em></p>
+      <p class="lede">
+        2025 年 GMV <strong>3,784 亿美元</strong>,收入 <strong>115.6 亿</strong>——它不赚差价,赚「过路费」。
+        2026 Q3 收入 37.4 亿(+32%),自由现金流利润率 <strong>22%</strong>。
+      </p>
+      <div class="hero-tags">
+        <span>GMV $378B</span>
+        <span>68% Payments</span>
+        <span>FCF 22%</span>
+        <span>175+ 国家</span>
+      </div>
+    </div>
+
+    <div class="shop-wrap">
+      <div class="shop">
+        <div class="sbar"><i></i><i></i><i></i><span class="url">yourbrand.com</span></div>
+        <div class="simg"><b>DTC · NEW DROP</b></div>
+        <div class="sinfo">
+          <div class="p">Cloud Knit Sneaker</div>
+          <div class="d">透气针织 · 轻量缓震 · 限量发售</div>
+          <div class="sprice"><b>$128</b><span>$160</span></div>
+          <div class="btn-add">Add to cart</div>
+          <div class="btn-pay">Shop Pay</div>
+        </div>
+        <div class="chat">
+          <div class="q"><b>AI 助手</b>:"帮我找一双 500 元以内的跑鞋"</div>
+          <div class="a"><div class="th"></div><div class="t"><b>Cloud Knit</b><span>$128 · 2 天达</span></div></div>
+        </div>
+      </div>
+
+      <div class="stag s1"><b>$378B</b>2025 GMV</div>
+      <div class="stag s2"><b>68%</b>Shopify Payments</div>
+      <div class="stag s3"><b>22%</b>FCF 利润率</div>
+    </div>
+  </header>
+
+  <!-- METRICS -->
+  <section class="metrics">
+    <div class="metric"><div class="v"><span class="gr">3,784</span><small>亿美元</small></div><div class="k">2025 GMV(+29.5%)</div></div>
+    <div class="metric"><div class="v"><span class="gr">115.6</span><small>亿美元</small></div><div class="k">2025 营收(+30%)</div></div>
+    <div class="metric"><div class="v"><span class="dk">1,191</span><small>亿美元</small></div><div class="k">2026 Q3 GMV</div></div>
+    <div class="metric"><div class="v"><span class="dk">37.4</span><small>亿美元</small></div><div class="k">2026 Q3 营收(+32%)</div></div>
+    <div class="metric"><div class="v"><span class="gr">68</span><small>%</small></div><div class="k">Shopify Payments 渗透</div></div>
+    <div class="metric"><div class="v"><span class="gr">22</span><small>%</small></div><div class="k">FCF 利润率</div></div>
+  </section>
+
+  <!-- 01 它是什么 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">从滑雪板店到「电商 OS」</h2><span class="sec-en">Company</span></div>
+    <div class="tl">
+      <div class="tl-row"><div class="y">2006</div><div class="w">Tobi Lütke 为自家滑雪板店写了一套建站工具</div></div>
+      <div class="tl-row"><div class="y">2015</div><div class="w">纽交所/多伦多上市(SHOP)</div></div>
+      <div class="tl-row"><div class="y">2019</div><div class="w">Shopify Fulfillment Network;推出 Shop Pay</div></div>
+      <div class="tl-row"><div class="y">2023</div><div class="w">裁员、聚焦;出售物流业务</div></div>
+      <div class="tl-row hot"><div class="y">2025</div><div class="w">GMV 3,784 亿、营收 115.6 亿;启动 20 亿美元回购</div></div>
+      <div class="tl-row hot"><div class="y">2026</div><div class="w"><b>shop.md</b>、Universal Commerce Protocol,接入 ChatGPT/Gemini</div></div>
+    </div>
+    <div class="grid-3" style="margin-top:15px">
+      <div class="card"><span class="tag">Subscription</span><h3>27.52 亿</h3><p>2025 订阅收入:SaaS 月费。</p></div>
+      <div class="card"><span class="tag">Merchant</span><h3>88.04 亿</h3><p>2025 商户收入:支付、物流、金融。</p></div>
+      <div class="card"><span class="tag">Coverage</span><h3>175+ 国家</h3><p>数百万商家;SKIMS、Supreme、Vuori。</p></div>
+    </div>
+    <div class="quote">Shopify 不碰货,<b>只碰「交易」</b>。</div>
+  </section>
+
+  <!-- 02 财务 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">财务:营收 116 亿,FCF 20 亿</h2><span class="sec-en">Financials</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>指标</th><th>2025</th><th>2026 Q3</th></tr></thead>
+        <tbody>
+          <tr><td>GMV</td><td class="hl">3,784.4 亿(+29.5%)</td><td class="hl">1,191.45 亿(+29.5%)</td></tr>
+          <tr><td>营收</td><td class="hl">115.56 亿(+30%)</td><td>37.42 亿(+32%)</td></tr>
+          <tr><td>订阅收入</td><td>27.52 亿</td><td>8.36 亿</td></tr>
+          <tr><td>商户收入</td><td>88.04 亿</td><td>29.06 亿</td></tr>
+          <tr><td>毛利</td><td>55.55 亿</td><td>—</td></tr>
+          <tr><td>经营利润</td><td>14.68 亿</td><td>—</td></tr>
+          <tr><td>自由现金流</td><td>约 20 亿(17%)</td><td>利润率 22%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn"><b>Q2 2026:</b>GMV 1,155.67 亿(+31.6%)、营收 +34%、FCF 18%——连续 10 个季度 FCF 利润率双位数。</div>
+    <div class="quote">收入增速(32%)高于 GMV 增速(29.5%)——<b>take rate 还在涨</b>。</div>
+  </section>
+
+  <!-- 03 商业模式 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">商业模式:Take Rate 2.4%,支付占 68%</h2><span class="sec-en">Model</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Take rate</span><h3>2.44%</h3><p>2026 Q3 商户收入 / GMV;2025 为 2.33%。</p></div>
+      <div class="card"><span class="tag">Payments</span><h3>68%</h3><p>Q3 GMV 走 Shopify Payments;Shop Pay 一键结账。</p></div>
+      <div class="card"><span class="tag">Blend</span><h3>77.7%</h3><p>商户收入占营收比重——支付比 SaaS 更值钱。</p></div>
+    </div>
+    <div class="econ" style="margin-top:15px">
+<div><span class="c">// 三段收费</span></div>
+<div><span class="k">订阅</span>  月费(基础 / 成长 / Plus)  <span class="c">← 入场费</span></div>
+<div><span class="k">支付</span>  交易佣金、Shop Pay       <span class="c">← 过路费</span></div>
+<div><span class="k">增值</span>  物流 / 金融 / POS / B2B   <span class="c">← 服务费</span></div>
+<div style="margin-top:6px"><span class="v">GMV 越大,它越赚——但没有库存、没有差评、没有退货。</span></div>
+    </div>
+  </section>
+
+  <!-- 04 生态 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">生态:数百万商家的「操作系统」</h2><span class="sec-en">Ecosystem</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">Apps</span><h3>App Store</h3><p>上万应用,开发者分润。</p></div>
+      <div class="card"><span class="tag">Themes</span><h3>主题商店</h3><p>独立站的「门面」。</p></div>
+      <div class="card"><span class="tag">Partners</span><h3>合作伙伴</h3><p>服务商、代运营、开发者。</p></div>
+      <div class="card"><span class="tag">Plus</span><h3>大客户</h3><p>年 GMV 百万美元级品牌。</p></div>
+    </div>
+    <div class="quote">Amazon 是「商场」,Shopify 是<b>「开店工具 + 收银台」</b>。</div>
+  </section>
+
+  <!-- 05 AI -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">2026 新叙事:AI 代理成为「新货架」</h2><span class="sec-en">Agentic</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Catalog</span><h3>商品数据</h3><p>结构化商品数据,喂给 AI。</p></div>
+      <div class="card"><span class="tag">Sidekick</span><h3>商家助手</h3><p>商家的 AI 助手。</p></div>
+      <div class="card"><span class="tag">UCP</span><h3>Universal Commerce Protocol</h3><p>让 AI 助手能直接下单。</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card"><span class="tag">shop.md</span><h3>把店铺写进 AI</h3><p>让 ChatGPT、Claude 等 Agent 读懂店铺、推荐商品、用 Shop Pay 结账;接入 ChatGPT、Google AI Mode/Gemini、Claude、Grok。</p></div>
+      <div class="card"><span class="tag">Numbers</span><h3>3 倍 / +64%</h3><p>AI 渠道带来的流量是自然搜索的 <b>3 倍</b>,转化率高 <b>64%</b>。</p></div>
+    </div>
+    <div class="quote">Amazon 抢走了「搜索框」,<b>Shopify 想把「对话框」也变成自己的货架。</b></div>
+  </section>
+
+  <!-- 06 人群 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">人群:五类人,五种「为什么用 Shopify」</h2><span class="sec-en">Audience</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01</span><h3>独立站卖家</h3><p>开店快、模板多、不抽佣?</p><p><b>「我的店,我说了算。」</b></p></div>
+      <div class="card"><span class="tag">02</span><h3>DTC 品牌</h3><p>私域、复购、品牌。</p><p><b>「我不想只做 Amazon 上的一个 SKU。」</b></p></div>
+      <div class="card"><span class="tag">03</span><h3>跨境卖家</h3><p>多币种、多语言、本地支付。</p><p><b>中国卖家出海、东南亚/欧洲建站。</b></p></div>
+      <div class="card"><span class="tag">04</span><h3>线下零售商</h3><p>POS、库存、线上线下打通。</p><p><b>门店 + 网店。</b></p></div>
+      <div class="card"><span class="tag">05</span><h3>大客户(Plus)</h3><p>定制、B2B、API。</p><p><b>「我要的是基础设施。」</b></p></div>
+      <div class="card"><span class="tag">Insight</span><h3>共同点</h3><p>他们不想寄人篱下,想有自己的「店」。</p><p><b>Shopify 卖的是「独立」。</b></p></div>
+    </div>
+  </section>
+
+  <!-- 07 场景 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">场景:八个具体时刻</h2><span class="sec-en">Scenes</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">01</span><h3>开店</h3><p>选模板、上传商品、绑定域名。</p></div>
+      <div class="card"><span class="tag">02</span><h3>结账</h3><p>Shop Pay 一键下单。</p></div>
+      <div class="card"><span class="tag">03</span><h3>营销</h3><p>邮件、短信、社交媒体。</p></div>
+      <div class="card"><span class="tag">04</span><h3>大促</h3><p>Black Friday,GMV 峰值。</p></div>
+      <div class="card"><span class="tag">05</span><h3>线下</h3><p>POS 收银、库存同步。</p></div>
+      <div class="card"><span class="tag">06</span><h3>放贷</h3><p>Shopify Capital 预支。</p></div>
+      <div class="card"><span class="tag">07</span><h3>AI 推荐</h3><p>ChatGPT 里直接下单。</p></div>
+      <div class="card"><span class="tag">08</span><h3>跨境</h3><p>多币种结算。</p></div>
+    </div>
+    <p class="note">Shopify 的核心场景,是「每一次交易发生的地方」。</p>
+  </section>
+
+  <!-- 08 需求 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">需求:五层金字塔</h2><span class="sec-en">Needs</span></div>
+    <div class="pyr">
+      <div class="l1">工具<span>能建站、能收款</span></div>
+      <div class="l2">效率<span>开店快、上线快</span></div>
+      <div class="l3">增长<span>流量、支付、工具</span></div>
+      <div class="l4">品牌<span>私域与复购</span></div>
+      <div class="l5">本质:「我的生意我做主」<span>独立</span></div>
+    </div>
+    <div class="quote">Shopify 卖的是「独立」——<b>开店自由、数据自由、客户自由</b>。</div>
+  </section>
+
+  <!-- 09 竞争 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">竞争:Amazon、Wix、Salesforce、AI</h2><span class="sec-en">Competition</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>对手</th><th>威胁</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>Amazon</td><td class="neg">高</td><td>流量更大、履约更强、Buy with Prime</td></tr>
+          <tr><td>BigCommerce</td><td>中</td><td>中大型品牌</td></tr>
+          <tr><td>Wix / Squarespace</td><td>中</td><td>轻量建站</td></tr>
+          <tr><td>WooCommerce</td><td>中</td><td>开源、免费</td></tr>
+          <tr><td>Salesforce Commerce</td><td>中</td><td>企业级</td></tr>
+          <tr><td>TikTok Shop</td><td>中</td><td>内容电商</td></tr>
+          <tr><td>AI 平台</td><td>中(长期)</td><td>ChatGPT / Google 成为「新入口」</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">Shopify 最大的对手是 Amazon,<b>最大的变量是 AI</b>。</div>
+  </section>
+
+  <!-- 10 风险 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">10</span><h2 class="sec-title">隐忧:六个可能死掉的地方</h2><span class="sec-en">Risks</span></div>
+    <div class="risk-row"><div class="i">01</div><div class="n">亚马逊竞争</div><div class="d">流量、履约、Buy with Prime。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">02</div><div class="n">商家流失</div><div class="d">高费率,转向 Amazon/TikTok。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">03</div><div class="n">AI 平台依赖</div><div class="d">入口在 ChatGPT/Google 手里。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">04</div><div class="n">宏观消费</div><div class="d">美国/欧洲消费降级。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">05</div><div class="n">费率监管</div><div class="d">支付费率、反垄断。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">06</div><div class="n">汇率</div><div class="d">加元、美元波动。</div><div class="lv m">中</div></div>
+    <div class="quote">最危险的不是「商家不买」,是<b>「商家在 Amazon 上卖得更好」</b>。</div>
+  </section>
+
+  <!-- JUDGMENTS -->
+  <section class="judgments">
+    <div class="jh"><h2>六个判断</h2><span>JUDGMENTS</span></div>
+    <div class="jgrid">
+      <div class="jitem"><div class="jn">01</div><div><h4>Shopify 是「收费站」,不是「商场」</h4><p>它不赚差价,赚「过路费」——GMV 越大越赚,风险越小。</p></div></div>
+      <div class="jitem"><div class="jn">02</div><div><h4>支付是它的「第二增长曲线」</h4><p>68% 的 GMV 走 Shopify Payments,商户收入占 78%——支付比 SaaS 更值钱。</p></div></div>
+      <div class="jitem"><div class="jn">03</div><div><h4>它的护城河是「生态 + 数据」</h4><p>数百万商家、上万 App、开发者、服务商——迁移成本极高。</p></div></div>
+      <div class="jitem"><div class="jn">04</div><div><h4>Amazon 是它最大的对手</h4><p>一个人找货、一个货找人;但 Shopify 卖的是「独立」,这是 Amazon 给不了的。</p></div></div>
+      <div class="jitem"><div class="jn">05</div><div><h4>AI 是「新货架」,也是「新风险」</h4><p>如果 ChatGPT 成为入口,Shopify 要么成为「AI 的货架」,要么被绕过。</p></div></div>
+      <div class="jitem"><div class="jn">06</div><div><h4>终局:从「建站工具」到「全球商业操作系统」</h4><p>订阅 → 支付 → 物流 → 金融 → AI——Shopify 正在把自己变成「电商的 AWS」。</p></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="src">
+      <span><b>Shopify FY2025 财报(2026-02-11)</b> · GMV 3,784 亿、营收 115.56 亿、FCF 20 亿</span>
+      <span><b>Shopify Q3 2026 财报(2026-11-03)</b> · GMV 1,191 亿、营收 37.42 亿、FCF 22%</span>
+      <span><b>Shopify Q2 2026 财报(2026-08-05)</b> · GMV 1,155.67 亿、营收 +34%</span>
+      <span><b>SEC 8-K(2026-11-03)</b> · 订阅 8.36 亿、商户 29.06 亿、68% 支付渗透</span>
+      <span><b>Shopify Editions Fall '26</b> · shop.md、Agent、UCP、AI 渠道数据</span>
+      <span><b>Shopify 官网</b> · 175+ 国家、客户案例</span>
+    </div>
+    配套长文:<a href="analysis.md">analysis.md</a> · 完整拆解(商业 / 财务 / 支付 / 生态 / AI / 竞争 / 判断)
+    <span style="margin-left:12px">系列:<a href="../README.md">180 个广告 / 产品拆解</a></span>
+    <div class="disc">GMV 含运费、关税、增值税,不等于收入;take rate 为「收入/GMV」测算;68% 为 Shopify Payments 渗透率(2026 Q3);AI 渠道数据为公司口径。个人研究记录,不构成投资建议。</div>
+  </footer>
+
+</div>
+</body>
+</html>
