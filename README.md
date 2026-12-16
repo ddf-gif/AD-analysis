@@ -7,7 +7,7 @@
 
 ## 进度
 
-**35 / 180**
+**36 / 180**
 
 | # | 对象 | 赛道 | 日期 | 可视化 | 长文 |
 |:--:|---|---|---|:--:|:--:|
@@ -46,6 +46,7 @@
 | 033 | **小红书** | 社区 / 种草经济 | 2026-12-13 | [HTML](033-xiaohongshu/index.html) · [预览图](033-xiaohongshu/preview.png) | [analysis.md](033-xiaohongshu/analysis.md) |
 | 034 | **Shopee** | 东南亚电商 / 平台 | 2026-12-14 | [HTML](034-shopee/index.html) · [预览图](034-shopee/preview.png) | [analysis.md](034-shopee/analysis.md) |
 | 035 | **Shopify** | 独立站 / 电商 SaaS | 2026-12-15 | [HTML](035-shopify/index.html) · [预览图](035-shopify/preview.png) | [analysis.md](035-shopify/analysis.md) |
+| 036 | **Temu** | 跨境电商 / 折扣零售 | 2026-12-16 | [HTML](036-temu/index.html) · [预览图](036-temu/preview.png) | [analysis.md](036-temu/analysis.md) |
 
 ## 每篇包含什么
 
