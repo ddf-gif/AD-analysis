@@ -1,0 +1,489 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whatnot · 直播拍卖的「社区生意」 | 038</title>
+<style>
+  :root{
+    --bg:#0C0B08;
+    --card:#15130D;
+    --card2:#100E0A;
+    --ink:#F8F5E8;
+    --ink2:#B3AE9E;
+    --ink3:#7E7A6D;
+    --line:#2A2618;
+    --line2:#3A3523;
+    --yellow:#FFE100;
+    --yellow-d:#C7AE00;
+    --red:#FF3B30;
+    --shadow:0 24px 48px -30px rgba(0,0,0,.95);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 500px at 84% -8%, rgba(255,225,0,.07), transparent 60%),
+      radial-gradient(700px 420px at 2% 45%, rgba(255,59,48,.04), transparent 60%);
+  }
+  .page{max-width:1180px;margin:0 auto;padding:34px 40px 80px;}
+
+  .hud{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.18em;color:var(--ink3);
+    text-transform:uppercase;padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:40px;}
+  .hud .dot{width:6px;height:6px;border-radius:50%;background:var(--yellow);box-shadow:0 0 10px var(--yellow);}
+  .hud .sp{flex:1;}
+  .hud b{color:var(--ink2);}
+
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-bottom:44px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;color:var(--yellow);
+    font-weight:700;margin-bottom:18px;text-transform:uppercase;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--yellow);display:block;}
+  h1{font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.04em;font-weight:900;margin-bottom:14px;}
+  h1 .mark{color:var(--yellow);}
+  .kicker{font-size:11.5px;letter-spacing:.28em;color:var(--ink3);margin-bottom:16px;font-weight:700;}
+  .subtitle{font-size:clamp(20px,2.2vw,27px);line-height:1.5;font-weight:600;margin-bottom:18px;}
+  .subtitle em{font-style:normal;border-bottom:3px solid rgba(255,225,0,.35);padding-bottom:2px;}
+  .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:600px;}
+  .lede strong{color:var(--ink);font-weight:700;border-bottom:2px solid rgba(255,225,0,.55);}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-tags span{font-size:10.5px;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--line2);
+    border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.02);}
+
+  /* live card */
+  .live-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:420px;}
+  .live{width:300px;background:#17140C;border:1px solid var(--line2);border-radius:14px;overflow:hidden;
+    box-shadow:var(--shadow);position:relative;}
+  .l-top{display:flex;align-items:center;gap:6px;padding:9px 11px;background:#0E0C08;border-bottom:1px solid var(--line);}
+  .live-badge{background:var(--red);color:#fff;font-size:8.5px;font-weight:900;letter-spacing:.14em;padding:2px 6px;border-radius:3px;}
+  .l-top .who{font-size:9px;color:var(--ink2);}
+  .l-top .viewers{margin-left:auto;font-size:8.5px;color:var(--ink3);}
+  .l-img{height:112px;position:relative;background:linear-gradient(140deg,#3B3016,#6B5716 60%,#A88910);}
+  .l-img .tag{position:absolute;left:10px;top:10px;background:#FFE100;color:#1A1600;font-size:8px;font-weight:900;
+    padding:2px 6px;border-radius:3px;letter-spacing:.08em;}
+  .l-img .item{position:absolute;right:14px;bottom:10px;color:#FFF6C9;font-size:10px;font-weight:800;letter-spacing:.06em;}
+  .l-body{padding:10px 12px 12px;}
+  .bid{display:flex;align-items:baseline;gap:6px;}
+  .bid b{font-size:22px;font-weight:900;color:var(--yellow);letter-spacing:-.03em;}
+  .bid span{font-size:8.5px;color:var(--ink3);}
+  .hist{font-size:8.5px;color:var(--ink3);margin-top:2px;letter-spacing:.02em;}
+  .timer{margin-top:8px;height:4px;border-radius:2px;background:#2A2517;overflow:hidden;}
+  .timer i{display:block;height:100%;width:62%;background:var(--yellow);}
+  .chat{margin-top:9px;display:flex;flex-direction:column;gap:4px;}
+  .chat span{font-size:8.5px;color:var(--ink2);background:rgba(255,255,255,.04);border-radius:6px;padding:3px 7px;align-self:flex-start;}
+  .chat span b{color:var(--yellow);}
+  .l-foot{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:8.5px;color:var(--ink3);}
+  .l-foot .av{width:16px;height:16px;border-radius:50%;background:linear-gradient(140deg,#FFE100,#C7AE00);}
+  .ltag{position:absolute;background:rgba(12,11,8,.95);border:1px solid var(--line2);border-radius:8px;padding:6px 10px;
+    font-size:10px;color:var(--ink2);line-height:1.3;box-shadow:var(--shadow);white-space:nowrap;z-index:4;}
+  .ltag b{display:block;font-size:13px;color:var(--ink);font-weight:800;}
+  .t1{top:6px;left:-24px;border-color:rgba(255,225,0,.5);}
+  .t2{top:150px;right:-32px;border-color:rgba(255,59,48,.4);}
+  .t3{bottom:-14px;left:-8px;border-color:rgba(255,225,0,.3);}
+
+  .metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--yellow);border-bottom:1px solid var(--line);margin-bottom:60px;}
+  .metric{padding:20px 13px 18px;border-right:1px solid var(--line);}
+  .metric:last-child{border-right:none;}
+  .metric .v{font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .metric .v small{font-size:11px;font-weight:600;margin-left:1px;color:var(--ink2);}
+  .metric .v .yl{color:var(--yellow);}
+  .metric .v .rd{color:#FF7A70;}
+  .metric .k{font-size:10.5px;color:var(--ink3);margin-top:6px;}
+
+  .sec{margin-bottom:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:11px;}
+  .sec-num{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#1A1600;background:var(--yellow);border-radius:3px;padding:2px 7px;}
+  .sec-title{font-size:21px;font-weight:800;letter-spacing:-.01em;}
+  .sec-en{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-left:auto;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--yellow),transparent 72%);opacity:.55;}
+  .card .tag{display:inline-block;font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:9px;text-transform:uppercase;}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:7px;line-height:1.4;}
+  .card p{font-size:13px;line-height:1.8;color:var(--ink2);}
+  .card p + p{margin-top:7px;}
+
+  .quote{border-left:2px solid var(--yellow);padding:3px 0 3px 15px;margin:18px 0;font-size:13.5px;color:var(--ink2);line-height:1.85;}
+  .quote b{color:var(--ink);}
+  .note{font-size:11.5px;color:var(--ink3);line-height:1.75;margin-top:10px;}
+  .warn{background:rgba(255,225,0,.07);border:1px solid rgba(255,225,0,.28);border-radius:8px;padding:12px 15px;
+    font-size:12px;color:#EDE3A8;line-height:1.75;margin-top:13px;}
+
+  .tbl-wrap{overflow-x:auto;}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tbl th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;text-transform:uppercase;
+    padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.6;}
+  .tbl td:first-child{color:var(--ink);font-weight:700;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl .hl{color:var(--yellow);font-weight:800;}
+  .tbl .neg{color:#E58A8A;font-weight:700;}
+
+  .tl{position:relative;padding-left:22px;}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line2);}
+  .tl-row{position:relative;display:grid;grid-template-columns:96px 1fr;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .tl-row:last-child{border-bottom:none;}
+  .tl-row::before{content:"";position:absolute;left:-21px;top:19px;width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:1.5px solid var(--line2);}
+  .tl-row.hot::before{background:var(--yellow);border-color:var(--yellow);}
+  .tl-row .y{font-size:11.5px;color:var(--ink3);font-weight:700;padding-top:2px;}
+  .tl-row .w{font-size:13.5px;line-height:1.7;}
+
+  .pyr{display:flex;flex-direction:column;gap:7px;align-items:center;margin:6px 0 8px;}
+  .pyr div{background:linear-gradient(180deg,rgba(255,225,0,.11),rgba(255,225,0,.03));
+    border:1px solid rgba(255,225,0,.28);border-radius:6px;padding:10px 14px;text-align:center;
+    font-size:12.5px;font-weight:700;}
+  .pyr div span{display:block;font-size:10px;font-weight:500;color:var(--ink3);margin-top:2px;}
+  .pyr div.l1{width:44%;}
+  .pyr div.l2{width:58%;}
+  .pyr div.l3{width:72%;}
+  .pyr div.l4{width:86%;}
+  .pyr div.l5{width:100%;background:linear-gradient(90deg,var(--yellow),var(--yellow-d));border-color:var(--yellow);color:#1A1600;}
+  .pyr div.l5 span{color:#3D3500;font-weight:700;}
+
+  .econ{background:#0E0C08;border:1px solid var(--line);border-radius:10px;padding:18px;font-family:"Consolas","Menlo",monospace;
+    font-size:12px;line-height:1.9;color:#D6D1C0;overflow-x:auto;}
+  .econ .k{color:var(--yellow);}
+  .econ .v{color:#FF8A80;}
+  .econ .c{color:#5C5748;}
+
+  .risk-row{display:grid;grid-template-columns:24px 116px 1fr 64px;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+  .risk-row:last-child{border-bottom:none;}
+  .risk-row .i{font-size:11px;color:var(--ink3);font-weight:700;}
+  .risk-row .n{font-size:13.5px;font-weight:800;}
+  .risk-row .d{font-size:12.5px;color:var(--ink2);line-height:1.65;}
+  .risk-row .lv{font-size:10px;letter-spacing:.1em;text-align:center;padding:3px 0;border:1px solid;border-radius:3px;}
+  .lv.h{color:#FF9A90;border-color:rgba(255,59,48,.45);background:rgba(255,59,48,.1);}
+  .lv.m{color:#EFE28A;border-color:rgba(255,225,0,.35);background:rgba(255,225,0,.07);}
+
+  .judgments{background:linear-gradient(180deg,rgba(255,225,0,.07),rgba(255,225,0,.012));
+    border:1px solid rgba(255,225,0,.22);border-radius:14px;padding:30px 28px;margin-bottom:52px;}
+  .jh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .jh h2{font-size:22px;font-weight:900;letter-spacing:-.02em;}
+  .jh span{font-size:10px;letter-spacing:.2em;color:var(--ink3);margin-left:auto;}
+  .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;}
+  .jitem{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07);}
+  .jitem .jn{font-size:11px;font-weight:900;color:var(--yellow);padding-top:2px;}
+  .jitem h4{font-size:14px;font-weight:800;margin-bottom:3px;line-height:1.4;}
+  .jitem p{font-size:12px;color:var(--ink2);line-height:1.7;}
+
+  .foot{border-top:1px solid var(--line);padding-top:22px;font-size:11px;color:var(--ink3);line-height:1.9;}
+  .foot .src{display:grid;grid-template-columns:1fr 1fr;gap:1px 28px;margin-bottom:16px;}
+  .foot .src span{font-size:10.5px;}
+  .foot .src b{color:var(--ink2);}
+  .foot a{color:var(--yellow);text-decoration:none;border-bottom:1px solid rgba(255,225,0,.35);}
+  .foot .disc{margin-top:10px;font-size:10.5px;color:#5C5748;}
+
+  @media (max-width:980px){
+    .page{padding:24px 20px 60px;}
+    .hero{grid-template-columns:1fr;gap:28px;padding-bottom:30px;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(3,1fr);}
+    .metric:nth-child(3n){border-right:none;}
+    .metric:nth-child(-n+3){border-bottom:1px solid var(--line);}
+    .jgrid{grid-template-columns:1fr;}
+    .risk-row{grid-template-columns:22px 1fr 56px;gap:10px;}
+    .risk-row .d{grid-column:2 / span 2;font-size:12px;}
+    .tbl{min-width:560px;}
+    .sec-en{display:none;}
+    .live{width:280px;}
+  }
+  @media (max-width:560px){
+    h1{font-size:31px;}
+    .metrics{grid-template-columns:1fr 1fr;}
+    .metric:nth-child(3n){border-right:1px solid var(--line);}
+    .metric:nth-child(2n){border-right:none;}
+    .metric:nth-child(-n+4){border-bottom:1px solid var(--line);}
+    .metric:nth-child(n+5){border-bottom:none;}
+    .hud .hide-s{display:none;}
+    .tbl-wrap{overflow-x:visible;}
+    .tbl{min-width:0;font-size:11px;}
+    .tbl th,.tbl td{padding:8px 6px;}
+    .judgments{padding:22px 18px;}
+    .live{width:250px;}
+    .ltag{font-size:9px;padding:5px 8px;}
+    .ltag b{font-size:11px;}
+    .t1{left:0;} .t2{top:-18px;right:0;} .t3{left:0;}
+  }
+  @media print{
+    html,body{background:#fff !important;color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .page{max-width:100%;padding:0;}
+    .sec{margin-bottom:32px;}
+    .card,.judgments{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hud">
+    <span class="dot"></span>
+    <span><b>AD ANALYSIS</b> / 038</span>
+    <span class="sp"></span>
+    <span>2026-12-18</span>
+    <span class="hide-s">· 直播电商 / 拍卖</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">038 / 180 · Whatnot</div>
+      <div class="kicker">THE LIVE AUCTION COMMUNITY</div>
+      <h1>直播拍卖的<br>「<span class="mark">社区生意</span>」</h1>
+      <p class="subtitle">Whatnot<br><em>把 eBay 的拍卖、TikTok 的直播、游戏化的社区缝在一起</em></p>
+      <p class="lede">
+        2025 年 GMV <strong>80 亿美元</strong>,2026 上半年又做了 <strong>80 亿</strong>;每周 <strong>65 万</strong>新用户,
+        日均停留 <strong>95 分钟</strong>;2026 年 8 月估值 <strong>200 亿美元</strong>——<strong>直播电商的「美国样本」。</strong>
+      </p>
+      <div class="hero-tags">
+        <span>GMV $8B</span>
+        <span>日均 95 分钟</span>
+        <span>650k 新用户/周</span>
+        <span>估值 $20B</span>
+      </div>
+    </div>
+
+    <div class="live-wrap">
+      <div class="live">
+        <div class="l-top">
+          <span class="live-badge">LIVE</span>
+          <span class="who">@cardking · 体育卡</span>
+          <span class="viewers">12.4k 在看</span>
+        </div>
+        <div class="l-img">
+          <span class="tag">PSA 10</span>
+          <span class="item">2023 Rookie Card</span>
+        </div>
+        <div class="l-body">
+          <div class="bid"><b>$142</b><span>当前出价</span></div>
+          <div class="hist">$128 → $135 → $142 · 12 人出价</div>
+          <div class="timer"><i></i></div>
+          <div class="chat">
+            <span><b>@mike</b>这盒值了</span>
+            <span><b>@lucy</b>我也要出价!</span>
+          </div>
+          <div class="l-foot"><span class="av"></span>10 秒倒计时 · 下一件 1960 Topps</div>
+        </div>
+      </div>
+      <div class="ltag t1"><b>$8B</b>2025 GMV</div>
+      <div class="ltag t2"><b>95 分钟</b>日均停留</div>
+      <div class="ltag t3"><b>20 倍</b>市销率(200 亿 / 10 亿)</div>
+    </div>
+  </header>
+
+  <!-- METRICS -->
+  <section class="metrics">
+    <div class="metric"><div class="v"><span class="yl">80</span><small>亿美元</small></div><div class="k">2025 GMV(2024:30)</div></div>
+    <div class="metric"><div class="v"><span class="yl">80</span><small>亿美元</small></div><div class="k">2026 H1 GMV</div></div>
+    <div class="metric"><div class="v"><span class="yl">200</span><small>亿美元</small></div><div class="k">Series G 估值</div></div>
+    <div class="metric"><div class="v"><span class="yl">65</span><small>万/周</small></div><div class="k">新用户</div></div>
+    <div class="metric"><div class="v"><span class="yl">95</span><small>分钟</small></div><div class="k">日均停留</div></div>
+    <div class="metric"><div class="v"><span class="yl">6.5</span><small>%</small></div><div class="k">平均佣金</div></div>
+  </section>
+
+  <!-- 01 它是什么 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">一场「直播拍卖会」</h2><span class="sec-en">Company</span></div>
+    <div class="tl">
+      <div class="tl-row"><div class="y">2019</div><div class="w">Grant LaFontaine、Logan Head 创立;Y Combinator W20</div></div>
+      <div class="tl-row"><div class="y">2023</div><div class="w">扩展至加拿大、英国等市场</div></div>
+      <div class="tl-row"><div class="y">2024</div><div class="w">GMV 约 <b>30 亿美元</b>;Series E $262M @ $4.97B</div></div>
+      <div class="tl-row hot"><div class="y">2025</div><div class="w">GMV <b>80 亿美元</b>;Series F $225M @ $11.5B</div></div>
+      <div class="tl-row hot"><div class="y">2026</div><div class="w">H1 GMV 超 <b>80 亿</b>;<b>Series G $545M @ $20B</b></div></div>
+    </div>
+    <div class="grid-4" style="margin-top:15px">
+      <div class="card"><span class="tag">Auction</span><h3>直播拍卖</h3><p>10 秒倒计时,实时出价。</p></div>
+      <div class="card"><span class="tag">Buy Now</span><h3>一口价</h3><p>部分商品直接购买。</p></div>
+      <div class="card"><span class="tag">Giveaway</span><h3>抽奖</h3><p>拉停留、拉互动。</p></div>
+      <div class="card"><span class="tag">Breaks</span><h3>拼团拆盒</h3><p>买位置,拆到什么都归你。</p></div>
+    </div>
+    <div class="quote">Whatnot 不是「货架」,是<b>「剧场」</b>——货是道具,主播是演员,观众是买家。</div>
+  </section>
+
+  <!-- 02 增长 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">增长:GMV 三年 3 倍</h2><span class="sec-en">Growth</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>年份</th><th>GMV</th></tr></thead>
+        <tbody>
+          <tr><td>2024</td><td>30 亿美元</td></tr>
+          <tr><td>2025</td><td class="hl">80 亿美元(+167%)</td></tr>
+          <tr><td>2026 H1</td><td class="hl">80 亿美元(半年追平 2025 全年)</td></tr>
+          <tr><td>2026E</td><td>160–180 亿美元(市场推算)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-4" style="margin-top:15px">
+      <div class="card"><span class="tag">Time</span><h3>95 分钟/天</h3><p>日均停留(+19%)。</p></div>
+      <div class="card"><span class="tag">Users</span><h3>65 万/周</h3><p>新用户;2025 年新增注册 2,000 万+。</p></div>
+      <div class="card"><span class="tag">Supply</span><h3>500 万/天</h3><p>每日上新 listings。</p></div>
+      <div class="card"><span class="tag">Live</span><h3>50 万小时/周</h3><p>直播时长(+186%)。</p></div>
+    </div>
+    <div class="quote">2025 年黑五,Whatnot 单日直播销售 <b>1 亿美元</b>。</div>
+  </section>
+
+  <!-- 03 融资 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">估值:从 50 亿到 200 亿</h2><span class="sec-en">Funding</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>轮次</th><th>时间</th><th>金额</th><th>估值</th></tr></thead>
+        <tbody>
+          <tr><td>E</td><td>2024-12</td><td>2.62 亿美元</td><td>49.7 亿美元</td></tr>
+          <tr><td>F</td><td>2025-10</td><td>2.25 亿美元</td><td>115 亿美元</td></tr>
+          <tr><td class="hl">G</td><td>2026-08</td><td class="hl">5.45 亿美元</td><td class="hl">200 亿美元</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn"><b>估值:</b>200 亿 / 收入约 10 亿 ≈ <b>20 倍市销率</b>——增长是真的,但价格也不便宜。Series G 由 Iconiq、Lightspeed、Avra 领投,被称为「直播电商史上最大一笔融资」。</div>
+    <div class="quote">市场买的不是「今天的 GMV」,是<b>「美国直播电商」的期权</b>。</div>
+  </section>
+
+  <!-- 04 商业模式 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">商业模式:抽佣 6.5%,轻资产</h2><span class="sec-en">Model</span></div>
+    <div class="econ">
+<div><span class="c">// 怎么收钱</span></div>
+<div><span class="k">佣金</span>  按成交价抽成,约 6.5%(体育品类阶梯 5.25%–6.67%)</div>
+<div><span class="k">支付</span>  支付处理费</div>
+<div><span class="k">服务</span>  广告、推广、工具</div>
+<div><span class="k">其他</span>  物流、认证等</div>
+<div style="margin-top:6px"><span class="v">2025 年 GMV 80 亿 × 6.5% ≈ 5.2 亿佣金;而收入「刚过 10 亿」——支付与其他服务贡献了另一半。</span></div>
+    </div>
+    <div class="grid-3" style="margin-top:15px">
+      <div class="card"><span class="tag">Asset-light</span><h3>不碰库存</h3><p>没有仓库、没有库存风险。</p></div>
+      <div class="card"><span class="tag">Tiered</span><h3>阶梯费率</h3><p>卖得越多,费率越低;每 28 天重置。</p></div>
+      <div class="card"><span class="tag">Trust</span><h3>信任成本</h3><p>假货、刷单、售后——信任是最贵的资产。</p></div>
+    </div>
+    <div class="quote">它赚的是「成交的税」,<b>不承担「库存的险」</b>。</div>
+  </section>
+
+  <!-- 05 社区 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">为什么是「社区」而不是「电商」</h2><span class="sec-en">Community</span></div>
+    <div class="grid-2">
+      <div class="card"><span class="tag">Why users</span><h3>为互动而来</h3><p><b>44%</b> 的用户说,「主播和社区」是首要原因;日均停留 95 分钟。</p></div>
+      <div class="card"><span class="tag">Why hosts</span><h3>为生意而来</h3><p>不用建站、不用投流;Top 卖家年销百万美元的人数一年翻倍。</p></div>
+    </div>
+    <div class="quote">Whatnot 的护城河,是<b>「社区」</b>,不是「技术」。</div>
+  </section>
+
+  <!-- 06 市场 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">市场:美国直播电商,还在早期</h2><span class="sec-en">Market</span></div>
+    <div class="grid-2">
+      <div class="card"><span class="tag">2025</span><div style="font-size:24px;font-weight:900;color:var(--yellow)">146 亿美元</div><p style="margin-top:5px">美国直播电商销售额。</p></div>
+      <div class="card"><span class="tag">2026E</span><div style="font-size:24px;font-weight:900;color:var(--yellow)">198 亿美元</div><p style="margin-top:5px">同比 +35%(eMarketer)。</p></div>
+    </div>
+    <div class="quote">对比中国:直播电商已是万亿人民币级——<b>美国仍是「早期」</b>,这既是空间,也是天花板风险。</div>
+  </section>
+
+  <!-- 07 人群 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">人群:五类人,五种「为什么看 Whatnot」</h2><span class="sec-en">Audience</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01</span><h3>收藏玩家</h3><p>卡牌、球鞋、潮玩。</p><p><b>「这一盒,我赌它出好卡。」</b></p></div>
+      <div class="card"><span class="tag">02</span><h3>二手奢侈品买家</h3><p>古着、包、表。</p><p><b>便宜、正品、惊喜。</b></p></div>
+      <div class="card"><span class="tag">03</span><h3>社区型观众</h3><p>陪伴、互动、归属感。</p><p><b>「我不是来买东西的,我是来聊天的。」</b></p></div>
+      <div class="card"><span class="tag">04</span><h3>主播(卖家)</h3><p>流量、观众、变现。</p><p><b>「不用投流,开播就有人。」</b></p></div>
+      <div class="card"><span class="tag">05</span><h3>淘书 / 小众爱好者</h3><p>漫画、旧书、黑胶。</p><p><b>绝版、二手、便宜。</b></p></div>
+      <div class="card"><span class="tag">Insight</span><h3>共同点</h3><p>他们买的不是「商品」,是「一场有参与感的交易」。</p><p><b>参与感。</b></p></div>
+    </div>
+  </section>
+
+  <!-- 08 场景 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">场景:八个具体时刻</h2><span class="sec-en">Scenes</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">01</span><h3>晚上 9 点</h3><p>固定开播,「兄弟们晚上好」。</p></div>
+      <div class="card"><span class="tag">02</span><h3>10 秒倒计时</h3><p>「3、2、1,成交!」</p></div>
+      <div class="card"><span class="tag">03</span><h3>拆卡</h3><p>拆出稀有卡,全场沸腾。</p></div>
+      <div class="card"><span class="tag">04</span><h3>Giveaway</h3><p>主播抽奖,评论区刷屏。</p></div>
+      <div class="card"><span class="tag">05</span><h3>黑五</h3><p>1 亿美元直播销售额。</p></div>
+      <div class="card"><span class="tag">06</span><h3>二手奢侈品</h3><p>主播对着镜头验货。</p></div>
+      <div class="card"><span class="tag">07</span><h3>拼团 break</h3><p>几个人合买一盒卡。</p></div>
+      <div class="card"><span class="tag">08</span><h3>深夜</h3><p>主播陪聊,顺便卖货。</p></div>
+    </div>
+    <p class="note">Whatnot 的核心场景,是「一场有温度的拍卖会」。</p>
+  </section>
+
+  <!-- 09 需求 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">需求:五层金字塔</h2><span class="sec-en">Needs</span></div>
+    <div class="pyr">
+      <div class="l1">商品<span>卡牌、球鞋、古着</span></div>
+      <div class="l2">交易<span>拍卖、一口价、正品</span></div>
+      <div class="l3">惊喜<span>抽奖、拆卡、捡漏</span></div>
+      <div class="l4">身份<span>我是这个圈子的人</span></div>
+      <div class="l5">本质:「我参与了,我赢了」<span>参与的快乐与归属感</span></div>
+    </div>
+    <div class="quote">Whatnot 卖的是<b>「参与感」</b>——交易只是载体。</div>
+  </section>
+
+  <!-- 10 竞争 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">10</span><h2 class="sec-title">竞争:四类对手</h2><span class="sec-en">Competition</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>对手</th><th>类型</th><th>威胁</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>TikTok Shop</td><td>内容电商</td><td class="neg">高</td><td>体量更大、流量更便宜</td></tr>
+          <tr><td>eBay Live</td><td>拍卖平台</td><td>中</td><td>老牌拍卖,「直播化」</td></tr>
+          <tr><td>Fanatics Live</td><td>卡牌垂直</td><td>中</td><td>体育卡牌,强供应链</td></tr>
+          <tr><td>StockX / GOAT</td><td>球鞋潮玩</td><td>中</td><td>鉴定 + 交易</td></tr>
+          <tr><td>Poshmark</td><td>二手时尚</td><td>中</td><td>女性用户、时尚</td></tr>
+          <tr><td>Temu / Shein</td><td>低价电商</td><td>低</td><td>不在一个价格带</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">Whatnot 的对手,是<b>「所有能让人边看边买的平台」</b>——而 TikTok 是最强的一个。</div>
+  </section>
+
+  <!-- 11 风险 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">11</span><h2 class="sec-title">隐忧:六个可能死掉的地方</h2><span class="sec-en">Risks</span></div>
+    <div class="risk-row"><div class="i">01</div><div class="n">假货与欺诈</div><div class="d">卡牌、球鞋、奢侈品都是高仿重灾区。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">02</div><div class="n">主播依赖</div><div class="d">头部主播议价权强,可迁移。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">03</div><div class="n">TikTok Shop 竞争</div><div class="d">体量、流量、补贴都不是对手。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">04</div><div class="n">监管</div><div class="d">抽奖/盲盒式玩法、消费者保护。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">05</div><div class="n">市场天花板</div><div class="d">美国直播电商只有 198 亿美元。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">06</div><div class="n">估值</div><div class="d">20 倍市销率,增长放缓即杀估值。</div><div class="lv h">高</div></div>
+    <div class="quote">最危险的不是「没人买」,是<b>「买了一次,发现是假的」</b>。</div>
+  </section>
+
+  <!-- JUDGMENTS -->
+  <section class="judgments">
+    <div class="jh"><h2>六个判断</h2><span>JUDGMENTS</span></div>
+    <div class="jgrid">
+      <div class="jitem"><div class="jn">01</div><div><h4>Whatnot 是「社区生意」,不是「电商生意」</h4><p>95 分钟停留、44% 为互动而来——它卖的是「参与的快乐」。</p></div></div>
+      <div class="jitem"><div class="jn">02</div><div><h4>增长靠「供给」,不靠「补贴」</h4><p>65 万新用户/周、500 万新品/天、主播百万销售俱乐部——供给端在自我繁殖。</p></div></div>
+      <div class="jitem"><div class="jn">03</div><div><h4>模式很轻,但信任很重</h4><p>6.5% 抽佣、不碰库存;但假货、刷单、售后——信任是它最贵的资产。</p></div></div>
+      <div class="jitem"><div class="jn">04</div><div><h4>TikTok Shop 是「降维打击」</h4><p>TikTok 用内容流量顺手做直播电商;Whatnot 要先做社区,再做生意——一个自上而下,一个自下而上。</p></div></div>
+      <div class="jitem"><div class="jn">05</div><div><h4>美国直播电商还在早期</h4><p>198 亿美元的市场,对比中国万亿级——空间很大,但需要时间。</p></div></div>
+      <div class="jitem"><div class="jn">06</div><div><h4>终局:垂直「直播拍卖行」,还是「直播版 eBay」</h4><p>守住品类深耕,就是「直播拍卖行」;扩品类成功,就是「直播版 eBay」——后者估值更高,竞争也更激烈。</p></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="src">
+      <span><b>Whatnot Series G 官方博客 2026-08</b> · 5.45 亿美元、200 亿美元估值</span>
+      <span><b>CNBC 2026-08-07</b> · 65 万新用户/周、GMV 超 80 亿、买家翻倍</span>
+      <span><b>Whatnot Live Selling Report</b> · 95 分钟/天、500 万 listings/天、50 万小时/周、20M 注册</span>
+      <span><b>Sacra / Octalysis 2026</b> · 2025 GMV 80 亿、收入过 10 亿、黑五 1 亿</span>
+      <span><b>DefiLlama / Seedtable</b> · Series E/F/G 金额与估值</span>
+      <span><b>Whatnot Help Center</b> · 佣金 5.25%–6.67% 阶梯</span>
+    </div>
+    配套长文:<a href="analysis.md">analysis.md</a> · 完整拆解(市场 / 模式 / 融资 / 社区 / 竞争 / 判断)
+    <span style="margin-left:12px">系列:<a href="../README.md">180 个广告 / 产品拆解</a></span>
+    <div class="disc">GMV 为平台交易额,不等于收入;「收入过 10 亿美元」为第三方估算;估值来自一级市场融资;2026E GMV 为市场推算,非公司指引;eMarketer 数据为美国「直播电商」整体,不等于 Whatnot 份额。个人研究记录,不构成投资建议。</div>
+  </footer>
+
+</div>
+</body>
+</html>

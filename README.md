@@ -7,7 +7,7 @@
 
 ## 进度
 
-**37 / 180**
+**38 / 180**
 
 | # | 对象 | 赛道 | 日期 | 可视化 | 长文 |
 |:--:|---|---|---|:--:|:--:|
@@ -48,6 +48,7 @@
 | 035 | **Shopify** | 独立站 / 电商 SaaS | 2026-12-15 | [HTML](035-shopify/index.html) · [预览图](035-shopify/preview.png) | [analysis.md](035-shopify/analysis.md) |
 | 036 | **Temu** | 跨境电商 / 折扣零售 | 2026-12-16 | [HTML](036-temu/index.html) · [预览图](036-temu/preview.png) | [analysis.md](036-temu/analysis.md) |
 | 037 | **Amazon** | 零售 / 云 / AI | 2026-12-17 | [HTML](037-amazon/index.html) · [预览图](037-amazon/preview.png) | [analysis.md](037-amazon/analysis.md) |
+| 038 | **Whatnot** | 直播电商 / 拍卖社区 | 2026-12-18 | [HTML](038-whatnot/index.html) · [预览图](038-whatnot/preview.png) | [analysis.md](038-whatnot/analysis.md) |
 
 ## 每篇包含什么
 
