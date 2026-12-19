@@ -7,7 +7,7 @@
 
 ## 进度
 
-**38 / 180**
+**39 / 180**
 
 | # | 对象 | 赛道 | 日期 | 可视化 | 长文 |
 |:--:|---|---|---|:--:|:--:|
@@ -49,6 +49,7 @@
 | 036 | **Temu** | 跨境电商 / 折扣零售 | 2026-12-16 | [HTML](036-temu/index.html) · [预览图](036-temu/preview.png) | [analysis.md](036-temu/analysis.md) |
 | 037 | **Amazon** | 零售 / 云 / AI | 2026-12-17 | [HTML](037-amazon/index.html) · [预览图](037-amazon/preview.png) | [analysis.md](037-amazon/analysis.md) |
 | 038 | **Whatnot** | 直播电商 / 拍卖社区 | 2026-12-18 | [HTML](038-whatnot/index.html) · [预览图](038-whatnot/preview.png) | [analysis.md](038-whatnot/analysis.md) |
+| 039 | **TikTok Shop** | 内容电商 / 全球 | 2026-12-19 | [HTML](039-tiktok-shop/index.html) · [预览图](039-tiktok-shop/preview.png) | [analysis.md](039-tiktok-shop/analysis.md) |
 
 ## 每篇包含什么
 
