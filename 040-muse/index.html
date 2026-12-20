@@ -1,0 +1,502 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta Muse · 为什么你觉得它「比 ChatGPT 好用」 | 040</title>
+<style>
+  :root{
+    --bg:#0A0C12;
+    --card:#12151E;
+    --card2:#0E1118;
+    --ink:#EEF1F7;
+    --ink2:#A8B1C2;
+    --ink3:#6C7690;
+    --line:#1E2432;
+    --line2:#2C3447;
+    --blue:#0081FB;
+    --purple:#7A5CFF;
+    --pink:#FF4F8B;
+    --shadow:0 24px 48px -30px rgba(0,0,0,.95);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 500px at 84% -8%, rgba(0,129,251,.10), transparent 60%),
+      radial-gradient(700px 420px at 2% 45%, rgba(122,92,255,.07), transparent 60%);
+  }
+  .page{max-width:1180px;margin:0 auto;padding:34px 40px 80px;}
+
+  .hud{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.18em;color:var(--ink3);
+    text-transform:uppercase;padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:40px;}
+  .hud .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue);}
+  .hud .sp{flex:1;}
+  .hud b{color:var(--ink2);}
+
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-bottom:44px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;color:var(--blue);
+    font-weight:700;margin-bottom:18px;text-transform:uppercase;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--blue);display:block;}
+  h1{font-size:clamp(34px,4.2vw,50px);line-height:1.08;letter-spacing:-.04em;font-weight:900;margin-bottom:14px;}
+  h1 .mark{color:var(--pink);}
+  .kicker{font-size:11.5px;letter-spacing:.28em;color:var(--ink3);margin-bottom:16px;font-weight:700;}
+  .subtitle{font-size:clamp(20px,2.2vw,26px);line-height:1.5;font-weight:600;margin-bottom:18px;}
+  .subtitle em{font-style:normal;border-bottom:3px solid rgba(0,129,251,.4);padding-bottom:2px;}
+  .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:600px;}
+  .lede strong{color:var(--ink);font-weight:700;border-bottom:2px solid rgba(122,92,255,.6);}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-tags span{font-size:10.5px;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--line2);
+    border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.02);}
+
+  /* workspace */
+  .ws-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:410px;}
+  .ws{width:310px;background:#0E1118;border:1px solid var(--line2);border-radius:12px;overflow:hidden;
+    box-shadow:var(--shadow);position:relative;}
+  .ws-top{display:flex;align-items:center;gap:6px;padding:9px 11px;background:#0B0E14;border-bottom:1px solid var(--line);}
+  .ws-top i{width:6px;height:6px;border-radius:50%;background:#2C3447;display:block;}
+  .ws-top .name{margin-left:6px;font-size:9.5px;letter-spacing:.12em;color:var(--ink2);font-weight:800;}
+  .ws-top .badge{margin-left:auto;font-size:8px;color:var(--blue);border:1px solid rgba(0,129,251,.4);padding:1px 6px;border-radius:999px;}
+  .ws-body{display:flex;}
+  .ws-side{width:92px;padding:10px 9px;border-right:1px solid var(--line);background:#0C0F15;}
+  .ws-side .t{font-size:7.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:7px;}
+  .ws-side .m{font-size:8px;color:var(--ink2);line-height:1.5;margin-bottom:7px;padding-left:7px;position:relative;}
+  .ws-side .m::before{content:"";position:absolute;left:0;top:5px;width:3px;height:3px;border-radius:50%;background:var(--purple);}
+  .ws-main{flex:1;padding:10px 11px;}
+  .ws-main .t{font-size:7.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:7px;}
+  .ws-main .task{font-size:9px;color:var(--ink);font-weight:700;line-height:1.5;margin-bottom:7px;}
+  .step{display:flex;align-items:center;gap:6px;font-size:8px;color:var(--ink2);margin-bottom:5px;}
+  .step .d{width:11px;height:11px;border-radius:50%;border:1px solid rgba(122,92,255,.6);display:flex;align-items:center;
+    justify-content:center;font-size:6.5px;color:var(--purple);flex:0 0 auto;}
+  .step.done .d{background:rgba(0,129,251,.18);border-color:rgba(0,129,251,.6);color:var(--blue);}
+  .mini{margin-top:8px;border:1px solid var(--line);border-radius:7px;overflow:hidden;}
+  .mini .bar{height:14px;background:#141826;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 6px;
+    font-size:6.5px;color:var(--ink3);}
+  .mini .page{padding:7px;background:linear-gradient(140deg,#141B2B,#1B1630);}
+  .mini .line{height:3px;border-radius:2px;background:#2A3350;margin-bottom:4px;}
+  .mini .line.s{width:52%;}
+  .mini .line.l{width:82%;}
+  .mini .pr{display:flex;gap:5px;margin-top:5px;}
+  .mini .pr i{display:block;flex:1;height:26px;border-radius:4px;background:linear-gradient(140deg,#1F2B48,#34275E);}
+  .ws-in{margin:9px 11px 11px;display:flex;align-items:center;gap:6px;background:#0B0E14;border:1px solid var(--line2);
+    border-radius:999px;padding:5px 9px;font-size:8px;color:var(--ink3);}
+  .ws-in .send{margin-left:auto;background:linear-gradient(90deg,var(--blue),var(--purple));color:#fff;font-size:7px;padding:2px 7px;border-radius:999px;}
+  .wtag{position:absolute;background:rgba(10,12,18,.95);border:1px solid var(--line2);border-radius:8px;padding:6px 10px;
+    font-size:10px;color:var(--ink2);line-height:1.3;box-shadow:var(--shadow);white-space:nowrap;z-index:4;}
+  .wtag b{display:block;font-size:13px;color:var(--ink);font-weight:800;}
+  .t1{top:4px;left:-24px;border-color:rgba(122,92,255,.55);}
+  .t2{top:160px;right:-30px;border-color:rgba(0,129,251,.5);}
+  .t3{bottom:-14px;left:-8px;border-color:rgba(255,79,139,.4);}
+
+  .metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--blue);border-bottom:1px solid var(--line);margin-bottom:60px;}
+  .metric{padding:20px 13px 18px;border-right:1px solid var(--line);}
+  .metric:last-child{border-right:none;}
+  .metric .v{font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .metric .v small{font-size:11px;font-weight:600;margin-left:1px;color:var(--ink2);}
+  .metric .v .bl{color:var(--blue);}
+  .metric .v .pk{color:var(--pink);}
+  .metric .v .pp{color:#A48CFF;}
+  .metric .k{font-size:10.5px;color:var(--ink3);margin-top:6px;}
+
+  .sec{margin-bottom:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:11px;}
+  .sec-num{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#06101F;background:var(--blue);border-radius:3px;padding:2px 7px;}
+  .sec-title{font-size:21px;font-weight:800;letter-spacing:-.01em;}
+  .sec-en{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-left:auto;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--blue),var(--purple),transparent 80%);opacity:.7;}
+  .card .tag{display:inline-block;font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:9px;text-transform:uppercase;}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:7px;line-height:1.4;}
+  .card p{font-size:13px;line-height:1.8;color:var(--ink2);}
+  .card p + p{margin-top:7px;}
+
+  .quote{border-left:2px solid var(--purple);padding:3px 0 3px 15px;margin:18px 0;font-size:13.5px;color:var(--ink2);line-height:1.85;}
+  .quote b{color:var(--ink);}
+  .note{font-size:11.5px;color:var(--ink3);line-height:1.75;margin-top:10px;}
+  .warn{background:rgba(255,79,139,.08);border:1px solid rgba(255,79,139,.28);border-radius:8px;padding:12px 15px;
+    font-size:12px;color:#F2B6C8;line-height:1.75;margin-top:13px;}
+
+  .tbl-wrap{overflow-x:auto;}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tbl th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;text-transform:uppercase;
+    padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.6;}
+  .tbl td:first-child{color:var(--ink);font-weight:700;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl .hl{color:var(--blue);font-weight:800;}
+  .tbl .pk{color:var(--pink);font-weight:700;}
+  .tbl .neg{color:#E58A8A;font-weight:700;}
+
+  .tl{position:relative;padding-left:22px;}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line2);}
+  .tl-row{position:relative;display:grid;grid-template-columns:96px 1fr;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .tl-row:last-child{border-bottom:none;}
+  .tl-row::before{content:"";position:absolute;left:-21px;top:19px;width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:1.5px solid var(--line2);}
+  .tl-row.hot::before{background:var(--blue);border-color:var(--blue);}
+  .tl-row .y{font-size:11.5px;color:var(--ink3);font-weight:700;padding-top:2px;}
+  .tl-row .w{font-size:13.5px;line-height:1.7;}
+
+  .pyr{display:flex;flex-direction:column;gap:7px;align-items:center;margin:6px 0 8px;}
+  .pyr div{background:linear-gradient(180deg,rgba(0,129,251,.13),rgba(122,92,255,.05));
+    border:1px solid rgba(122,92,255,.3);border-radius:6px;padding:10px 14px;text-align:center;
+    font-size:12.5px;font-weight:700;}
+  .pyr div span{display:block;font-size:10px;font-weight:500;color:var(--ink3);margin-top:2px;}
+  .pyr div.l1{width:44%;}
+  .pyr div.l2{width:58%;}
+  .pyr div.l3{width:72%;}
+  .pyr div.l4{width:86%;}
+  .pyr div.l5{width:100%;background:linear-gradient(90deg,var(--blue),var(--purple));border-color:var(--blue);color:#fff;}
+  .pyr div.l5 span{color:#D9E2FF;}
+
+  .econ{background:#0C1017;border:1px solid var(--line);border-radius:10px;padding:18px;font-family:"Consolas","Menlo",monospace;
+    font-size:12px;line-height:1.9;color:#D3DBE8;overflow-x:auto;}
+  .econ .k{color:var(--blue);}
+  .econ .v{color:var(--pink);}
+  .econ .c{color:#5A6780;}
+
+  .risk-row{display:grid;grid-template-columns:24px 116px 1fr 64px;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+  .risk-row:last-child{border-bottom:none;}
+  .risk-row .i{font-size:11px;color:var(--ink3);font-weight:700;}
+  .risk-row .n{font-size:13.5px;font-weight:800;}
+  .risk-row .d{font-size:12.5px;color:var(--ink2);line-height:1.65;}
+  .risk-row .lv{font-size:10px;letter-spacing:.1em;text-align:center;padding:3px 0;border:1px solid;border-radius:3px;}
+  .lv.h{color:#F0A0B5;border-color:rgba(255,79,139,.45);background:rgba(255,79,139,.08);}
+  .lv.m{color:#9FC6F5;border-color:rgba(0,129,251,.4);background:rgba(0,129,251,.07);}
+
+  .judgments{background:linear-gradient(180deg,rgba(122,92,255,.08),rgba(0,129,251,.02));
+    border:1px solid rgba(122,92,255,.24);border-radius:14px;padding:30px 28px;margin-bottom:52px;}
+  .jh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .jh h2{font-size:22px;font-weight:900;letter-spacing:-.02em;}
+  .jh span{font-size:10px;letter-spacing:.2em;color:var(--ink3);margin-left:auto;}
+  .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;}
+  .jitem{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07);}
+  .jitem .jn{font-size:11px;font-weight:900;color:#A48CFF;padding-top:2px;}
+  .jitem h4{font-size:14px;font-weight:800;margin-bottom:3px;line-height:1.4;}
+  .jitem p{font-size:12px;color:var(--ink2);line-height:1.7;}
+
+  .foot{border-top:1px solid var(--line);padding-top:22px;font-size:11px;color:var(--ink3);line-height:1.9;}
+  .foot .src{display:grid;grid-template-columns:1fr 1fr;gap:1px 28px;margin-bottom:16px;}
+  .foot .src span{font-size:10.5px;}
+  .foot .src b{color:var(--ink2);}
+  .foot a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(0,129,251,.35);}
+  .foot .disc{margin-top:10px;font-size:10.5px;color:#4E5A6C;}
+
+  @media (max-width:980px){
+    .page{padding:24px 20px 60px;}
+    .hero{grid-template-columns:1fr;gap:28px;padding-bottom:30px;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(3,1fr);}
+    .metric:nth-child(3n){border-right:none;}
+    .metric:nth-child(-n+3){border-bottom:1px solid var(--line);}
+    .jgrid{grid-template-columns:1fr;}
+    .risk-row{grid-template-columns:22px 1fr 56px;gap:10px;}
+    .risk-row .d{grid-column:2 / span 2;font-size:12px;}
+    .tbl{min-width:560px;}
+    .sec-en{display:none;}
+    .ws{width:290px;}
+  }
+  @media (max-width:560px){
+    h1{font-size:31px;}
+    .metrics{grid-template-columns:1fr 1fr;}
+    .metric:nth-child(3n){border-right:1px solid var(--line);}
+    .metric:nth-child(2n){border-right:none;}
+    .metric:nth-child(-n+4){border-bottom:1px solid var(--line);}
+    .metric:nth-child(n+5){border-bottom:none;}
+    .hud .hide-s{display:none;}
+    .tbl-wrap{overflow-x:visible;}
+    .tbl{min-width:0;font-size:11px;}
+    .tbl th,.tbl td{padding:8px 6px;}
+    .judgments{padding:22px 18px;}
+    .ws{width:260px;}
+    .wtag{font-size:9px;padding:5px 8px;}
+    .wtag b{font-size:11px;}
+    .t1{left:0;} .t2{top:-18px;right:0;} .t3{left:0;}
+  }
+  @media print{
+    html,body{background:#fff !important;color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .page{max-width:100%;padding:0;}
+    .sec{margin-bottom:32px;}
+    .card,.judgments{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hud">
+    <span class="dot"></span>
+    <span><b>AD ANALYSIS</b> / 040</span>
+    <span class="sp"></span>
+    <span>2026-12-20</span>
+    <span class="hide-s">· AI Agent</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">040 / 180 · Meta Muse</div>
+      <div class="kicker">AN AGENT, NOT AN ANSWER</div>
+      <h1>为什么你觉得<br>它「<span class="mark">比 GPT 好用</span>」</h1>
+      <p class="subtitle">Meta Muse<br><em>不是模型更聪明,是它把「事」做完了</em></p>
+      <p class="lede">
+        它运行在专属虚拟机里,能开浏览器、跨 App、打电话;它有 <strong>Active Memory</strong>,记得你干过什么;
+        免费版每周 <strong>1 亿 token</strong>——<strong>它赢的不是智商,是「替你干活」。</strong>
+      </p>
+      <div class="hero-tags">
+        <span>免费 1 亿 token/周</span>
+        <span>MemoryBench 85.6%</span>
+        <span>1,000 万用户</span>
+        <span>月成本 $37</span>
+      </div>
+    </div>
+
+    <div class="ws-wrap">
+      <div class="ws">
+        <div class="ws-top"><i></i><i></i><i></i><span class="name">MUSE</span><span class="badge">AGENT</span></div>
+        <div class="ws-body">
+          <div class="ws-side">
+            <div class="t">MEMORY</div>
+            <div class="m">你收藏的 3 个食谱</div>
+            <div class="m">周五 7 点 · 靠窗</div>
+            <div class="m">项目:东京旅行</div>
+            <div class="m">偏好:不加香菜</div>
+            <div class="t" style="margin-top:9px">APPS</div>
+            <div class="m">Instagram</div>
+            <div class="m">WhatsApp</div>
+            <div class="m">Gmail</div>
+          </div>
+          <div class="ws-main">
+            <div class="t">TASK</div>
+            <div class="task">按食谱买齐食材,并订周五 7 点的位子</div>
+            <div class="step done"><span class="d">✓</span>打开浏览器</div>
+            <div class="step done"><span class="d">✓</span>找到食谱 · 比价 3 家</div>
+            <div class="step"><span class="d">…</span>加入购物车</div>
+            <div class="step"><span class="d">…</span>预订餐厅</div>
+            <div class="mini">
+              <div class="bar">secure browser · muse sandbox</div>
+              <div class="page">
+                <div class="line l"></div>
+                <div class="line s"></div>
+                <div class="pr"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ws-in">继续上次的任务…<span class="send">发送</span></div>
+      </div>
+      <div class="wtag t1"><b>1 亿</b>免费 token/周</div>
+      <div class="wtag t2"><b>85.6%</b>MemoryBench</div>
+      <div class="wtag t3"><b>1,000 万</b>用户(6 周)</div>
+    </div>
+  </header>
+
+  <!-- METRICS -->
+  <section class="metrics">
+    <div class="metric"><div class="v"><span class="bl">1 亿</span><small>token/周</small></div><div class="k">免费版额度</div></div>
+    <div class="metric"><div class="v"><span class="pp">85.6</span><small>%</small></div><div class="k">MemoryBench</div></div>
+    <div class="metric"><div class="v"><span class="bl">1,000</span><small>万</small></div><div class="k">上线 6 周用户</div></div>
+    <div class="metric"><div class="v"><span class="pk">37</span><small>美元</small></div><div class="k">月服务成本(基准)</div></div>
+    <div class="metric"><div class="v"><span class="pk">70</span><small>美元</small></div><div class="k">Meta 年 ARPU</div></div>
+    <div class="metric"><div class="v"><span class="pp">2027</span><small>–28</small></div><div class="k">预计变现时间</div></div>
+  </section>
+
+  <!-- 01 它是什么 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">Meta 的「个人 AI 智能体」</h2><span class="sec-en">Company</span></div>
+    <div class="tl">
+      <div class="tl-row"><div class="y">2026-09-08</div><div class="w">美国上线:独立 App、网页、WhatsApp、Mac 客户端</div></div>
+      <div class="tl-row"><div class="y">2026-09-17</div><div class="w"><b>Meta One</b> 订阅包上线</div></div>
+      <div class="tl-row"><div class="y">2026-09-20</div><div class="w">亚马逊封锁 Muse 访问;Costco、Netflix 也有类似报告</div></div>
+      <div class="tl-row"><div class="y">2026-10-21</div><div class="w">Q3 电话会:美国、加拿大 <b>1,000 万+</b> 用户</div></div>
+      <div class="tl-row hot"><div class="y">2026-12-07</div><div class="w"><b>欧盟上线</b>(18+);12-15 印度(iOS 先行)</div></div>
+    </div>
+    <div class="grid-3" style="margin-top:15px">
+      <div class="card"><span class="tag">Model</span><h3>Muse Spark 1.3</h3><p>默认模型;API $1.25/$4.25 每百万 token。</p></div>
+      <div class="card"><span class="tag">Model</span><h3>Muse Wonder</h3><p>推理模型,Maximum 档;API $4/$20。</p></div>
+      <div class="card"><span class="tag">Core</span><h3>安全虚拟机</h3><p>每位用户一台云电脑,含浏览器与工具。</p></div>
+    </div>
+    <div class="quote">ChatGPT 是「副驾驶」,<b>Muse 是「代驾」</b>——它不回答,它执行。</div>
+  </section>
+
+  <!-- 02 为什么好用 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">为什么你觉得它「好用」:五个设计</h2><span class="sec-en">Why</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01 Execute</span><h3>能「做完」</h3><p>浏览器 + 连接器 + 电话;操作没有 API 的网站;长任务持续推进。</p></div>
+      <div class="card"><span class="tag">02 Memory</span><h3>主动记忆</h3><p>不只存历史,判断「哪些旧信息值得重新调用」;跨 App(Instagram 收藏的食谱)。</p></div>
+      <div class="card"><span class="tag">03 Free</span><h3>1 亿 token/周</h3><p>比付费的 Dots 更「敢试」;大多数人用不完。</p></div>
+      <div class="card"><span class="tag">04 Distribution</span><h3>Meta 的分发</h3><p>Instagram、WhatsApp、Threads 的超级入口。</p></div>
+      <div class="card"><span class="tag">05 Scene</span><h3>场景选得准</h3><p>购物、订餐、清理邮箱、订旅行、打电话——「你不想做,它可以慢慢做」。</p></div>
+      <div class="card"><span class="tag">Proof</span><h3>记忆的硬指标</h3><p>MemoryBench 85.6%,高于 GPT-6 Astra 81.4%、Claude Opus 5.5 81.5%。</p></div>
+    </div>
+    <div class="warn"><b>PCMag 实测:</b>三款 Agent 都翻过车;Muse 完成了 Instacart 采购,但「耗时很长」,还多加了藏红花——<b>它赢在「能做」,不是「做得好」。</b></div>
+    <div class="quote">它赢的不是「更聪明」,是<b>「更愿意替你做」</b>。</div>
+  </section>
+
+  <!-- 03 定价 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">定价:免费给得有多狠</h2><span class="sec-en">Pricing</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>档位</th><th>价格</th><th>额度</th></tr></thead>
+        <tbody>
+          <tr><td>免费</td><td class="hl">$0</td><td class="hl">1 亿 token / 周</td></tr>
+          <tr><td>Power</td><td>$20 / 月</td><td>5 亿 token / 周 + 每天 10 次电话</td></tr>
+          <tr><td>Maximum</td><td>$100 / 月</td><td>30 亿 token / 周 + Muse Wonder</td></tr>
+          <tr><td>Meta One</td><td>$2.99–19.99 / 月</td><td>消费者包(2026-09-17)</td></tr>
+          <tr><td>Meta One 企业</td><td>$14.99–499 / 月</td><td>创作者 / 企业</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">对大多数人来说,<b>免费版已经「用不完」</b>——这是获客武器,也是成本黑洞。</div>
+  </section>
+
+  <!-- 04 成本 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">成本:一门「越用越亏」的生意?</h2><span class="sec-en">Unit economics</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">Base</span><div style="font-size:24px;font-weight:900;color:var(--pink)">$37</div><p style="margin-top:5px">每用户月成本(25% 额度使用)。</p></div>
+      <div class="card"><span class="tag">Range</span><div style="font-size:24px;font-weight:900;color:var(--pink)">$3–130</div><p style="margin-top:5px">摩根士丹利成本区间。</p></div>
+      <div class="card"><span class="tag">ARPU</span><div style="font-size:24px;font-weight:900;color:var(--blue)">$70</div><p style="margin-top:5px">Meta 全球每用户年收入。</p></div>
+      <div class="card"><span class="tag">Heavy</span><div style="font-size:24px;font-weight:900;color:var(--pink)">$2,925</div><p style="margin-top:5px">Maximum 满额月推理成本。</p></div>
+    </div>
+    <div class="econ" style="margin-top:15px">
+<div><span class="c">// 摩根士丹利测算</span></div>
+<div><span class="k">基准</span>  月成本 37.12 美元 / 年 445 美元</div>
+<div><span class="k">5% 免费额度</span>  年成本约 124 美元 &gt; 70 美元 ARPU</div>
+<div><span class="k">1 亿 DAU 情景</span>  年成本约 4,450 亿美元(25% 使用率)</div>
+<div><span class="k">Meta 2026 收入预测</span>  2,560 亿美元</div>
+<div style="margin-top:6px"><span class="v">成本本身就是护城河——但也是负担。</span></div>
+    </div>
+    <div class="quote">「免费」是增长策略,也是成本黑洞——<b>Muse 需要在 2027 年前把用户变成收入。</b></div>
+  </section>
+
+  <!-- 05 商业模式 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">商业模式:先养用户,再收「交易的税」</h2><span class="sec-en">Model</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>路径</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>订阅</td><td>Power / Maximum / Meta One</td></tr>
+          <tr><td>交易佣金</td><td>商家为 Agent 带来的成交付费</td></tr>
+          <tr><td>企业订阅</td><td>企业版、员工席位、工具</td></tr>
+          <tr><td>API</td><td>卖模型与算力</td></tr>
+          <tr><td>广告竞价</td><td>长期:企业为「Agent 完成的交易」实时竞价</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-3" style="margin-top:15px">
+      <div class="card"><span class="tag">TAM 01</span><h3>$30 万亿</h3><p>消费者支出(零售 + 旅行约 17 万亿)。</p></div>
+      <div class="card"><span class="tag">TAM 02</span><h3>$25 万亿</h3><p>全球知识工作市场。</p></div>
+      <div class="card"><span class="tag">Timing</span><h3>2027–2028</h3><p>真正变现的最早时间。</p></div>
+    </div>
+    <div class="warn"><b>亚马逊之战:</b>2026-09-20 亚马逊封锁 Muse(未标识 AI 身份、未经披露存凭证);11 月重启谈判。亚马逊占美国电商约 <b>40%</b>——<b>谁控制 Agent 的购物入口,谁就控制下一个搜索框。</b></div>
+  </section>
+
+  <!-- 06 市场表现 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">市场表现:上线即爆,然后减速</h2><span class="sec-en">Traction</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">Launch</span><h3>143 万</h3><p>首 12 天 iOS 下载(ChatGPT 同期 137 万)。</p></div>
+      <div class="card"><span class="tag">Users</span><h3>1,000 万+</h3><p>上线 6 周(美加);DAU 占比 25%。</p></div>
+      <div class="card"><span class="tag">Stock</span><h3>+27%</h3><p>12 个交易日;远期 P/E 14x → 21x。</p></div>
+      <div class="card"><span class="tag">Dec</span><h3>51 万/日</h3><p>过去 30 天日均下载;国际占 70%。</p></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:15px">
+      <table class="tbl">
+        <thead><tr><th>指标</th><th>数据</th></tr></thead>
+        <tbody>
+          <tr><td>日均净新增(9 月 → 10 月初)</td><td class="neg">19.8 万 → 7.4 万(-62.4%)</td></tr>
+          <tr><td>DAU(第三方估算)</td><td>1.8M–2.73M(Sensor Tower / Similarweb / TickerTrends)</td></tr>
+          <tr><td>留存(10 月)</td><td>D7 约 30%、D14 约 23%</td></tr>
+          <tr><td>留存(12 月)</td><td>7 日留存「与 Facebook 持平」</td></tr>
+          <tr><td>榜单</td><td>美国 Productivity 第一;日本免费榜第一</td></tr>
+          <tr><td>覆盖</td><td>摩根士丹利:可触达互联网人口 <b>7 亿+</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">Muse 不是「没人用」,是<b>「用的人还不够多、不够久、不够付费」</b>。</div>
+  </section>
+
+  <!-- 07 竞争 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">竞争:Agent 之战</h2><span class="sec-en">Competition</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>对手</th><th>产品</th><th>优势</th><th>弱点</th></tr></thead>
+        <tbody>
+          <tr><td>OpenAI</td><td>Dots</td><td>模型、用户、生态</td><td class="neg">付费墙,免费额度少</td></tr>
+          <tr><td>Google</td><td>Gemini Spark</td><td>搜索、安卓、Workspace</td><td>实测任务完成度不稳</td></tr>
+          <tr><td>Anthropic</td><td>Claude Opus 5.5</td><td>编码、OSWorld、Computer Use</td><td>消费级 Agent 弱</td></tr>
+          <tr><td>Amazon</td><td>Rufus</td><td>电商、物流</td><td>只做购物</td></tr>
+          <tr><td class="hl">Meta</td><td class="hl">Muse</td><td class="hl">免费额度、记忆、虚拟机、分发</td><td>成本高、平台封锁、企业弱</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">Muse 的对手是 ChatGPT 和 Gemini,但它真正的对手是<b>「所有不愿被 Agent 绕过的平台」</b>。</div>
+  </section>
+
+  <!-- 08 需求 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">需求:五层金字塔</h2><span class="sec-en">Needs</span></div>
+    <div class="pyr">
+      <div class="l1">好奇<span>免费、随时能用</span></div>
+      <div class="l2">执行<span>能操作、能登录、能完成</span></div>
+      <div class="l3">记忆<span>它记得我</span></div>
+      <div class="l4">信任<span>能做对、不乱买</span></div>
+      <div class="l5">本质:「我的时间回来了」<span>把时间还给我</span></div>
+    </div>
+    <div class="quote">Muse 卖的是<b>「替你花时间」</b>——而时间,是唯一不能批量生产的资源。</div>
+  </section>
+
+  <!-- 09 风险 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">隐忧:六个可能死掉的地方</h2><span class="sec-en">Risks</span></div>
+    <div class="risk-row"><div class="i">01</div><div class="n">单位经济</div><div class="d">每用户成本 3–130 美元/月,远超 ARPU。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">02</div><div class="n">平台封锁</div><div class="d">亚马逊、Costco、Netflix;运营商拦截 AI 电话。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">03</div><div class="n">增长失速</div><div class="d">净新增 -62%,依赖买量(64% 下载来自广告)。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">04</div><div class="n">隐私与安全</div><div class="d">凭证存储、画像滥用、零日漏洞。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">05</div><div class="n">企业能力</div><div class="d">无 SSO / 管理台 / 日志导出。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">06</div><div class="n">竞争</div><div class="d">ChatGPT Dots、Gemini Spark、Claude。</div><div class="lv m">中</div></div>
+    <div class="quote">最危险的不是「不好用」,是<b>「很好用,但每一份「好用」都在亏钱」</b>。</div>
+  </section>
+
+  <!-- JUDGMENTS -->
+  <section class="judgments">
+    <div class="jh"><h2>六个判断</h2><span>JUDGMENTS</span></div>
+    <div class="jgrid">
+      <div class="jitem"><div class="jn">01</div><div><h4>它「比 GPT 好用」,因为它在做一件不同的事</h4><p>ChatGPT 是「问答」,Muse 是「代做」——你感受到的「好用」,是任务被完成,而不是答案更漂亮。</p></div></div>
+      <div class="jitem"><div class="jn">02</div><div><h4>免费 1 亿 token/周,是它的「增长黑客」</h4><p>OpenAI 的 Dots 付费,Muse 免费——它用成本换用户,用用户换未来的交易入口。</p></div></div>
+      <div class="jitem"><div class="jn">03</div><div><h4>记忆是它最深的护城河</h4><p>Active Memory 85.6% 的 MemoryBench 成绩——「它记得我」,比「它更聪明」更难被替代。</p></div></div>
+      <div class="jitem"><div class="jn">04</div><div><h4>但它的成本,比它的收入跑得快</h4><p>基准成本 37 美元/月,ARPU 70 美元/年——卖得越多,亏得越多,直到广告/交易变现跑通。</p></div></div>
+      <div class="jitem"><div class="jn">05</div><div><h4>亚马逊是它的「生死谈判」</h4><p>Agent 的购物入口,是下一个搜索框——亚马逊不会轻易让出;Muse 也绕不开亚马逊。</p></div></div>
+      <div class="jitem"><div class="jn">06</div><div><h4>终局:从「AI 助手」到「AI 操作系统」</h4><p>Muse 的目标不是「一个 App」,而是「每个人的虚拟电脑 + 虚拟助理」——谁拥有 Agent,谁就拥有下一代入口。</p></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="src">
+      <span><b>NeuralTrust 2026-12-17</b> · 发布、定价、模型、框架</span>
+      <span><b>华尔街见闻 2026-10-12</b> · 用户增速、大摩成本模型 3–130 美元/月</span>
+      <span><b>Morgan Stanley / 智通财经 2026-12-07</b> · 下载 51 万/日、国际 70%、留存、覆盖 7 亿</span>
+      <span><b>Q3 2026 电话会 2026-10-21</b> · 1,000 万用户、25% DAU、变现路径</span>
+      <span><b>PCMag 2026</b> · Dots / Muse / Spark 实测</span>
+      <span><b>Futurum / InfoQ 2026-10</b> · Muse Wonder、Active Memory、MemoryBench 85.6%</span>
+    </div>
+    配套长文:<a href="analysis.md">analysis.md</a> · 完整拆解(产品 / 记忆 / 定价 / 成本 / 市场 / 竞争 / 判断)
+    <span style="margin-left:12px">系列:<a href="../README.md">180 个广告 / 产品拆解</a></span>
+    <div class="disc">用户数据各方差异较大(DAU 1.8M–2.73M,时间点不同);「覆盖 7 亿」为摩根士丹利对可触达互联网人口的估算,非 7 亿用户;成本模型为摩根士丹利基于 AWS 标价的假设;「比 ChatGPT 好用」为个人体验与媒体评测的混合结论。个人研究记录,不构成投资建议。</div>
+  </footer>
+
+</div>
+</body>
+</html>
