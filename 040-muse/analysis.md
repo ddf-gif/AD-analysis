@@ -1,4 +1,4 @@
-﻿# Meta Muse:为什么你觉得它「比 ChatGPT 好用」
+# Meta Muse:为什么你觉得它「比 ChatGPT 好用」
 
 > 调研对象:Muse(Meta Platforms 于 2026-09-08 推出的个人 AI 智能体)
 > 调研维度:产品 · 记忆 · Agent · 定价 · 成本 · 市场表现 · 竞争 · 风险
