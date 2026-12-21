@@ -1,0 +1,490 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI Skydive · 让「说话」变成「操作」 | 041</title>
+<style>
+  :root{
+    --bg:#F7F9F6;
+    --card:#FFFFFF;
+    --ink:#0E1110;
+    --ink2:#4E5652;
+    --ink3:#8A928D;
+    --line:#E3E8E1;
+    --line2:#D0D8CF;
+    --green:#10A37F;
+    --green-d:#0B7C60;
+    --lime:#D7F5E4;
+    --black:#111413;
+    --shadow:0 20px 40px -28px rgba(15,30,20,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 10% 6%, rgba(16,163,127,.07), transparent 42%),
+      radial-gradient(circle at 88% 20%, rgba(17,20,19,.05), transparent 40%);
+  }
+  .page{max-width:1180px;margin:0 auto;padding:34px 40px 80px;}
+
+  .hud{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.18em;color:var(--ink3);
+    text-transform:uppercase;padding-bottom:13px;border-bottom:2px solid var(--ink);margin-bottom:40px;}
+  .hud .sp{flex:1;}
+  .hud b{color:var(--ink2);}
+  .hud .chip{background:var(--black);color:#fff;padding:2px 8px;font-size:9.5px;border-radius:2px;letter-spacing:.1em;}
+
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-bottom:44px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;color:var(--green-d);
+    font-weight:700;margin-bottom:18px;text-transform:uppercase;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--green);display:block;}
+  h1{font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.04em;font-weight:900;margin-bottom:14px;}
+  h1 .mark{color:var(--green-d);}
+  .kicker{font-size:11.5px;letter-spacing:.28em;color:var(--ink3);margin-bottom:16px;font-weight:700;}
+  .subtitle{font-size:clamp(20px,2.2vw,27px);line-height:1.5;font-weight:600;margin-bottom:18px;}
+  .subtitle em{font-style:normal;border-bottom:3px solid var(--lime);padding-bottom:2px;}
+  .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:600px;}
+  .lede strong{color:var(--ink);font-weight:700;background:linear-gradient(transparent 62%, rgba(16,163,127,.22) 62%);}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-tags span{font-size:10.5px;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--line2);
+    border-radius:999px;padding:4px 11px;background:#fff;}
+
+  /* desktop mock */
+  .dk-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:420px;}
+  .desk{width:330px;background:#111413;border-radius:14px;border:1px solid #2A302D;overflow:hidden;
+    box-shadow:var(--shadow);position:relative;}
+  .d-bar{display:flex;align-items:center;gap:5px;padding:8px 10px;background:#0B0D0C;border-bottom:1px solid #232826;}
+  .d-bar i{width:6px;height:6px;border-radius:50%;background:#39413D;display:block;}
+  .d-bar .t{margin-left:6px;font-size:8px;letter-spacing:.12em;color:#7E8A84;}
+  .d-screen{position:relative;height:210px;background:linear-gradient(150deg,#18211D,#0E1411 60%,#0B0F0D);padding:14px;}
+  .d-win{background:#131A17;border:1px solid #263029;border-radius:7px;height:100%;padding:10px;position:relative;overflow:hidden;}
+  .d-win .h{font-size:8px;color:#86948D;letter-spacing:.1em;margin-bottom:7px;}
+  .d-win .ln{height:4px;border-radius:2px;background:#243029;margin-bottom:6px;}
+  .d-win .ln.s{width:46%;}
+  .d-win .ln.m{width:68%;}
+  .d-win .box{display:flex;gap:6px;margin-top:8px;}
+  .d-win .box i{flex:1;height:38px;border-radius:5px;background:linear-gradient(140deg,#1E2E27,#17352A);border:1px solid #274437;}
+  .cursor{position:absolute;left:62%;top:44%;width:0;height:0;border-left:9px solid #fff;border-bottom:12px solid transparent;
+    filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));}
+  .note{position:absolute;left:12%;top:56%;background:rgba(16,163,127,.16);border:1px solid rgba(16,163,127,.55);
+    border-radius:4px;padding:2px 6px;font-size:7px;color:#B9F2DF;}
+  .sk-pill{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#0B0D0C;border:1px solid #33403A;
+    border-radius:999px;padding:4px 10px;font-size:8px;color:#DDE7E2;white-space:nowrap;z-index:4;
+    box-shadow:0 8px 20px rgba(0,0,0,.5);}
+  .sk-pill b{color:#5FE3B9;}
+  .d-wave{display:flex;align-items:center;gap:4px;padding:9px 12px;background:#0C100E;border-top:1px solid #232826;}
+  .d-wave span{display:block;width:2px;border-radius:1px;background:#2C8F73;height:10px;}
+  .d-wave span:nth-child(2){height:16px;}
+  .d-wave span:nth-child(3){height:6px;}
+  .d-wave span:nth-child(4){height:18px;}
+  .d-wave span:nth-child(5){height:9px;}
+  .d-wave span:nth-child(6){height:14px;}
+  .d-wave span:nth-child(7){height:7px;}
+  .d-wave .txt{margin-left:6px;font-size:8px;color:#7E8A84;white-space:nowrap;}
+  .d-tag{position:absolute;background:#fff;border:1px solid var(--line2);border-radius:8px;padding:6px 10px;
+    font-size:10px;color:var(--ink2);line-height:1.3;box-shadow:var(--shadow);white-space:nowrap;z-index:5;}
+  .d-tag b{display:block;font-size:13px;color:var(--ink);font-weight:800;}
+  .t1{top:6px;left:-24px;border-color:rgba(16,163,127,.45);}
+  .t2{top:150px;right:-30px;border-color:rgba(17,20,19,.22);}
+  .t3{bottom:-14px;left:-8px;border-color:rgba(16,163,127,.3);}
+
+  .metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:60px;}
+  .metric{padding:20px 13px 18px;border-right:1px solid var(--line);}
+  .metric:last-child{border-right:none;}
+  .metric .v{font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .metric .v small{font-size:11px;font-weight:600;margin-left:1px;color:var(--ink2);}
+  .metric .v .gr{color:var(--green-d);}
+  .metric .v .dk{color:#111;}
+  .metric .k{font-size:10.5px;color:var(--ink3);margin-top:6px;}
+
+  .sec{margin-bottom:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:22px;border-bottom:1px solid var(--line2);padding-bottom:10px;}
+  .sec-num{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#fff;background:var(--black);border-radius:2px;padding:2px 7px;}
+  .sec-title{font-size:21px;font-weight:800;letter-spacing:-.01em;}
+  .sec-en{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-left:auto;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--green);}
+  .card .tag{display:inline-block;font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:9px;text-transform:uppercase;}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:7px;line-height:1.4;}
+  .card p{font-size:13px;line-height:1.8;color:var(--ink2);}
+  .card p + p{margin-top:7px;}
+
+  .quote{border-left:3px solid var(--green);padding:3px 0 3px 15px;margin:18px 0;font-size:13.5px;color:var(--ink2);line-height:1.85;}
+  .quote b{color:var(--ink);}
+  .note-t{font-size:11.5px;color:var(--ink3);line-height:1.75;margin-top:10px;}
+  .warn{background:#FFF6E5;border:1px dashed rgba(16,163,127,.45);padding:12px 15px;font-size:12px;
+    color:#4A3A18;line-height:1.75;margin-top:13px;border-radius:6px;}
+
+  .tbl-wrap{overflow-x:auto;}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tbl th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;text-transform:uppercase;
+    padding:9px 10px;border-bottom:2px solid var(--ink);white-space:nowrap;}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.6;}
+  .tbl td:first-child{color:var(--ink);font-weight:700;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl .hl{color:var(--green-d);font-weight:800;}
+  .tbl .neg{color:#B23A2A;font-weight:700;}
+
+  .econ{background:#FBFDFB;border:1px solid var(--line);border-radius:10px;padding:18px;font-family:"Consolas","Menlo",monospace;
+    font-size:12px;line-height:1.9;color:#4A504B;overflow-x:auto;}
+  .econ .k{color:var(--green-d);}
+  .econ .v{color:#111;font-weight:700;}
+  .econ .c{color:#9FA8A2;}
+
+  .risk-row{display:grid;grid-template-columns:24px 116px 1fr 64px;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+  .risk-row:last-child{border-bottom:none;}
+  .risk-row .i{font-size:11px;color:var(--ink3);font-weight:700;}
+  .risk-row .n{font-size:13.5px;font-weight:800;}
+  .risk-row .d{font-size:12.5px;color:var(--ink2);line-height:1.65;}
+  .pyr{display:flex;flex-direction:column;gap:7px;align-items:center;margin:6px 0 8px;}
+  .pyr div{background:#fff;border:1px solid var(--line2);border-radius:4px;padding:10px 14px;text-align:center;
+    font-size:12.5px;font-weight:700;box-shadow:0 6px 14px -12px rgba(0,0,0,.2);}
+  .pyr div span{display:block;font-size:10px;font-weight:500;color:var(--ink3);margin-top:2px;}
+  .pyr div.l1{width:44%;}
+  .pyr div.l2{width:58%;}
+  .pyr div.l3{width:72%;}
+  .pyr div.l4{width:86%;}
+  .pyr div.l5{width:100%;background:linear-gradient(90deg,var(--green),#5FE3B9);border-color:var(--green);color:#06231A;}
+  .pyr div.l5 span{color:#0C3D2C;font-weight:700;}
+
+  .risk-row .lv{font-size:10px;letter-spacing:.1em;text-align:center;padding:3px 0;border:1px solid;border-radius:3px;}
+  .lv.h{color:#9E1B2C;border-color:rgba(178,58,42,.45);background:rgba(178,58,42,.07);}
+  .lv.m{color:#0B7C60;border-color:rgba(16,163,127,.4);background:rgba(16,163,127,.07);}
+
+  .judgments{background:var(--black);color:#F4F7F5;border-radius:14px;padding:30px 28px;margin-bottom:52px;}
+  .jh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .jh h2{font-size:22px;font-weight:900;letter-spacing:-.02em;}
+  .jh span{font-size:10px;letter-spacing:.2em;color:#8B9691;margin-left:auto;}
+  .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;}
+  .jitem{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);}
+  .jitem .jn{font-size:11px;font-weight:900;color:#5FE3B9;padding-top:2px;}
+  .jitem h4{font-size:14px;font-weight:800;margin-bottom:3px;line-height:1.4;}
+  .jitem p{font-size:12px;color:#BFC8C3;line-height:1.7;}
+
+  .foot{border-top:2px solid var(--ink);padding-top:22px;font-size:11px;color:var(--ink3);line-height:1.9;}
+  .foot .src{display:grid;grid-template-columns:1fr 1fr;gap:1px 28px;margin-bottom:16px;}
+  .foot .src span{font-size:10.5px;}
+  .foot .src b{color:var(--ink2);}
+  .foot a{color:var(--green-d);text-decoration:none;border-bottom:1px solid rgba(16,163,127,.4);}
+  .foot .disc{margin-top:10px;font-size:10.5px;color:#9FA8A2;}
+
+  @media (max-width:980px){
+    .page{padding:24px 20px 60px;}
+    .hero{grid-template-columns:1fr;gap:28px;padding-bottom:30px;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(3,1fr);}
+    .metric:nth-child(3n){border-right:none;}
+    .metric:nth-child(-n+3){border-bottom:1px solid var(--line);}
+    .jgrid{grid-template-columns:1fr;}
+    .risk-row{grid-template-columns:22px 1fr 56px;gap:10px;}
+    .risk-row .d{grid-column:2 / span 2;font-size:12px;}
+    .tbl{min-width:560px;}
+    .sec-en{display:none;}
+    .desk{width:290px;}
+  }
+  @media (max-width:560px){
+    h1{font-size:31px;}
+    .metrics{grid-template-columns:1fr 1fr;}
+    .metric:nth-child(3n){border-right:1px solid var(--line);}
+    .metric:nth-child(2n){border-right:none;}
+    .metric:nth-child(-n+4){border-bottom:1px solid var(--line);}
+    .metric:nth-child(n+5){border-bottom:none;}
+    .hud .hide-s{display:none;}
+    .tbl-wrap{overflow-x:visible;}
+    .tbl{min-width:0;font-size:11px;}
+    .tbl th,.tbl td{padding:8px 6px;}
+    .judgments{padding:22px 18px;}
+    .desk{width:262px;}
+    .d-tag{font-size:9px;padding:5px 8px;}
+    .d-tag b{font-size:11px;}
+    .t1{left:0;} .t2{top:-18px;right:0;} .t3{left:0;}
+  }
+  @media print{
+    html,body{background:#fff !important;color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .page{max-width:100%;padding:0;}
+    .sec{margin-bottom:32px;}
+    .card,.judgments{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hud">
+    <span><b>AD ANALYSIS</b> / 041</span>
+    <span class="chip">SKYDIVE</span>
+    <span class="sp"></span>
+    <span>2026-12-21</span>
+    <span class="hide-s">· AI Agent / 操作系统</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">041 / 180 · OpenAI Skydive</div>
+      <div class="kicker">WORDS BECOME ACTIONS</div>
+      <h1>让「说话」<br>变成<span class="mark">「操作」</span></h1>
+      <p class="subtitle">OpenAI Skydive<br><em>ChatGPT 不只回答,它开始替你动鼠标</em></p>
+      <p class="lede">
+        2026-12-14 发布:ChatGPT 开始替你动鼠标。默认快 <strong>17 倍</strong>、最快 <strong>26 倍</strong>;OSWorld 2.1 从 11 分钟缩到 2 分钟——<strong>但最快模式的边际成本,高达 1,200 美元/小时。</strong>
+      </p>
+      <div class="hero-tags">
+        <span>17x / 26x 速度</span>
+        <span>Pro $100–500</span>
+        <span>$120–1,200/小时</span>
+        <span>仅 Mac + Pro</span>
+      </div>
+    </div>
+
+    <div class="dk-wrap">
+      <div class="desk">
+        <div class="d-bar"><i></i><i></i><i></i><span class="t">Google Chrome · Sketch · Finder</span></div>
+        <div class="d-screen">
+          <div class="d-win">
+            <div class="h">WORK · DESIGN FILE</div>
+            <div class="ln m"></div>
+            <div class="ln s"></div>
+            <div class="ln m"></div>
+            <div class="box"><i></i><i></i><i></i></div>
+            <span class="cursor"></span>
+            <span class="note">Skydive: 移到第 2 个卡片,标注“重点”</span>
+          </div>
+          <div class="sk-pill">⌃ Space · <b>Skydive</b> 正在操作 · 随时接管</div>
+        </div>
+        <div class="d-wave">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span class="txt">“把这个页面导出成 PDF”</span>
+        </div>
+      </div>
+      <div class="d-tag t1"><b>26x</b>最快响应速度</div>
+      <div class="d-tag t2"><b>$1,200/h</b>最快模式边际成本</div>
+      <div class="d-tag t3"><b>2 分钟</b>OSWorld 2.1 任务</div>
+    </div>
+  </header>
+
+  <!-- METRICS -->
+  <section class="metrics">
+    <div class="metric"><div class="v"><span class="gr">17x</span><small>/26x</small></div><div class="k">响应速度(默认/最快)</div></div>
+    <div class="metric"><div class="v"><span class="dk">11→2</span><small>分钟</small></div><div class="k">OSWorld 2.1 任务耗时</div></div>
+    <div class="metric"><div class="v"><span class="gr">50</span><small>/500</small></div><div class="k">积分/分钟(默认/最快)</div></div>
+    <div class="metric"><div class="v"><span class="dk">$120</span><small>/1,200</small></div><div class="k">每小时额外成本</div></div>
+    <div class="metric"><div class="v"><span class="gr">5–25</span><small>小时/周</small></div><div class="k">Pro 默认模式额度</div></div>
+    <div class="metric"><div class="v"><span class="dk">2.7</span><small>小时/周</small></div><div class="k">Pro 500 最快模式</div></div>
+  </section>
+
+  <!-- 01 它是什么 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">给 ChatGPT 装上「手和眼睛」</h2><span class="sec-en">What</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>项</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>发布</td><td class="hl">2026-12-14</td></tr>
+          <tr><td>形态</td><td>Mac 版 ChatGPT 桌面应用内的实时电脑操控界面</td></tr>
+          <tr><td>底层</td><td><b>GPT-6.1 Terra</b>(不是新模型)</td></tr>
+          <tr><td>可用</td><td>Pro 用户(不含 EEA/英国/瑞士)+ Business Premium(全球)</td></tr>
+          <tr><td>后续</td><td>Windows 版、欧盟版「即将推出」,无明确日期</td></tr>
+          <tr><td>同期变化</td><td>ChatGPT 的 Chat 与 Work 合并;与 Codex 共用额度</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-4" style="margin-top:15px">
+      <div class="card"><span class="tag">See</span><h3>看</h3><p>持续读取屏幕内容。</p></div>
+      <div class="card"><span class="tag">Hear</span><h3>听</h3><p>接收麦克风音频,边听边做。</p></div>
+      <div class="card"><span class="tag">Act</span><h3>做</h3><p>点鼠标、敲键盘、切应用。</p></div>
+      <div class="card"><span class="tag">Stop</span><h3>接管</h3><p>你随时可以停、改、接手。</p></div>
+    </div>
+    <div class="quote">它不是「帮你写代码」,是<b>「替你用电脑」</b>。</div>
+  </section>
+
+  <!-- 02 速度 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">速度:11 分钟 → 2 分钟</h2><span class="sec-en">Speed</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Default</span><div style="font-size:26px;font-weight:900;color:var(--green-d)">17x</div><p style="margin-top:5px">默认模式响应速度。</p></div>
+      <div class="card"><span class="tag">Fastest</span><div style="font-size:26px;font-weight:900;color:var(--green-d)">26x</div><p style="margin-top:5px">最快模式响应速度。</p></div>
+      <div class="card"><span class="tag">Human</span><div style="font-size:26px;font-weight:900;color:#111">1.6h</div><p style="margin-top:5px">人类完成同任务的平均时间。</p></div>
+    </div>
+    <div class="warn"><b>官方口径:</b>OSWorld 2.1 上,准确率相近,任务耗时从旧版 Computer Use 的「约 11 分钟」降到「约 2 分钟」;人类平均要 1.6 小时。</div>
+    <div class="quote">它不是在「回答」上赢,是在<b>「手速」</b>上赢——把「等 AI 打字」变成了「AI 已经做完」。</div>
+  </section>
+
+  <!-- 03 定价 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">定价:Pro 三档,积分按秒烧</h2><span class="sec-en">Pricing</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>套餐</th><th>月费</th><th>默认模式</th><th>最快模式</th></tr></thead>
+        <tbody>
+          <tr><td>Pro 100</td><td>$100</td><td class="hl">约 5 小时/周</td><td>—</td></tr>
+          <tr><td>Pro 200</td><td>$200</td><td class="hl">约 10 小时/周</td><td>—</td></tr>
+          <tr><td>Pro 500</td><td>$500</td><td class="hl">约 25 小时/周</td><td class="neg">约 2.7 小时/周</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="econ" style="margin-top:15px">
+<div><span class="c">// 积分消耗(按秒计)</span></div>
+<div><span class="k">默认</span>  50 积分/分钟  → 约 120 美元/小时</div>
+<div><span class="k">最快</span>  500 积分/分钟 → 约 1,200 美元/小时</div>
+<div><span class="k">加购</span>  约 0.04 美元/积分(FourWeekMBA 测算)</div>
+<div><span class="k">共享</span>  与 ChatGPT、Codex 共用额度</div>
+    </div>
+    <div class="quote">「让 AI 替我工作」,<b>先要替 AI 买单。</b></div>
+  </section>
+
+  <!-- 04 商业模式 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">商业模式:订阅 + 积分 + 企业</h2><span class="sec-en">Model</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Layer 01</span><h3>订阅</h3><p>Pro $100/$200/$500;Business Premium。</p></div>
+      <div class="card"><span class="tag">Layer 02</span><h3>积分</h3><p>用完可加购;默认 50/分,最快 500/分。</p></div>
+      <div class="card"><span class="tag">Layer 03</span><h3>企业</h3><p>Business Premium 全球开放;后续企业版。</p></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:15px">
+      <table class="tbl">
+        <thead><tr><th>OpenAI 的账本</th><th>数据</th></tr></thead>
+        <tbody>
+          <tr><td>2026 Q3 营收</td><td>约 100 亿美元</td></tr>
+          <tr><td>2026 Q4 预计</td><td>约 130 亿美元</td></tr>
+          <tr><td>2026 全年</td><td class="hl">约 350 亿美元</td></tr>
+          <tr><td>2027 预计</td><td>约 1,050 亿美元</td></tr>
+          <tr><td>2026 现金消耗</td><td class="neg">约 450 亿美元</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">Skydive 既是产品,也是「收入故事」——<b>它必须证明「AI 能替人干活」,才能证明「AI 值这么多钱」。</b></div>
+  </section>
+
+  <!-- 05 安全 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">安全与隐私:不存屏幕,但「记录摘要」</h2><span class="sec-en">Safety</span></div>
+    <div class="grid-2">
+      <div class="card"><span class="tag">Promise</span><h3>不存原始数据</h3><p>屏幕图像、屏幕视频、麦克风音频<b>不存储</b>。</p></div>
+      <div class="card"><span class="tag">Exception</span><h3>安全触发时</h3><p>可能保留:提示/语音的文字记录、屏幕内容文字摘要、操作记录。</p></div>
+      <div class="card"><span class="tag">Guard</span><h3>实时拦截</h3><p>安全机制可在执行前拦截;敏感动作(发消息、永久删除)会暂停确认。</p></div>
+      <div class="card"><span class="tag">Control</span><h3>随时接管</h3><p>用户随时可停、可改、可接手。</p></div>
+    </div>
+    <div class="warn"><b>但:</b>ZDNET 实测形容为 <b>fast, dangerously eager, and expensive</b>(快、过度积极、贵)——<b>它太愿意动手了。</b></div>
+  </section>
+
+  <!-- 06 欧洲 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">欧洲为什么缺席</h2><span class="sec-en">Europe</span></div>
+    <div class="grid-2">
+      <div class="card"><span class="tag">OpenAI</span><h3>Skydive</h3><p>首发排除 <b>EEA、英国、瑞士</b>;Business Premium 可在这些地区使用。</p></div>
+      <div class="card"><span class="tag">Anthropic</span><h3>Claude Duet</h3><p>12-10 结束预览,同样排除 EEA、英国、瑞士。</p></div>
+    </div>
+    <div class="quote">AI 能替你操作电脑,但<b>「谁为它的操作负责」</b>,还没有答案。</div>
+  </section>
+
+  <!-- 07 竞争 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">竞争:Agent 的「操作系统之战」</h2><span class="sec-en">Competition</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>玩家</th><th>产品</th><th>优势</th><th>限制</th></tr></thead>
+        <tbody>
+          <tr><td>OpenAI</td><td class="hl">Skydive</td><td>模型、速度、ChatGPT 用户</td><td class="neg">贵、仅 Mac/Pro、欧洲缺席</td></tr>
+          <tr><td>Anthropic</td><td>Claude Duet</td><td>云端自有电脑 + 浏览器、主动式</td><td>同样排除 EEA/英国/瑞士</td></tr>
+          <tr><td>Meta</td><td>Muse</td><td>免费额度、记忆、Meta 分发</td><td>成本高、平台封锁</td></tr>
+          <tr><td>Google</td><td>Gemini Spark</td><td>搜索、安卓、Workspace</td><td>任务完成度不稳</td></tr>
+          <tr><td>Microsoft</td><td>Copilot</td><td>企业、Windows</td><td>偏办公、偏企业</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">这场竞争的关键,不是「模型谁更强」,而是<b>「谁能让用户把电脑交出来」</b>。</div>
+  </section>
+
+  <!-- 08 人群 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">人群:五类人,五种「为什么用 Skydive」</h2><span class="sec-en">Audience</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01</span><h3>开发者</h3><p>改代码、跑测试、切窗口。</p><p><b>多文件、多终端。</b></p></div>
+      <div class="card"><span class="tag">02</span><h3>投行 / 咨询分析师</h3><p>做 PPT、改模型、整理数据。</p><p><b>重复性的屏幕劳动。</b></p></div>
+      <div class="card"><span class="tag">03</span><h3>内容创作者</h3><p>剪辑、标注、找素材。</p><p><b>Mac 上的创意工作流。</b></p></div>
+      <div class="card"><span class="tag">04</span><h3>运营 / 行政</h3><p>填表、发邮件、改文档。</p><p><b>跨应用任务。</b></p></div>
+      <div class="card"><span class="tag">05</span><h3>效率极客</h3><p>尝鲜、演示、探索边界。</p><p><b>「花钱买时间。」</b></p></div>
+      <div class="card"><span class="tag">Insight</span><h3>共同点</h3><p>他们买的不是「AI 的脑」,是「AI 的手」。</p><p><b>「我动嘴,它动手。」</b></p></div>
+    </div>
+  </section>
+
+  <!-- 09 场景 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">场景:八个具体时刻</h2><span class="sec-en">Scenes</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">01</span><h3>早会前</h3><p>三份报告合成一页 PPT。</p></div>
+      <div class="card"><span class="tag">02</span><h3>写代码</h3><p>改 bug、跑测试、提交。</p></div>
+      <div class="card"><span class="tag">03</span><h3>整理桌面</h3><p>分类文件、重命名、归档。</p></div>
+      <div class="card"><span class="tag">04</span><h3>做表</h3><p>网页复制数据、填进 Excel。</p></div>
+      <div class="card"><span class="tag">05</span><h3>订行程</h3><p>查航班、比价、填信息。</p></div>
+      <div class="card"><span class="tag">06</span><h3>剪辑</h3><p>按语音指令裁剪、标注。</p></div>
+      <div class="card"><span class="tag">07</span><h3>回复邮件</h3><p>起草、附件、发送(会暂停确认)。</p></div>
+      <div class="card"><span class="tag">08</span><h3>演示</h3><p>它演示,你在旁边讲解。</p></div>
+    </div>
+    <p class="note-t">Skydive 的核心场景,是「我动嘴,它动手」。</p>
+  </section>
+
+  <!-- 10 需求 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">10</span><h2 class="sec-title">需求:五层金字塔</h2><span class="sec-en">Needs</span></div>
+    <div class="pyr">
+      <div class="l1">速度<span>一句话,马上动</span></div>
+      <div class="l2">执行<span>会点、会打、会切应用</span></div>
+      <div class="l3">连续<span>记住上下文、接着做</span></div>
+      <div class="l4">信任<span>能做对、不乱来</span></div>
+      <div class="l5">本质:「用时间换时间」<span>把时间还给我</span></div>
+    </div>
+    <div class="quote">Skydive 卖的不是「智能」,是<b>「手速」</b>——而手速,是可以用钱买的。</div>
+  </section>
+
+  <!-- 11 风险 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">11</span><h2 class="sec-title">隐忧:六个可能死掉的地方</h2><span class="sec-en">Risks</span></div>
+    <div class="risk-row"><div class="i">01</div><div class="n">成本</div><div class="d">最快 $1,200/小时;订阅额度有限。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">02</div><div class="n">过度自主</div><div class="d">「dangerously eager」;误操作风险。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">03</div><div class="n">权限与隐私</div><div class="d">屏幕、音频、账号、文件。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">04</div><div class="n">监管</div><div class="d">EEA/英国/瑞士缺席;数据合规。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">05</div><div class="n">竞争</div><div class="d">Claude Duet、Gemini、Muse。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">06</div><div class="n">可用性</div><div class="d">仅 Mac + Pro;Windows/欧盟未上线。</div><div class="lv m">中</div></div>
+    <div class="quote">最危险的不是「不够快」,是<b>「太快、太贵、太敢干」</b>。</div>
+  </section>
+
+  <!-- JUDGMENTS -->
+  <section class="judgments">
+    <div class="jh"><h2>六个判断</h2><span>JUDGMENTS</span></div>
+    <div class="jgrid">
+      <div class="jitem"><div class="jn">01</div><div><h4>Skydive 是「界面革命」,不是「模型革命」</h4><p>它没有换模型,换的是交互:从「打字问」到「说话指挥」。</p></div></div>
+      <div class="jitem"><div class="jn">02</div><div><h4>速度是它的护城河</h4><p>17x/26x、11 分钟→2 分钟——「快」本身就是体验。</p></div></div>
+      <div class="jitem"><div class="jn">03</div><div><h4>它的成本,是 Agent 商业化的第一道墙</h4><p>$120–1,200/小时——「替人干活」的 AI,必须先比人便宜。</p></div></div>
+      <div class="jitem"><div class="jn">04</div><div><h4>欧洲缺席,是「监管先行」的信号</h4><p>AI 能操作电脑,但「谁负责」还没解决;欧盟、英国、瑞士先观望。</p></div></div>
+      <div class="jitem"><div class="jn">05</div><div><h4>它和 Claude Duet 在抢「Agent 入口」</h4><p>一个在你的 Mac 上操作,一个在云端替你干活——两条路线,同一个目标。</p></div></div>
+      <div class="jitem"><div class="jn">06</div><div><h4>终局:从「ChatGPT」到「Agent OS」</h4><p>Skydive 是 OpenAI 的第一枪——未来的 ChatGPT,不是网页,而是你电脑里那个「什么都替你干」的层。</p></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="src">
+      <span><b>OpenAI《认识 Skydive》2026-12-14</b> · 产品定义、可用范围、隐私承诺</span>
+      <span><b>OpenAI 额度规则(转引)</b> · 50/500 积分每分钟;Pro 5/10/25 小时</span>
+      <span><b>智东西 2026-12-15</b> · GPT-6.1 Terra、功能、OSWorld 2.1 速度</span>
+      <span><b>新智元 / 36 氪 2026-12-15</b> · 17x/26x、11 分钟→2 分钟、1.6 小时→2 分钟</span>
+      <span><b>ZDNET 2026-12</b> · 实测:「fast, dangerously eager, and expensive」</span>
+      <span><b>每日经济新闻 / 商业时报 / IT168</b> · 额外积分 0.04 美元、$120/$1,200 每小时</span>
+      <span><b>36 氪 / The Information 2026-12-01</b> · OpenAI 2026 营收 350 亿、2027 预计 1,050 亿</span>
+      <span><b>Claude 官方 2026-12-10</b> · Claude Duet 结束预览、排除 EEA/UK/瑞士</span>
+    </div>
+    配套长文:<a href="analysis.md">analysis.md</a> · 完整拆解(产品 / 速度 / 定价 / 成本 / 安全 / 竞争 / 判断)
+    <span style="margin-left:12px">系列:<a href="../README.md">180 个广告 / 产品拆解</a></span>
+    <div class="disc">17x/26x 为 OpenAI 内部测试,对比对象为 GPT-6.1 Terra 既有 Computer Use 模式;「$1,200/小时」为 FourWeekMBA 基于 0.04 美元/积分的测算,不等于官方定价;订阅额度为「全部额度用于 Skydive」的理论值;OpenAI 未披露 Skydive 用户数/收入贡献。个人研究记录,不构成投资建议。</div>
+  </footer>
+
+</div>
+</body>
+</html>

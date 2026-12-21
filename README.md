@@ -7,7 +7,7 @@
 
 ## 进度
 
-**40 / 180**
+**41 / 180**
 
 | # | 对象 | 赛道 | 日期 | 可视化 | 长文 |
 |:--:|---|---|---|:--:|:--:|
@@ -51,6 +51,7 @@
 | 038 | **Whatnot** | 直播电商 / 拍卖社区 | 2026-12-18 | [HTML](038-whatnot/index.html) · [预览图](038-whatnot/preview.png) | [analysis.md](038-whatnot/analysis.md) |
 | 039 | **TikTok Shop** | 内容电商 / 全球 | 2026-12-19 | [HTML](039-tiktok-shop/index.html) · [预览图](039-tiktok-shop/preview.png) | [analysis.md](039-tiktok-shop/analysis.md) |
 | 040 | **Meta Muse** | AI Agent / 个人助理 | 2026-12-20 | [HTML](040-muse/index.html) · [预览图](040-muse/preview.png) | [analysis.md](040-muse/analysis.md) |
+| 041 | **OpenAI Skydive** | AI Agent / 操作系统 | 2026-12-21 | [HTML](041-skydive/index.html) · [预览图](041-skydive/preview.png) | [analysis.md](041-skydive/analysis.md) |
 
 ## 每篇包含什么
 
