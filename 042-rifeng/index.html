@@ -1,0 +1,489 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日丰管 · 一根水管的「信任生意」 | 042</title>
+<style>
+  :root{
+    --bg:#0A0E14;
+    --card:#111923;
+    --card2:#0D141D;
+    --ink:#EAF0F6;
+    --ink2:#A6B4C4;
+    --ink3:#6C7C8E;
+    --line:#1E2A38;
+    --line2:#2C3C4E;
+    --red:#D71920;
+    --red-l:#FF6B70;
+    --blue:#2E6FA5;
+    --cyan:#5FD0E0;
+    --shadow:0 24px 48px -30px rgba(0,0,0,.95);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 500px at 84% -8%, rgba(215,25,32,.09), transparent 60%),
+      radial-gradient(700px 420px at 2% 45%, rgba(47,111,165,.07), transparent 60%);
+  }
+  .page{max-width:1180px;margin:0 auto;padding:34px 40px 80px;}
+
+  .hud{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.18em;color:var(--ink3);
+    text-transform:uppercase;padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:40px;}
+  .hud .dot{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);}
+  .hud .sp{flex:1;}
+  .hud b{color:var(--ink2);}
+
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-bottom:44px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;color:var(--red-l);
+    font-weight:700;margin-bottom:18px;text-transform:uppercase;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--red);display:block;}
+  h1{font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.04em;font-weight:900;margin-bottom:14px;}
+  h1 .mark{color:var(--cyan);}
+  .kicker{font-size:11.5px;letter-spacing:.28em;color:var(--ink3);margin-bottom:16px;font-weight:700;}
+  .subtitle{font-size:clamp(20px,2.2vw,27px);line-height:1.5;font-weight:600;margin-bottom:18px;}
+  .subtitle em{font-style:normal;border-bottom:3px solid rgba(95,208,224,.35);padding-bottom:2px;}
+  .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:600px;}
+  .lede strong{color:var(--ink);font-weight:700;border-bottom:2px solid rgba(215,25,32,.6);}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-tags span{font-size:10.5px;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--line2);
+    border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.02);}
+
+  /* gauge card */
+  .gc-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:420px;}
+  .gc{width:300px;background:#101822;border:1px solid var(--line2);border-radius:14px;overflow:hidden;
+    box-shadow:var(--shadow);position:relative;}
+  .gc-top{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0B1219;border-bottom:1px solid var(--line);}
+  .gc-top b{font-size:11px;letter-spacing:.1em;color:#fff;background:var(--red);padding:2px 7px;border-radius:3px;}
+  .gc-top span{font-size:9px;letter-spacing:.14em;color:var(--ink3);}
+  .gc-body{padding:14px 16px 16px;text-align:center;}
+  .gauge{position:relative;width:150px;height:150px;margin:0 auto;}
+  .gauge svg{width:100%;height:100%;transform:rotate(-90deg);}
+  .gauge .c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;}
+  .gauge .c b{display:block;font-size:22px;font-weight:900;color:var(--cyan);line-height:1;}
+  .gauge .c span{display:block;font-size:7.5px;letter-spacing:.14em;color:var(--ink3);margin-top:5px;}
+  .gc-list{text-align:left;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;}
+  .gc-list div{font-size:9px;color:var(--ink2);padding-left:12px;position:relative;}
+  .gc-list div::before{content:"✓";position:absolute;left:0;top:0;color:var(--cyan);font-size:8px;}
+  .stamp{margin:12px auto 0;width:106px;height:106px;border-radius:50%;border:2px solid rgba(215,25,32,.7);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);
+    color:#FF7A7E;font-weight:900;line-height:1.2;}
+  .stamp b{font-size:20px;}
+  .stamp span{font-size:8px;letter-spacing:.1em;margin-top:3px;}
+  .stag{position:absolute;background:rgba(10,14,20,.95);border:1px solid var(--line2);border-radius:8px;padding:6px 10px;
+    font-size:10px;color:var(--ink2);line-height:1.3;box-shadow:var(--shadow);white-space:nowrap;z-index:4;}
+  .stag b{display:block;font-size:13px;color:var(--ink);font-weight:800;}
+  .s1{top:4px;left:-24px;border-color:rgba(215,25,32,.45);}
+  .s2{top:160px;right:-30px;border-color:rgba(95,208,224,.45);}
+  .s3{bottom:-14px;left:-8px;border-color:rgba(47,111,165,.55);}
+
+  .metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--red);border-bottom:1px solid var(--line);margin-bottom:60px;}
+  .metric{padding:20px 13px 18px;border-right:1px solid var(--line);}
+  .metric:last-child{border-right:none;}
+  .metric .v{font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .metric .v small{font-size:11px;font-weight:600;margin-left:1px;color:var(--ink2);}
+  .metric .v .rd{color:var(--red-l);}
+  .metric .v .cy{color:var(--cyan);}
+  .metric .k{font-size:10.5px;color:var(--ink3);margin-top:6px;}
+
+  .sec{margin-bottom:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:11px;}
+  .sec-num{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#fff;background:var(--red);border-radius:3px;padding:2px 7px;}
+  .sec-title{font-size:21px;font-weight:800;letter-spacing:-.01em;}
+  .sec-en{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-left:auto;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--red),transparent 72%);opacity:.65;}
+  .card .tag{display:inline-block;font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:9px;text-transform:uppercase;}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:7px;line-height:1.4;}
+  .card p{font-size:13px;line-height:1.8;color:var(--ink2);}
+  .card p + p{margin-top:7px;}
+
+  .quote{border-left:2px solid var(--cyan);padding:3px 0 3px 15px;margin:18px 0;font-size:13.5px;color:var(--ink2);line-height:1.85;}
+  .quote b{color:var(--ink);}
+  .note{font-size:11.5px;color:var(--ink3);line-height:1.75;margin-top:10px;}
+  .warn{background:rgba(215,25,32,.09);border:1px solid rgba(215,25,32,.3);border-radius:8px;padding:12px 15px;
+    font-size:12px;color:#F0B4B6;line-height:1.75;margin-top:13px;}
+
+  .tbl-wrap{overflow-x:auto;}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tbl th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;text-transform:uppercase;
+    padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.6;}
+  .tbl td:first-child{color:var(--ink);font-weight:700;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl .hl{color:var(--red-l);font-weight:800;}
+  .tbl .cy{color:var(--cyan);font-weight:700;}
+  .tbl .neg{color:#E58A8A;font-weight:700;}
+
+  .tl{position:relative;padding-left:22px;}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line2);}
+  .tl-row{position:relative;display:grid;grid-template-columns:96px 1fr;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .tl-row:last-child{border-bottom:none;}
+  .tl-row::before{content:"";position:absolute;left:-21px;top:19px;width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:1.5px solid var(--line2);}
+  .tl-row.hot::before{background:var(--red);border-color:var(--red);}
+  .tl-row .y{font-size:11.5px;color:var(--ink3);font-weight:700;padding-top:2px;}
+  .tl-row .w{font-size:13.5px;line-height:1.7;}
+
+  .pyr{display:flex;flex-direction:column;gap:7px;align-items:center;margin:6px 0 8px;}
+  .pyr div{background:linear-gradient(180deg,rgba(95,208,224,.11),rgba(95,208,224,.03));
+    border:1px solid rgba(95,208,224,.28);border-radius:6px;padding:10px 14px;text-align:center;
+    font-size:12.5px;font-weight:700;}
+  .pyr div span{display:block;font-size:10px;font-weight:500;color:var(--ink3);margin-top:2px;}
+  .pyr div.l1{width:44%;}
+  .pyr div.l2{width:58%;}
+  .pyr div.l3{width:72%;}
+  .pyr div.l4{width:86%;}
+  .pyr div.l5{width:100%;background:linear-gradient(90deg,var(--red),#FF7A6B);border-color:var(--red);color:#fff;}
+  .pyr div.l5 span{color:#FFE0E2;font-weight:700;}
+
+  .econ{background:#0C1219;border:1px solid var(--line);border-radius:10px;padding:18px;font-family:"Consolas","Menlo",monospace;
+    font-size:12px;line-height:1.9;color:#D2DEE9;overflow-x:auto;}
+  .econ .k{color:var(--cyan);}
+  .econ .v{color:var(--red-l);}
+  .econ .c{color:#5A6B7B;}
+
+  .risk-row{display:grid;grid-template-columns:24px 116px 1fr 64px;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+  .risk-row:last-child{border-bottom:none;}
+  .risk-row .i{font-size:11px;color:var(--ink3);font-weight:700;}
+  .risk-row .n{font-size:13.5px;font-weight:800;}
+  .risk-row .d{font-size:12.5px;color:var(--ink2);line-height:1.65;}
+  .risk-row .lv{font-size:10px;letter-spacing:.1em;text-align:center;padding:3px 0;border:1px solid;border-radius:3px;}
+  .lv.h{color:#F0A0A3;border-color:rgba(215,25,32,.45);background:rgba(215,25,32,.1);}
+  .lv.m{color:#9FE2EC;border-color:rgba(95,208,224,.4);background:rgba(95,208,224,.07);}
+
+  .judgments{background:linear-gradient(180deg,rgba(215,25,32,.08),rgba(215,25,32,.012));
+    border:1px solid rgba(215,25,32,.25);border-radius:14px;padding:30px 28px;margin-bottom:52px;}
+  .jh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .jh h2{font-size:22px;font-weight:900;letter-spacing:-.02em;}
+  .jh span{font-size:10px;letter-spacing:.2em;color:var(--ink3);margin-left:auto;}
+  .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;}
+  .jitem{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07);}
+  .jitem .jn{font-size:11px;font-weight:900;color:var(--red-l);padding-top:2px;}
+  .jitem h4{font-size:14px;font-weight:800;margin-bottom:3px;line-height:1.4;}
+  .jitem p{font-size:12px;color:var(--ink2);line-height:1.7;}
+
+  .foot{border-top:1px solid var(--line);padding-top:22px;font-size:11px;color:var(--ink3);line-height:1.9;}
+  .foot .src{display:grid;grid-template-columns:1fr 1fr;gap:1px 28px;margin-bottom:16px;}
+  .foot .src span{font-size:10.5px;}
+  .foot .src b{color:var(--ink2);}
+  .foot a{color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(95,208,224,.35);}
+  .foot .disc{margin-top:10px;font-size:10.5px;color:#4F5F6D;}
+
+  @media (max-width:980px){
+    .page{padding:24px 20px 60px;}
+    .hero{grid-template-columns:1fr;gap:28px;padding-bottom:30px;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(3,1fr);}
+    .metric:nth-child(3n){border-right:none;}
+    .metric:nth-child(-n+3){border-bottom:1px solid var(--line);}
+    .jgrid{grid-template-columns:1fr;}
+    .risk-row{grid-template-columns:22px 1fr 56px;gap:10px;}
+    .risk-row .d{grid-column:2 / span 2;font-size:12px;}
+    .tbl{min-width:560px;}
+    .sec-en{display:none;}
+    .gc{width:280px;}
+  }
+  @media (max-width:560px){
+    h1{font-size:31px;}
+    .metrics{grid-template-columns:1fr 1fr;}
+    .metric:nth-child(3n){border-right:1px solid var(--line);}
+    .metric:nth-child(2n){border-right:none;}
+    .metric:nth-child(-n+4){border-bottom:1px solid var(--line);}
+    .metric:nth-child(n+5){border-bottom:none;}
+    .hud .hide-s{display:none;}
+    .tbl-wrap{overflow-x:visible;}
+    .tbl{min-width:0;font-size:11px;}
+    .tbl th,.tbl td{padding:8px 6px;}
+    .judgments{padding:22px 18px;}
+    .gc{width:252px;}
+    .stag{font-size:9px;padding:5px 8px;}
+    .stag b{font-size:11px;}
+    .s1{left:0;} .s2{top:-18px;right:0;} .s3{left:0;}
+  }
+  @media print{
+    html,body{background:#fff !important;color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .page{max-width:100%;padding:0;}
+    .sec{margin-bottom:32px;}
+    .card,.judgments{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hud">
+    <span class="dot"></span>
+    <span><b>AD ANALYSIS</b> / 042</span>
+    <span class="sp"></span>
+    <span>2026-12-22</span>
+    <span class="hide-s">· 家装管道 / 渠道</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">042 / 180 · 日丰企业集团 RIFENG</div>
+      <div class="kicker">THE TRUST BUSINESS OF PIPES</div>
+      <h1>一根水管的<br>「<span class="mark">信任生意</span>」</h1>
+      <p class="subtitle">日丰管<br><em>把「看不见」的管道,卖成「50 年」的承诺</em></p>
+      <p class="lede">
+        2024 年营收 <strong>77.69 亿元</strong>;1900+ 代理商、13 万+ 经销商、<strong>254 万+ 水电工程师</strong>;
+        「安全卫士」上门试压,<strong>50 年双质保</strong>——它赚的是「品牌 + 渠道 + 服务」的复利。
+      </p>
+      <div class="hero-tags">
+        <span>2024 营收 77.69 亿</span>
+        <span>家装管道四项第一</span>
+        <span>50 年双质保</span>
+        <span>110+ 国家</span>
+      </div>
+    </div>
+
+    <div class="gc-wrap">
+      <div class="gc">
+        <div class="gc-top"><b>RIFENG</b><span>安全卫士 · 管路验收</span></div>
+        <div class="gc-body">
+          <div class="gauge">
+            <svg viewBox="0 0 150 150" aria-hidden="true">
+              <circle cx="75" cy="75" r="62" fill="none" stroke="#243140" stroke-width="12"/>
+              <circle cx="75" cy="75" r="62" fill="none" stroke="#5FD0E0" stroke-width="12"
+                      stroke-dasharray="330 60" stroke-linecap="round"/>
+              <circle cx="75" cy="75" r="42" fill="none" stroke="#1C2733" stroke-width="1"/>
+            </svg>
+            <div class="c"><b>1.0 MPa</b><span>稳压 30 分钟</span></div>
+          </div>
+          <div class="gc-list">
+            <div>真伪查询</div>
+            <div>水压检测</div>
+            <div>安装验收</div>
+            <div>管路图存档</div>
+          </div>
+          <div class="stamp"><b>50 年</b><span>双质保 · 产品 + 焊接</span></div>
+        </div>
+      </div>
+      <div class="stag s1"><b>1,900+</b>代理商</div>
+      <div class="stag s2"><b>254 万</b>水电工程师</div>
+      <div class="stag s3"><b>77.69 亿</b>2024 营收</div>
+    </div>
+  </header>
+
+  <!-- METRICS -->
+  <section class="metrics">
+    <div class="metric"><div class="v"><span class="rd">77.69</span><small>亿元</small></div><div class="k">2024 营收</div></div>
+    <div class="metric"><div class="v"><span class="rd">1,900+</span><small>家</small></div><div class="k">代理商</div></div>
+    <div class="metric"><div class="v"><span class="cy">13 万+</span><small>家</small></div><div class="k">经销商</div></div>
+    <div class="metric"><div class="v"><span class="cy">254 万+</span><small>人</small></div><div class="k">水电工程师</div></div>
+    <div class="metric"><div class="v"><span class="rd">50</span><small>年</small></div><div class="k">双质保</div></div>
+    <div class="metric"><div class="v"><span class="cy">110+</span><small>国</small></div><div class="k">出口国家/地区</div></div>
+  </section>
+
+  <!-- 01 它是什么 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">从「铝塑管」到「四大板块」</h2><span class="sec-en">Company</span></div>
+    <div class="tl">
+      <div class="tl-row"><div class="y">1996-05</div><div class="w">许伟钊在佛山创立日丰,国内首家铝塑复合管企业</div></div>
+      <div class="tl-row"><div class="y">2016</div><div class="w">许腾徽接棒,任总裁</div></div>
+      <div class="tl-row"><div class="y">2024</div><div class="w">家装管道销量(吨)、销额、服务家庭数、营销网点数<b>四项第一</b></div></div>
+      <div class="tl-row hot"><div class="y">2026-05</div><div class="w">30 周年;<b>1900+ 代理商、13 万+ 经销商、254 万+ 水电工</b></div></div>
+    </div>
+    <div class="grid-4" style="margin-top:15px">
+      <div class="card"><span class="tag">Pipe</span><h3>管道</h3><p>PP-R、铝塑、地暖、PVC 排水/护套、市政。</p></div>
+      <div class="card"><span class="tag">Bath</span><h3>卫浴</h3><p>五金、浴室柜、淋浴房、陶瓷洁具。</p></div>
+      <div class="card"><span class="tag">Water</span><h3>净水</h3><p>前置、中央净水、末端直饮。</p></div>
+      <div class="card"><span class="tag">Proof</span><h3>防水</h3><p>家装防水,补全「水路」场景。</p></div>
+    </div>
+    <div class="warn"><b>口径:</b>本文的「日丰」指<b>日丰企业集团</b>(管道/卫浴/净水/防水);<b>不是</b>深交所上市的「日丰股份(002953)」——那家做电线电缆,2025 年营收 45.18 亿元。</div>
+  </section>
+
+  <!-- 02 渠道 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">商业模式:总部—代理商—经销商—水电工</h2><span class="sec-en">Channel</span></div>
+    <div class="econ">
+<div><span class="c">// 五级渠道</span></div>
+<div><span class="k">总部</span>    品牌 / 研发 / 制造 / 渠道政策 / 服务标准</div>
+<div><span class="k">区域</span>    9 销售公司 + 32 营销办事处</div>
+<div><span class="k">代理</span>    1,900+ 代理商:备货 / 配送 / 开发 / 服务</div>
+<div><span class="k">经销</span>    13 万+ 经销商:门店 / 水电工 / 装修公司</div>
+<div><span class="k">终端</span>    254 万+ 水电工程师 → 家庭用户</div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:15px">
+      <table class="tbl">
+        <thead><tr><th>角色</th><th>做什么</th><th>赚什么</th></tr></thead>
+        <tbody>
+          <tr><td>日丰总部</td><td>研发、制造、品牌、渠道政策、服务标准</td><td class="hl">出厂价 + 品牌溢价</td></tr>
+          <tr><td>代理商</td><td>区域独家/半独家;备货、配送、开发经销商、培训水电工、上门试压、售后</td><td>进销差价 + 返利 + 服务</td></tr>
+          <tr><td>经销商</td><td>门店零售、工程供货、水电工关系</td><td>零售差价</td></tr>
+          <tr><td>水电工</td><td>推荐品牌、安装、试压配合</td><td>工费 + 安装激励/积分</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">代理制不是「把货压给代理商」,而是<b>「把服务和库存一起包给代理商」</b>。</div>
+  </section>
+
+  <!-- 03 水电工 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">水电工:家装管道真正的「意见领袖」</h2><span class="sec-en">Plumbers</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Why 01</span><h3>业主不懂</h3><p>水管埋在墙里,业主听谁?水电工。</p></div>
+      <div class="card"><span class="tag">Why 02</span><h3>装完就看不见</h3><p>安装质量 = 品牌口碑。</p></div>
+      <div class="card"><span class="tag">Why 03</span><h3>他是渠道</h3><p>一个水电工一年装几十上百户——<b>他是渠道,也是媒体。</b></p></div>
+    </div>
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card"><span class="tag">How</span><h3>怎么经营水电工</h3><p>培训认证、安装激励(通常由当地总代理发放)、社群活动、积分兑换、纳入安全卫士服务链。</p></div>
+      <div class="card"><span class="tag">Scale</span><h3>254 万+</h3><p>日丰称代理商为「日丰分之一」,把水电工纳入「服务闭环」。</p></div>
+    </div>
+    <div class="quote">日丰的广告,不只是电视和门店,<b>而是 254 万个水电工的嘴。</b></div>
+  </section>
+
+  <!-- 04 安全卫士 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">安全卫士:把「看不见」变成「可承诺」</h2><span class="sec-en">Service</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">01</span><h3>真伪查询</h3><p>产品扫码验真。</p></div>
+      <div class="card"><span class="tag">02</span><h3>水压检测</h3><p>专业打压、试水试压。</p></div>
+      <div class="card"><span class="tag">03</span><h3>安装验收</h3><p>按标准验收。</p></div>
+      <div class="card"><span class="tag">04</span><h3>管路图存档</h3><p>3–7 个工作日可查看。</p></div>
+    </div>
+    <div class="warn"><b>50 年双质保:</b>经安全卫士验收合格的<b>全套 PPR 管路系统</b>——50 年<b>产品质保</b> + 50 年<b>焊接质保</b>,解决「漏水了是管的问题还是焊的问题」。</div>
+    <div class="quote">别人卖管子,<b>日丰卖「不漏水的确定性」</b>。</div>
+  </section>
+
+  <!-- 05 赚钱 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">怎么挣钱:四个引擎</h2><span class="sec-en">Money</span></div>
+    <div class="grid-2">
+      <div class="card"><span class="tag">01 管道主业</span><h3>77.69 亿元</h3><p>2024 营收;家装管道是核心;零售为主、工程为辅。</p></div>
+      <div class="card"><span class="tag">02 品类扩张</span><h3>卫浴第二曲线</h3><p>销量连续 6 年双位数增长;电商增速接近翻倍;瀑布水槽首年 10 万台,京东自营水槽国货前三。</p></div>
+      <div class="card"><span class="tag">03 渠道服务</span><h3>试压 + 质保</h3><p>代理商打款压货,现金流好;安全卫士上门服务 → 售后、复购、口碑。</p></div>
+      <div class="card"><span class="tag">04 规模效应</span><h3>难以复制</h3><p>制造规模 + 全国品牌 + 254 万水电工服务网络。</p></div>
+    </div>
+    <div class="quote">日丰赚的是<b>「品牌溢价 + 渠道复利」</b>——一根管子卖得贵,是因为它承诺了 50 年。</div>
+  </section>
+
+  <!-- 06 市场 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">市场:管道行业的「下行周期」</h2><span class="sec-en">Market</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">2025</span><div style="font-size:24px;font-weight:900;color:var(--cyan)">1,495 万吨</div><p style="margin-top:5px">塑料管道产量(-2.3%)。</p></div>
+      <div class="card"><span class="tag">2025</span><div style="font-size:24px;font-weight:900;color:var(--cyan)">2.22 万亿</div><p style="margin-top:5px">塑料加工行业营收(-2.9%)。</p></div>
+      <div class="card"><span class="tag">2022</span><div style="font-size:24px;font-weight:900;color:var(--red-l)">255.8 亿</div><p style="margin-top:5px">PPR 管中国市场规模。</p></div>
+      <div class="card"><span class="tag">集中度</span><div style="font-size:24px;font-weight:900;color:var(--red-l)">18.6%</div><p style="margin-top:5px">PPR 管 CR4。</p></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:15px">
+      <table class="tbl">
+        <thead><tr><th>公司</th><th>2025 营收</th><th>特点</th></tr></thead>
+        <tbody>
+          <tr><td>中国联塑</td><td class="hl">243.15 亿元(-10%)</td><td>工程 + 零售,规模第一;管道 208 亿</td></tr>
+          <tr><td>日丰企业集团</td><td class="hl">77.69 亿元(2024)</td><td>家装管道第一,渠道最重</td></tr>
+          <tr><td>伟星新材</td><td>53.82 亿元(-14.12%)</td><td>零售 + 星管家;净利 7.41 亿</td></tr>
+          <tr><td>公元股份</td><td>—</td><td>管道 + 建材</td></tr>
+          <tr><td>金牛 / 金德 / 白蝶</td><td>—</td><td>区域品牌</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">行业总量在降,但「家装 + 改造 + 服务」的份额,<b>在向头部集中</b>。</div>
+  </section>
+
+  <!-- 07 竞争 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">竞争:三种打法</h2><span class="sec-en">Competition</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">工程派</span><h3>联塑</h3><p>规模、成本、市政/地产。</p></div>
+      <div class="card"><span class="tag">家装派</span><h3>日丰 / 伟星</h3><p>渠道、品牌、服务。</p></div>
+      <div class="card"><span class="tag">区域派</span><h3>金牛 / 金德 / 白蝶</h3><p>本地关系、价格。</p></div>
+    </div>
+    <div class="quote">日丰的对手,不是「更便宜的管子」,是<b>「更会做服务的品牌」</b>。</div>
+  </section>
+
+  <!-- 08 人群 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">人群:五类人,五种「为什么用日丰」</h2><span class="sec-en">Audience</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01</span><h3>新房业主</h3><p>要安全、质保、省心。</p><p><b>「埋进去的东西,宁可贵一点。」</b></p></div>
+      <div class="card"><span class="tag">02</span><h3>老房翻新</h3><p>要换管、维保、售后。</p><p><b>「不想再砸墙了。」</b></p></div>
+      <div class="card"><span class="tag">03</span><h3>水电工</h3><p>要稳定供货、好施工、有激励。</p><p><b>「用顺手的,少售后。」</b></p></div>
+      <div class="card"><span class="tag">04</span><h3>经销商 / 代理商</h3><p>要品牌、毛利、区域保护。</p><p><b>「卖得动,才赚钱。」</b></p></div>
+      <div class="card"><span class="tag">05</span><h3>地产 / 市政</h3><p>要集采、账期、合规。</p><p><b>「质量稳定、可追溯。」</b></p></div>
+      <div class="card"><span class="tag">Insight</span><h3>共同点</h3><p>他们买的不是「管子」,是「不出事的确定性」。</p><p><b>确定性,值得付溢价。</b></p></div>
+    </div>
+  </section>
+
+  <!-- 09 场景 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">场景:八个具体时刻</h2><span class="sec-en">Scenes</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">01</span><h3>水电进场</h3><p>水电工推荐日丰,业主点头。</p></div>
+      <div class="card"><span class="tag">02</span><h3>打压测试</h3><p>安全卫士上门,验真伪、拍管路图。</p></div>
+      <div class="card"><span class="tag">03</span><h3>签质保卡</h3><p>50 年双质保生效。</p></div>
+      <div class="card"><span class="tag">04</span><h3>老房换管</h3><p>砸墙、换闸阀、更新管路。</p></div>
+      <div class="card"><span class="tag">05</span><h3>卫浴换新</h3><p>水槽、马桶、淋浴房。</p></div>
+      <div class="card"><span class="tag">06</span><h3>净水安装</h3><p>前置、中央净水。</p></div>
+      <div class="card"><span class="tag">07</span><h3>漏水纠纷</h3><p>质保卡 + 管路图,责任可追溯。</p></div>
+      <div class="card"><span class="tag">08</span><h3>精装房集采</h3><p>地产商批量采购。</p></div>
+    </div>
+    <p class="note">日丰的生意,发生在「装满水、试完压、封上墙」的那一刻。</p>
+  </section>
+
+  <!-- 10 需求 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">10</span><h2 class="sec-title">需求:五层金字塔</h2><span class="sec-en">Needs</span></div>
+    <div class="pyr">
+      <div class="l1">管道<span>能通水、能用</span></div>
+      <div class="l2">质量<span>不漏、不锈、耐压</span></div>
+      <div class="l3">信任<span>品牌 + 水电工推荐</span></div>
+      <div class="l4">服务<span>试压、验真、质保</span></div>
+      <div class="l5">本质:「不出事的确定性」<span>50 年的安心</span></div>
+    </div>
+    <div class="quote">日丰卖的是「50 年的安心」——<b>而安心,是最贵的管道配件。</b></div>
+  </section>
+
+  <!-- 11 风险 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">11</span><h2 class="sec-title">隐忧:六个可能死掉的地方</h2><span class="sec-en">Risks</span></div>
+    <div class="risk-row"><div class="i">01</div><div class="n">地产/竣工下行</div><div class="d">新房装修需求减少。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">02</div><div class="n">渠道管控</div><div class="d">窜货、乱价、代理商利润变薄。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">03</div><div class="n">代理依赖</div><div class="d">大代理商议价权、可转投竞品。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">04</div><div class="n">原材料</div><div class="d">PPR、铜、PVC 价格波动。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">05</div><div class="n">整装/电商冲击</div><div class="d">整装公司指定品牌、电商比价。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">06</div><div class="n">品牌老化/假货</div><div class="d">仿冒「日丰管」;年轻认知。</div><div class="lv m">中</div></div>
+    <div class="quote">最危险的不是「没人买」,是<b>「水电工不再愿意推荐」</b>。</div>
+  </section>
+
+  <!-- JUDGMENTS -->
+  <section class="judgments">
+    <div class="jh"><h2>六个判断</h2><span>JUDGMENTS</span></div>
+    <div class="jgrid">
+      <div class="jitem"><div class="jn">01</div><div><h4>日丰做的是「信任生意」,超越「仅仅卖管道」</h4><p>水管「看不见」——谁能把「看不见」变成「可承诺」,谁就能收溢价。</p></div></div>
+      <div class="jitem"><div class="jn">02</div><div><h4>「区域代理」是骨架,「水电工」是神经</h4><p>1900+ 代理商负责仓配服务;254 万水电工负责推荐安装——一个做重,一个做广。</p></div></div>
+      <div class="jitem"><div class="jn">03</div><div><h4>安全卫士是它最被低估的壁垒</h4><p>50 年双质保、上门试压、管路图——把售后从「成本」变成「复购入口」。</p></div></div>
+      <div class="jitem"><div class="jn">04</div><div><h4>它的对手是整装和电商,不是联塑</h4><p>联塑强在工程;真正会挤压日丰的,是「整装公司直接指定品牌」和「电商比价」。</p></div></div>
+      <div class="jitem"><div class="jn">05</div><div><h4>行业下行,反而利好头部</h4><p>2025 塑料管道产量 -2.3%,CR4 仅 18.6%——小厂退出,品牌集中。</p></div></div>
+      <div class="jitem"><div class="jn">06</div><div><h4>终局:从「卖管道」到「家庭水路服务商」</h4><p>管道 + 卫浴 + 净水 + 防水——它想承包的不是一根管子,是「一个家的水路」。</p></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="src">
+      <span><b>日丰官网(服务网点)2026-09</b> · 32 办事处、9 销售公司、代理商/经销商数量</span>
+      <span><b>日丰 30 周年 2026-05</b> · 1900+ 代理商、13 万经销商、254 万水电工、110+ 国家</span>
+      <span><b>弗若斯特沙利文 / 尚普 / 欧睿</b> · 家装管道四项第一、2025 家装渠道销量第一</span>
+      <span><b>2025 广东制造业民企 100 强</b> · 日丰 2024 营收 77.69 亿元</span>
+      <span><b>中国塑协塑料管道专委会 2026 年会</b> · 2025 产量 1,495 万吨(-2.3%)、塑料加工 2.22 万亿(-2.9%)</span>
+      <span><b>联塑 / 伟星 2025 年报</b> · 243.15 亿(-10%)、53.82 亿(-14.12%)</span>
+    </div>
+    配套长文:<a href="analysis.md">analysis.md</a> · 完整拆解(渠道 / 水电工 / 安全卫士 / 市场 / 竞争 / 判断)
+    <span style="margin-left:12px">系列:<a href="../README.md">180 个广告 / 产品拆解</a></span>
+    <div class="disc">日丰企业集团未上市,无审计年报;77.69 亿元为「2025 广东制造业民营企业 100 强」榜单采用的 2024 年营收;代理商数量存在 1500+ 与 1900+ 两个口径(不同时点/统计);「份额约 20%」为第三方估算;「50 年双质保」以通过安全卫士验收的 PPR 系统为条件。个人研究记录,不构成投资建议。</div>
+  </footer>
+
+</div>
+</body>
+</html>
