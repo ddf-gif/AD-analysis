@@ -7,7 +7,7 @@
 
 ## 进度
 
-**42 / 180**
+**43 / 180**
 
 | # | 对象 | 赛道 | 日期 | 可视化 | 长文 |
 |:--:|---|---|---|:--:|:--:|
@@ -53,6 +53,7 @@
 | 040 | **Meta Muse** | AI Agent / 个人助理 | 2026-12-20 | [HTML](040-muse/index.html) · [预览图](040-muse/preview.png) | [analysis.md](040-muse/analysis.md) |
 | 041 | **OpenAI Skydive** | AI Agent / 操作系统 | 2026-12-21 | [HTML](041-skydive/index.html) · [预览图](041-skydive/preview.png) | [analysis.md](041-skydive/analysis.md) |
 | 042 | **日丰管** | 家装管道 / 渠道 | 2026-12-22 | [HTML](042-rifeng/index.html) · [预览图](042-rifeng/preview.png) | [analysis.md](042-rifeng/analysis.md) |
+| 043 | **OiiOii** | AI 动画 Agent | 2026-12-23 | [HTML](043-oiioii/index.html) · [预览图](043-oiioii/preview.png) | [analysis.md](043-oiioii/analysis.md) |
 
 ## 每篇包含什么
 

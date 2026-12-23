@@ -1,0 +1,462 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OiiOii · 七个 AI 员工,拍一部动画 | 043</title>
+<style>
+  :root{
+    --bg:#FAF8F5;
+    --card:#FFFFFF;
+    --ink:#17141A;
+    --ink2:#565059;
+    --ink3:#938C96;
+    --line:#EAE5EC;
+    --line2:#D8D1DB;
+    --violet:#7C5CFF;
+    --violet-d:#5A3BE0;
+    --coral:#FF6B4A;
+    --coral-d:#E24E2E;
+    --soft:#F3EEFF;
+    --shadow:0 20px 40px -28px rgba(60,30,90,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 10% 6%, rgba(124,92,255,.07), transparent 42%),
+      radial-gradient(circle at 88% 20%, rgba(255,107,74,.06), transparent 40%);
+  }
+  .page{max-width:1180px;margin:0 auto;padding:34px 40px 80px;}
+
+  .hud{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.18em;color:var(--ink3);
+    text-transform:uppercase;padding-bottom:13px;border-bottom:2px solid var(--ink);margin-bottom:40px;}
+  .hud .sp{flex:1;}
+  .hud b{color:var(--ink2);}
+  .hud .chip{background:var(--ink);color:#fff;padding:2px 8px;font-size:9.5px;border-radius:2px;letter-spacing:.1em;}
+
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-bottom:44px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;color:var(--violet-d);
+    font-weight:700;margin-bottom:18px;text-transform:uppercase;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--violet);display:block;}
+  h1{font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.04em;font-weight:900;margin-bottom:14px;}
+  h1 .mark{color:var(--coral-d);}
+  .kicker{font-size:11.5px;letter-spacing:.28em;color:var(--ink3);margin-bottom:16px;font-weight:700;}
+  .subtitle{font-size:clamp(20px,2.2vw,27px);line-height:1.5;font-weight:600;margin-bottom:18px;}
+  .subtitle em{font-style:normal;border-bottom:3px solid var(--soft);padding-bottom:2px;}
+  .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:600px;}
+  .lede strong{color:var(--ink);font-weight:700;background:linear-gradient(transparent 62%, rgba(124,92,255,.22) 62%);}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-tags span{font-size:10.5px;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--line2);
+    border-radius:999px;padding:4px 11px;background:#fff;}
+
+  /* canvas */
+  .cv-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:430px;}
+  .cv{width:330px;background:#fff;border:1px solid var(--line2);border-radius:14px;overflow:hidden;
+    box-shadow:var(--shadow);position:relative;}
+  .cv-top{display:flex;align-items:center;gap:6px;padding:9px 11px;border-bottom:1px solid var(--line);background:#FCFAFF;}
+  .cv-top i{width:6px;height:6px;border-radius:50%;background:var(--line2);display:block;}
+  .cv-top .n{margin-left:6px;font-size:9px;letter-spacing:.12em;color:var(--ink3);}
+  .cv-top .b{margin-left:auto;font-size:8px;color:var(--violet-d);border:1px solid rgba(124,92,255,.4);padding:1px 6px;border-radius:999px;}
+  .cv-body{padding:12px;position:relative;background:
+    linear-gradient(rgba(124,92,255,.045) 1px, transparent 1px) 0 0/16px 16px,
+    linear-gradient(90deg, rgba(124,92,255,.045) 1px, transparent 1px) 0 0/16px 16px, #FDFCFF;}
+  .frame{width:150px;height:190px;margin:0 auto;border-radius:10px;background:linear-gradient(160deg,#FFD9CC,#FF8E72 45%,#7C5CFF);position:relative;
+    box-shadow:0 14px 28px -18px rgba(120,80,180,.6);}
+  .frame .lbl{position:absolute;left:8px;top:8px;background:rgba(23,20,26,.72);color:#fff;font-size:6.5px;padding:2px 5px;border-radius:3px;letter-spacing:.08em;}
+  .frame .cap{position:absolute;left:8px;bottom:8px;font-size:8px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4);}
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:11px;}
+  .ch{background:#fff;border:1px solid var(--line);border-radius:7px;padding:6px 8px;font-size:8px;color:var(--ink2);display:flex;align-items:center;gap:6px;}
+  .ch b{display:block;font-size:8.5px;color:var(--ink);font-weight:800;}
+  .ch i{width:16px;height:16px;border-radius:5px;background:linear-gradient(140deg,var(--soft),#E3DAFF);flex:0 0 auto;display:block;}
+  .ch:nth-child(2n) i{background:linear-gradient(140deg,#FFE6DE,#FFCDBF);}
+  .cv-foot{display:flex;align-items:center;gap:6px;padding:8px 11px;border-top:1px solid var(--line);background:#FCFAFF;font-size:8px;color:var(--ink3);}
+  .cv-foot .go{margin-left:auto;background:linear-gradient(90deg,var(--violet),var(--coral));color:#fff;font-size:7.5px;padding:3px 8px;border-radius:999px;}
+  .ctag{position:absolute;background:#fff;border:1px solid var(--line2);border-radius:8px;padding:6px 10px;
+    font-size:10px;color:var(--ink2);line-height:1.3;box-shadow:var(--shadow);white-space:nowrap;z-index:4;}
+  .ctag b{display:block;font-size:13px;color:var(--ink);font-weight:800;}
+  .t1{top:4px;left:-24px;border-color:rgba(124,92,255,.45);}
+  .t2{top:170px;right:-32px;border-color:rgba(255,107,74,.45);}
+  .t3{bottom:-14px;left:-8px;border-color:rgba(23,20,26,.18);}
+
+  .metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:60px;}
+  .metric{padding:20px 13px 18px;border-right:1px solid var(--line);}
+  .metric:last-child{border-right:none;}
+  .metric .v{font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .metric .v small{font-size:11px;font-weight:600;margin-left:1px;color:var(--ink2);}
+  .metric .v .vi{color:var(--violet-d);}
+  .metric .v .co{color:var(--coral-d);}
+  .metric .k{font-size:10.5px;color:var(--ink3);margin-top:6px;}
+
+  .sec{margin-bottom:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:22px;border-bottom:1px solid var(--line2);padding-bottom:10px;}
+  .sec-num{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#fff;background:var(--ink);border-radius:2px;padding:2px 7px;}
+  .sec-title{font-size:21px;font-weight:800;letter-spacing:-.01em;}
+  .sec-en{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-left:auto;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:linear-gradient(var(--violet),var(--coral));}
+  .card .tag{display:inline-block;font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:9px;text-transform:uppercase;}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:7px;line-height:1.4;}
+  .card p{font-size:13px;line-height:1.8;color:var(--ink2);}
+  .card p + p{margin-top:7px;}
+
+  .quote{border-left:3px solid var(--violet);padding:3px 0 3px 15px;margin:18px 0;font-size:13.5px;color:var(--ink2);line-height:1.85;}
+  .quote b{color:var(--ink);}
+  .note{font-size:11.5px;color:var(--ink3);line-height:1.75;margin-top:10px;}
+  .warn{background:#FFF6F0;border:1px dashed rgba(255,107,74,.5);padding:12px 15px;font-size:12px;
+    color:#6B3A2A;line-height:1.75;margin-top:13px;border-radius:6px;}
+
+  .tbl-wrap{overflow-x:auto;}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tbl th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;text-transform:uppercase;
+    padding:9px 10px;border-bottom:2px solid var(--ink);white-space:nowrap;}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.6;}
+  .tbl td:first-child{color:var(--ink);font-weight:700;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl .hl{color:var(--violet-d);font-weight:800;}
+  .tbl .neg{color:#B23A2A;font-weight:700;}
+
+  .econ{background:#FCFAFF;border:1px solid var(--line);border-radius:10px;padding:18px;font-family:"Consolas","Menlo",monospace;
+    font-size:12px;line-height:1.9;color:#4A4450;overflow-x:auto;}
+  .econ .k{color:var(--violet-d);}
+  .econ .v{color:var(--coral-d);font-weight:700;}
+  .econ .c{color:#A9A2B0;}
+
+  .pyr{display:flex;flex-direction:column;gap:7px;align-items:center;margin:6px 0 8px;}
+  .pyr div{background:#fff;border:1px solid var(--line2);border-radius:4px;padding:10px 14px;text-align:center;
+    font-size:12.5px;font-weight:700;box-shadow:0 6px 14px -12px rgba(0,0,0,.2);}
+  .pyr div span{display:block;font-size:10px;font-weight:500;color:var(--ink3);margin-top:2px;}
+  .pyr div.l1{width:44%;}
+  .pyr div.l2{width:58%;}
+  .pyr div.l3{width:72%;}
+  .pyr div.l4{width:86%;}
+  .pyr div.l5{width:100%;background:linear-gradient(90deg,var(--violet),var(--coral));border-color:var(--violet);color:#fff;}
+  .pyr div.l5 span{color:#F2ECFF;}
+
+  .risk-row{display:grid;grid-template-columns:24px 116px 1fr 64px;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+  .risk-row:last-child{border-bottom:none;}
+  .risk-row .i{font-size:11px;color:var(--ink3);font-weight:700;}
+  .risk-row .n{font-size:13.5px;font-weight:800;}
+  .risk-row .d{font-size:12.5px;color:var(--ink2);line-height:1.65;}
+  .risk-row .lv{font-size:10px;letter-spacing:.1em;text-align:center;padding:3px 0;border:1px solid;border-radius:3px;}
+  .lv.h{color:#9E1B2C;border-color:rgba(226,78,46,.45);background:rgba(255,107,74,.07);}
+  .lv.m{color:#5A3BE0;border-color:rgba(124,92,255,.4);background:rgba(124,92,255,.06);}
+
+  .judgments{background:var(--ink);color:#F7F4F9;border-radius:14px;padding:30px 28px;margin-bottom:52px;}
+  .jh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .jh h2{font-size:22px;font-weight:900;letter-spacing:-.02em;}
+  .jh span{font-size:10px;letter-spacing:.2em;color:#948C9E;margin-left:auto;}
+  .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;}
+  .jitem{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);}
+  .jitem .jn{font-size:11px;font-weight:900;color:#C0ACFF;padding-top:2px;}
+  .jitem h4{font-size:14px;font-weight:800;margin-bottom:3px;line-height:1.4;}
+  .jitem p{font-size:12px;color:#C4BECB;line-height:1.7;}
+
+  .foot{border-top:2px solid var(--ink);padding-top:22px;font-size:11px;color:var(--ink3);line-height:1.9;}
+  .foot .src{display:grid;grid-template-columns:1fr 1fr;gap:1px 28px;margin-bottom:16px;}
+  .foot .src span{font-size:10.5px;}
+  .foot .src b{color:var(--ink2);}
+  .foot a{color:var(--violet-d);text-decoration:none;border-bottom:1px solid rgba(124,92,255,.4);}
+  .foot .disc{margin-top:10px;font-size:10.5px;color:#A9A2B0;}
+
+  @media (max-width:980px){
+    .page{padding:24px 20px 60px;}
+    .hero{grid-template-columns:1fr;gap:28px;padding-bottom:30px;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(3,1fr);}
+    .metric:nth-child(3n){border-right:none;}
+    .metric:nth-child(-n+3){border-bottom:1px solid var(--line);}
+    .jgrid{grid-template-columns:1fr;}
+    .risk-row{grid-template-columns:22px 1fr 56px;gap:10px;}
+    .risk-row .d{grid-column:2 / span 2;font-size:12px;}
+    .tbl{min-width:560px;}
+    .sec-en{display:none;}
+    .cv{width:290px;}
+  }
+  @media (max-width:560px){
+    h1{font-size:31px;}
+    .metrics{grid-template-columns:1fr 1fr;}
+    .metric:nth-child(3n){border-right:1px solid var(--line);}
+    .metric:nth-child(2n){border-right:none;}
+    .metric:nth-child(-n+4){border-bottom:1px solid var(--line);}
+    .metric:nth-child(n+5){border-bottom:none;}
+    .hud .hide-s{display:none;}
+    .tbl-wrap{overflow-x:visible;}
+    .tbl{min-width:0;font-size:11px;}
+    .tbl th,.tbl td{padding:8px 6px;}
+    .judgments{padding:22px 18px;}
+    .cv{width:262px;}
+    .ctag{font-size:9px;padding:5px 8px;}
+    .ctag b{font-size:11px;}
+    .ctag{display:none;}
+  }
+  @media print{
+    html,body{background:#fff !important;color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .page{max-width:100%;padding:0;}
+    .sec{margin-bottom:32px;}
+    .card,.judgments{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hud">
+    <span><b>AD ANALYSIS</b> / 043</span>
+    <span class="chip">OIIOII</span>
+    <span class="sp"></span>
+    <span>2026-12-23</span>
+    <span class="hide-s">· AI 动画 Agent</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">043 / 180 · OiiOii</div>
+      <div class="kicker">A CREW OF SEVEN AGENTS</div>
+      <h1>七个 AI 员工<br>拍一部<span class="mark">动画</span></h1>
+      <p class="subtitle">OiiOii<br><em>把「提示词」变成「工作流」</em></p>
+      <p class="lede">
+        编剧、分镜、角色、场景、道具、艺术总监、音效——<strong>7 个 Agent 在一张画布上协作</strong>;
+        4,000+ 创作者、150 亿+ 播放;<strong>2026 年 AI 短剧/漫剧预计超 400 亿元。</strong>
+      </p>
+      <div class="hero-tags">
+        <span>7 个 Agent</span>
+        <span>4,000+ 创作者</span>
+        <span>¥999/年起</span>
+        <span>API 0.38 元/秒起</span>
+      </div>
+    </div>
+
+    <div class="cv-wrap">
+      <div class="cv">
+        <div class="cv-top"><i></i><i></i><i></i><span class="n">OIIOII · CANVAS</span><span class="b">EP.01</span></div>
+        <div class="cv-body">
+          <div class="frame">
+            <span class="lbl">SHOT 03 · 4K</span>
+            <span class="cap">《山海经 · 第一集》</span>
+          </div>
+          <div class="chips">
+            <div class="ch"><i></i><span><b>编剧</b>剧本 / 场景</span></div>
+            <div class="ch"><i></i><span><b>分镜师</b>镜头 / 构图</span></div>
+            <div class="ch"><i></i><span><b>角色设计师</b>一致性</span></div>
+            <div class="ch"><i></i><span><b>场景设计师</b>空间 / 氛围</span></div>
+            <div class="ch"><i></i><span><b>道具 / IP</b>资产设计</span></div>
+            <div class="ch"><i></i><span><b>艺术总监</b>视觉方向</span></div>
+            <div class="ch"><i></i><span><b>音效师</b>音乐 / 音效</span></div>
+            <div class="ch"><i></i><span><b>一键出海</b>多语种版本</span></div>
+            <div class="ch"><i></i><span><b>画布</b>逐镜精修</span></div>
+          </div>
+        </div>
+        <div class="cv-foot">一句想法 → 一集动画<span class="go">生成</span></div>
+      </div>
+      <div class="ctag t1"><b>150 亿+</b>内容播放</div>
+      <div class="ctag t2"><b>400 亿</b>AI 短漫剧(2026E)</div>
+      <div class="ctag t3"><b>4,000+</b>创作者</div>
+    </div>
+  </header>
+
+  <!-- METRICS -->
+  <section class="metrics">
+    <div class="metric"><div class="v"><span class="vi">7</span><small>个</small></div><div class="k">AI Agent</div></div>
+    <div class="metric"><div class="v"><span class="vi">4,000+</span></div><div class="k">优质 AIGC 创作者</div></div>
+    <div class="metric"><div class="v"><span class="co">150 亿+</span></div><div class="k">内容全网播放</div></div>
+    <div class="metric"><div class="v"><span class="vi">¥999</span><small>/年起</small></div><div class="k">Base 会员</div></div>
+    <div class="metric"><div class="v"><span class="co">0.38</span><small>元/秒起</small></div><div class="k">API 计费</div></div>
+    <div class="metric"><div class="v"><span class="vi">400</span><small>亿元</small></div><div class="k">AI 短漫剧 2026E</div></div>
+  </section>
+
+  <!-- 01 它是什么 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">一家「AI 动画公司」</h2><span class="sec-en">Company</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>项</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>主体</td><td>上海天马星空科技 / Hogi Limited</td></tr>
+          <tr><td>成立</td><td>2025 年</td></tr>
+          <tr><td>创始人</td><td><b>闹闹</b>:前微信产品经理、字节剪映/特效、B 站动画、阶跃星辰「狸谱」</td></tr>
+          <tr><td>内测</td><td>2025-11;等待名单 10 万人,邀请码被炒</td></tr>
+          <tr><td>正式上线</td><td class="hl">2026-04-02(OiiOii 2.0)</td></tr>
+          <tr><td>站点</td><td>oiioii.ai(国际)、oiioii.tv(中国)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">它不是一个「生成按钮」,是<b>一个「剧组」</b>。</div>
+  </section>
+
+  <!-- 02 七个 Agent -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">七个 AI Agent</h2><span class="sec-en">Team</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">01</span><h3>编剧</h3><p>把想法发展成剧本、场景与角色互动。</p></div>
+      <div class="card"><span class="tag">02</span><h3>分镜师</h3><p>把剧本转成镜头构图与分镜画面。</p></div>
+      <div class="card"><span class="tag">03</span><h3>角色设计师</h3><p>设计并保持角色一致性。</p></div>
+      <div class="card"><span class="tag">04</span><h3>场景设计师</h3><p>设计环境、空间与氛围。</p></div>
+      <div class="card"><span class="tag">05</span><h3>道具 / IP 设计师</h3><p>设计道具与 IP 资产。</p></div>
+      <div class="card"><span class="tag">06</span><h3>艺术总监</h3><p>统一角色、环境与镜头的视觉方向。</p></div>
+      <div class="card"><span class="tag">07</span><h3>音效师</h3><p>设计音乐、音效与声音氛围。</p></div>
+      <div class="card"><span class="tag">Plus</span><h3>画布</h3><p>分镜、逐镜精修、打光、运镜、局部编辑。</p></div>
+    </div>
+  </section>
+
+  <!-- 03 工作流 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">从一句想法到成片</h2><span class="sec-en">Workflow</span></div>
+    <div class="econ">
+<div><span class="c">// 三层结构</span></div>
+<div><span class="k">Agent</span>   工作流:连接创意到成片</div>
+<div><span class="k">Skill</span>   行业专属:世界杯热点 / 桌面纸片人 / 无人机 / 萌宠 / 科普</div>
+<div><span class="k">Model</span>   多模型:同一工作流,按镜头选模型</div>
+    </div>
+    <div class="grid-3" style="margin-top:15px">
+      <div class="card"><span class="tag">Feature</span><h3>一键出海</h3><p>拉片 → 替换角色/场景/语言/配音 → 多语种版本。</p></div>
+      <div class="card"><span class="tag">Feature</span><h3>3D 漫剧风格库</h3><p>玄幻、种田、机甲等定向优化。</p></div>
+      <div class="card"><span class="tag">Feature</span><h3>模型竞技场</h3><p>聚合 Seedance 2.5、MAGI-2、HappyWan 等,盲测排名。</p></div>
+    </div>
+    <div class="quote">OiiOii 把「AI 视频」从<b>「抽卡」</b>变成了<b>「可审阅、可调整、可量产」</b>的流程。</div>
+  </section>
+
+  <!-- 04 商业模式 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">商业模式:订阅 + API + 企业</h2><span class="sec-en">Model</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>档位(年付)</th><th>年费</th><th>月均</th><th>积分/年</th></tr></thead>
+        <tbody>
+          <tr><td>Base</td><td class="hl">¥999</td><td>¥83</td><td>15,720</td></tr>
+          <tr><td>Star</td><td class="hl">¥2,868</td><td>¥239</td><td>47,160</td></tr>
+          <tr><td>Pro</td><td class="hl">¥8,388</td><td>¥699</td><td>162,600</td></tr>
+          <tr><td>Apex</td><td class="hl">¥17,988</td><td>¥1,499</td><td>382,320</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-4" style="margin-top:15px">
+      <div class="card"><span class="tag">API</span><h3>0.38 元/秒起</h3><p>按秒计费;国际站约 $0.10/秒。</p></div>
+      <div class="card"><span class="tag">企业</span><h3>企业会员</h3><p>专业内容团队的视频生产平台。</p></div>
+      <div class="card"><span class="tag">定制</span><h3>品牌 Skill</h3><p>效率提升 30 倍+,SKU 延展 2 天 → 20 分钟。</p></div>
+      <div class="card"><span class="tag">生态</span><h3>MCN 合伙</h3><p>麦芽、梨视频、OST、算子等头部 MCN 入驻。</p></div>
+    </div>
+    <div class="quote">OiiOii 的 C 端是品牌资产,<b>B 端是收入引擎</b>。</div>
+  </section>
+
+  <!-- 05 市场 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">市场:AI 短剧/漫剧,400 亿的新战场</h2><span class="sec-en">Market</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">2025</span><div style="font-size:22px;font-weight:900;color:var(--violet-d)">1,000 亿</div><p style="margin-top:5px">微短剧及漫剧(+98%)。</p></div>
+      <div class="card"><span class="tag">2026E</span><div style="font-size:22px;font-weight:900;color:var(--violet-d)">1,210 亿</div><p style="margin-top:5px">微短剧及漫剧。</p></div>
+      <div class="card"><span class="tag">2026E</span><div style="font-size:22px;font-weight:900;color:var(--coral-d)">400 亿+</div><p style="margin-top:5px">AI 短剧/漫剧(+138%)。</p></div>
+      <div class="card"><span class="tag">海外</span><div style="font-size:22px;font-weight:900;color:var(--coral-d)">60 亿美元</div><p style="margin-top:5px">微短剧;AI 占近 70%。</p></div>
+    </div>
+    <div class="grid-3" style="margin-top:15px">
+      <div class="card"><span class="tag">Trend 01</span><h3>平台政策</h3><p>AI 仿真人短剧降温,3D 漫剧、动画短剧升温。</p></div>
+      <div class="card"><span class="tag">Trend 02</span><h3>出海</h3><p>海外短剧供小于求,「一键出海」成刚需。</p></div>
+      <div class="card"><span class="tag">Trend 03</span><h3>价格战</h3><p>7 款工具实测:0.18–1.38 元/秒。</p></div>
+    </div>
+    <div class="quote">模型决定上限,应用层决定商业价值——<b>但应用层正在被模型厂「顺手做掉」。</b></div>
+  </section>
+
+  <!-- 06 案例 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">客户与案例</h2><span class="sec-en">Cases</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>客户</th><th>成果</th></tr></thead>
+        <tbody>
+          <tr><td>网易</td><td>蛋仔派对、巅峰极速;单次商单播放破千万</td></tr>
+          <tr><td>伊利</td><td>一周三集 AI 短剧,全网千万播放,ROI +20%</td></tr>
+          <tr><td>某食饮品牌</td><td>定制 Skill,效率提升 30 倍+,SKU 延展 2 天 → 20 分钟</td></tr>
+          <tr><td>创作者生态</td><td class="hl">4,000+ 创作者;话题播放 100 亿+;全网播放 150 亿+</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn"><b>创作者收入:</b>#OiiOii创作者计划 抖音话题播放超 13 亿;《呱呱历险记》单条商单报价超 10 万元;平台积分可覆盖相当一部分生成成本。</div>
+    <div class="quote">OiiOii 不只是工具,它在长一个<b>「AI 动画的创作者社区」</b>。</div>
+  </section>
+
+  <!-- 07 飞轮 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">飞轮:工具 → 内容 → 社区 → IP</h2><span class="sec-en">Flywheel</span></div>
+    <div class="grid-2">
+      <div class="card"><span class="tag">Thesis</span><h3>「先抖音后剪映」不再成立</h3><p>AI 时代,内容社区和创作工具必须<b>同时长</b>。</p><p>先用工具生产内容 → 内容带来流量 → 流量吸引创作者 → 创作者留在工具。</p></div>
+      <div class="card"><span class="tag">Monetize</span><h3>三条变现路径</h3><p><b>工具</b>:订阅 / API;<b>服务</b>:商单 / 定制;<b>内容</b>:播放分成 / IP 衍生。</p></div>
+    </div>
+    <div class="quote">它想做的不是「AI 版剪映」,是<b>「AI 时代的皮克斯 + 抖音」</b>。</div>
+  </section>
+
+  <!-- 08 风险 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">隐忧:六个可能死掉的地方</h2><span class="sec-en">Risks</span></div>
+    <div class="risk-row"><div class="i">01</div><div class="n">模型同质化/价格战</div><div class="d">工具 0.18–1.38 元/秒;模型厂下场。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">02</div><div class="n">平台政策</div><div class="d">AI 仿真人短剧降温;审核趋严。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">03</div><div class="n">版权与合规</div><div class="d">角色/IP/训练数据/内容合规。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">04</div><div class="n">C 端付费弱</div><div class="d">生成成本高时,C 端需求被压制。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">05</div><div class="n">算力成本</div><div class="d">视频生成按秒烧钱。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">06</div><div class="n">流量波动</div><div class="d">oiioii.ai 月访问 45.3 万(2026-10,环比 -30.9%)。</div><div class="lv m">中</div></div>
+    <div class="quote">最危险的不是「没人用」,是<b>「它做的功能,模型厂明天就会免费提供」</b>。</div>
+  </section>
+
+  <!-- 09 人群 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">人群:五类人,五种「为什么用 OiiOii」</h2><span class="sec-en">Audience</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01</span><h3>C 端爱好者</h3><p>一句话做动画、做 MV。</p><p><b>「我也能拍一部。」</b></p></div>
+      <div class="card"><span class="tag">02</span><h3>动画自媒体</h3><p>稳定更新、爆款、角色一致。</p><p><b>系列故事、原创 IP。</b></p></div>
+      <div class="card"><span class="tag">03</span><h3>短漫剧工作室</h3><p>批量、出海、多语种。</p><p><b>一周三集、一键出海。</b></p></div>
+      <div class="card"><span class="tag">04</span><h3>游戏 / 品牌</h3><p>宣发、商单、ROI。</p><p><b>版本活动、新品短片。</b></p></div>
+      <div class="card"><span class="tag">05</span><h3>MCN</h3><p>产能、达人、变现。</p><p><b>合伙计划、创作者签约。</b></p></div>
+      <div class="card"><span class="tag">Insight</span><h3>共同点</h3><p>他们要的不是「模型」,是「能交付的片子」。</p><p><b>片子,才是产品。</b></p></div>
+    </div>
+  </section>
+
+  <!-- 10 需求 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">10</span><h2 class="sec-title">需求:五层金字塔</h2><span class="sec-en">Needs</span></div>
+    <div class="pyr">
+      <div class="l1">门槛<span>一句话就能开始</span></div>
+      <div class="l2">成片<span>能看、能发、能商单</span></div>
+      <div class="l3">效率<span>批量、出海、模板</span></div>
+      <div class="l4">控制<span>角色一致、可精修</span></div>
+      <div class="l5">本质:表达与 IP<span>「我也能拍一部」</span></div>
+    </div>
+    <div class="quote">OiiOii 卖的是<b>「从想法到片子」</b>的那一段路。</div>
+  </section>
+
+  <!-- JUDGMENTS -->
+  <section class="judgments">
+    <div class="jh"><h2>六个判断</h2><span>JUDGMENTS</span></div>
+    <div class="jgrid">
+      <div class="jitem"><div class="jn">01</div><div><h4>它卖的是「剧组」,不是「生成器」</h4><p>7 个 Agent + Skill + 画布——竞争维度从「模型参数」变成了「工作流」。</p></div></div>
+      <div class="jitem"><div class="jn">02</div><div><h4>它的生意先 B 后 C</h4><p>C 端造势、B 端收钱——短漫剧、动画自媒体、游戏,才是今天的现金流。</p></div></div>
+      <div class="jitem"><div class="jn">03</div><div><h4>它踩中了 400 亿的新市场</h4><p>2026 年 AI 短剧/漫剧预计 400 亿元(+138%)——风口是真的,但门槛也在被模型厂不断拉低。</p></div></div>
+      <div class="jitem"><div class="jn">04</div><div><h4>「工具 + 社区」是它的差异化</h4><p>4,000+ 创作者、100 亿+ 播放——内容就是获客,社区就是壁垒。</p></div></div>
+      <div class="jitem"><div class="jn">05</div><div><h4>它的敌人是「模型厂免费化」</h4><p>当可灵、即梦、Sora 把 Agent 工作流做成标配——OiiOii 必须靠 Skill、出海、IP 和社区守住位置。</p></div></div>
+      <div class="jitem"><div class="jn">06</div><div><h4>终局:AI 时代的「皮克斯」</h4><p>从工具到内容,从内容到 IP——它想做的不是一家工具公司,是一家动画公司。</p></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="src">
+      <span><b>OiiOii 官网 2026-12</b> · 7 个 Agent、4,000+ 创作者、150 亿+ 播放、定价</span>
+      <span><b>华尔街见闻 2026-07-30</b> · 创始人背景、内测 10 万人、客户结构、一键出海</span>
+      <span><b>投资界 / 晚点 2026</b> · 成立、融资、估值过亿美元</span>
+      <span><b>新榜 / 骨朵传媒 2026</b> · 创作者计划、MCN 生态、100 亿+ 播放</span>
+      <span><b>DataEye / 上海证券报 2026-11</b> · 2025 微短剧及漫剧 1,000 亿;2026E AI 短剧/漫剧 400 亿+</span>
+      <span><b>知乎实测 2026</b> · 7 款 AI 视频工具 0.18–1.38 元/秒</span>
+    </div>
+    配套长文:<a href="analysis.md">analysis.md</a> · 完整拆解(产品 / 工作流 / 商业模式 / 市场 / 竞争 / 判断)
+    <span style="margin-left:12px">系列:<a href="../README.md">180 个广告 / 产品拆解</a></span>
+    <div class="disc">OiiOii 未披露营收与用户数;「4,000+ 创作者」「150 亿+ 播放」为公司口径;「估值过亿(美元)」来自媒体报道,非公司确认;定价随地区/版本变化,以官网为准;AI 短剧/漫剧 400 亿元为 DataEye 预测;月访问量仅统计 oiioii.ai 国际站。个人研究记录,不构成投资建议。</div>
+  </footer>
+
+</div>
+</body>
+</html>
