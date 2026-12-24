@@ -1,0 +1,481 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helium 10 · 亚马逊卖家的「操作系统」 | 044</title>
+<style>
+  :root{
+    --bg:#0A0F1C;
+    --card:#101828;
+    --card2:#0C1322;
+    --ink:#EAF0F9;
+    --ink2:#A6B3C7;
+    --ink3:#6B7A90;
+    --line:#1D2A3D;
+    --line2:#2A3B52;
+    --blue:#3D7BFF;
+    --blue-l:#7EA6FF;
+    --amber:#FFB020;
+    --amber-d:#C97E00;
+    --shadow:0 24px 48px -30px rgba(0,0,0,.95);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 500px at 84% -8%, rgba(61,123,255,.12), transparent 60%),
+      radial-gradient(700px 420px at 2% 45%, rgba(255,176,32,.05), transparent 60%);
+  }
+  .page{max-width:1180px;margin:0 auto;padding:34px 40px 80px;}
+
+  .hud{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.18em;color:var(--ink3);
+    text-transform:uppercase;padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:40px;}
+  .hud .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber);}
+  .hud .sp{flex:1;}
+  .hud b{color:var(--ink2);}
+
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-bottom:44px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;color:var(--amber);
+    font-weight:700;margin-bottom:18px;text-transform:uppercase;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--amber);display:block;}
+  h1{font-size:clamp(34px,4.2vw,50px);line-height:1.08;letter-spacing:-.04em;font-weight:900;margin-bottom:14px;}
+  h1 .mark{color:var(--blue-l);}
+  .kicker{font-size:11.5px;letter-spacing:.28em;color:var(--ink3);margin-bottom:16px;font-weight:700;}
+  .subtitle{font-size:clamp(20px,2.2vw,26px);line-height:1.5;font-weight:600;margin-bottom:18px;}
+  .subtitle em{font-style:normal;border-bottom:3px solid rgba(61,123,255,.35);padding-bottom:2px;}
+  .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:600px;}
+  .lede strong{color:var(--ink);font-weight:700;border-bottom:2px solid rgba(255,176,32,.5);}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-tags span{font-size:10.5px;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--line2);
+    border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.02);}
+
+  /* dashboard */
+  .db-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:420px;}
+  .db{width:320px;background:#0D1524;border:1px solid var(--line2);border-radius:12px;overflow:hidden;
+    box-shadow:var(--shadow);position:relative;}
+  .db-top{display:flex;align-items:center;gap:6px;padding:9px 11px;background:#0A1120;border-bottom:1px solid var(--line);}
+  .db-top i{width:6px;height:6px;border-radius:50%;background:#2A3B52;display:block;}
+  .db-top .n{margin-left:6px;font-size:9px;letter-spacing:.12em;color:var(--ink2);font-weight:800;}
+  .db-top .b{margin-left:auto;font-size:7.5px;color:var(--amber);border:1px solid rgba(255,176,32,.4);padding:1px 6px;border-radius:999px;}
+  .db-body{display:flex;}
+  .db-side{width:82px;border-right:1px solid var(--line);padding:9px 8px;background:#0B1220;}
+  .db-side div{font-size:7.5px;color:var(--ink3);padding:4px 5px;border-radius:4px;margin-bottom:2px;}
+  .db-side div.on{background:rgba(61,123,255,.16);color:#BFD4FF;font-weight:700;}
+  .db-side .t{font-size:6.5px;letter-spacing:.14em;color:#42536B;margin:6px 0 4px;}
+  .db-main{flex:1;padding:10px 11px;}
+  .db-main .ttl{font-size:8px;letter-spacing:.1em;color:var(--ink3);margin-bottom:6px;}
+  .db-main .q{font-size:9.5px;color:var(--ink);font-weight:700;line-height:1.5;margin-bottom:7px;}
+  .bubble{background:#141F33;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:8px;color:var(--ink2);line-height:1.55;margin-bottom:7px;}
+  .bubble b{color:var(--amber);}
+  .bars{display:flex;align-items:flex-end;gap:5px;height:52px;padding:6px 7px;background:#0B1220;border:1px solid var(--line);border-radius:7px;}
+  .bars i{display:block;flex:1;background:linear-gradient(180deg,var(--blue),#1E4FA8);border-radius:2px 2px 0 0;}
+  .bars i:nth-child(1){height:30%;}
+  .bars i:nth-child(2){height:52%;}
+  .bars i:nth-child(3){height:42%;}
+  .bars i:nth-child(4){height:74%;}
+  .bars i:nth-child(5){height:60%;}
+  .bars i:nth-child(6){height:88%;background:linear-gradient(180deg,var(--amber),#B57000);}
+  .st{position:absolute;background:rgba(10,15,28,.95);border:1px solid var(--line2);border-radius:8px;padding:6px 10px;
+    font-size:10px;color:var(--ink2);line-height:1.3;box-shadow:var(--shadow);white-space:nowrap;z-index:4;}
+  .st b{display:block;font-size:13px;color:var(--ink);font-weight:800;}
+  .s1{top:4px;left:-24px;border-color:rgba(61,123,255,.5);}
+  .s2{top:160px;right:-30px;border-color:rgba(255,176,32,.45);}
+  .s3{bottom:-14px;left:-8px;border-color:rgba(234,240,249,.18);}
+
+  .metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--amber);border-bottom:1px solid var(--line);margin-bottom:60px;}
+  .metric{padding:20px 13px 18px;border-right:1px solid var(--line);}
+  .metric:last-child{border-right:none;}
+  .metric .v{font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .metric .v small{font-size:11px;font-weight:600;margin-left:1px;color:var(--ink2);}
+  .metric .v .bl{color:var(--blue-l);}
+  .metric .v .am{color:var(--amber);}
+  .metric .k{font-size:10.5px;color:var(--ink3);margin-top:6px;}
+
+  .sec{margin-bottom:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:11px;}
+  .sec-num{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#06101F;background:var(--amber);border-radius:3px;padding:2px 7px;}
+  .sec-title{font-size:21px;font-weight:800;letter-spacing:-.01em;}
+  .sec-en{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-left:auto;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--blue),var(--amber),transparent 78%);opacity:.7;}
+  .card .tag{display:inline-block;font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:9px;text-transform:uppercase;}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:7px;line-height:1.4;}
+  .card p{font-size:13px;line-height:1.8;color:var(--ink2);}
+  .card p + p{margin-top:7px;}
+
+  .quote{border-left:2px solid var(--blue);padding:3px 0 3px 15px;margin:18px 0;font-size:13.5px;color:var(--ink2);line-height:1.85;}
+  .quote b{color:var(--ink);}
+  .note{font-size:11.5px;color:var(--ink3);line-height:1.75;margin-top:10px;}
+  .warn{background:rgba(255,176,32,.08);border:1px solid rgba(255,176,32,.3);border-radius:8px;padding:12px 15px;
+    font-size:12px;color:#F0D9A8;line-height:1.75;margin-top:13px;}
+
+  .tbl-wrap{overflow-x:auto;}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tbl th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;text-transform:uppercase;
+    padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.6;}
+  .tbl td:first-child{color:var(--ink);font-weight:700;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl .hl{color:var(--amber);font-weight:800;}
+  .tbl .bl{color:var(--blue-l);font-weight:700;}
+  .tbl .neg{color:#E58A8A;font-weight:700;}
+
+  .econ{background:#0C1322;border:1px solid var(--line);border-radius:10px;padding:18px;font-family:"Consolas","Menlo",monospace;
+    font-size:12px;line-height:1.9;color:#D3DDEB;overflow-x:auto;}
+  .econ .k{color:var(--blue-l);}
+  .econ .v{color:var(--amber);}
+  .econ .c{color:#526279;}
+
+  .pyr{display:flex;flex-direction:column;gap:7px;align-items:center;margin:6px 0 8px;}
+  .pyr div{background:linear-gradient(180deg,rgba(61,123,255,.12),rgba(61,123,255,.03));
+    border:1px solid rgba(61,123,255,.28);border-radius:6px;padding:10px 14px;text-align:center;
+    font-size:12.5px;font-weight:700;}
+  .pyr div span{display:block;font-size:10px;font-weight:500;color:var(--ink3);margin-top:2px;}
+  .pyr div.l1{width:44%;}
+  .pyr div.l2{width:58%;}
+  .pyr div.l3{width:72%;}
+  .pyr div.l4{width:86%;}
+  .pyr div.l5{width:100%;background:linear-gradient(90deg,var(--blue),var(--amber));border-color:var(--blue);color:#fff;}
+  .pyr div.l5 span{color:#EAF1FF;font-weight:700;}
+
+  .risk-row{display:grid;grid-template-columns:24px 116px 1fr 64px;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+  .risk-row:last-child{border-bottom:none;}
+  .risk-row .i{font-size:11px;color:var(--ink3);font-weight:700;}
+  .risk-row .n{font-size:13.5px;font-weight:800;}
+  .risk-row .d{font-size:12.5px;color:var(--ink2);line-height:1.65;}
+  .risk-row .lv{font-size:10px;letter-spacing:.1em;text-align:center;padding:3px 0;border:1px solid;border-radius:3px;}
+  .lv.h{color:#F0B0A0;border-color:rgba(255,120,90,.45);background:rgba(255,120,90,.08);}
+  .lv.m{color:#BFD4FF;border-color:rgba(61,123,255,.4);background:rgba(61,123,255,.07);}
+
+  .judgments{background:linear-gradient(180deg,rgba(61,123,255,.09),rgba(255,176,32,.02));
+    border:1px solid rgba(61,123,255,.24);border-radius:14px;padding:30px 28px;margin-bottom:52px;}
+  .jh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .jh h2{font-size:22px;font-weight:900;letter-spacing:-.02em;}
+  .jh span{font-size:10px;letter-spacing:.2em;color:var(--ink3);margin-left:auto;}
+  .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;}
+  .jitem{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07);}
+  .jitem .jn{font-size:11px;font-weight:900;color:var(--amber);padding-top:2px;}
+  .jitem h4{font-size:14px;font-weight:800;margin-bottom:3px;line-height:1.4;}
+  .jitem p{font-size:12px;color:var(--ink2);line-height:1.7;}
+
+  .foot{border-top:1px solid var(--line);padding-top:22px;font-size:11px;color:var(--ink3);line-height:1.9;}
+  .foot .src{display:grid;grid-template-columns:1fr 1fr;gap:1px 28px;margin-bottom:16px;}
+  .foot .src span{font-size:10.5px;}
+  .foot .src b{color:var(--ink2);}
+  .foot a{color:var(--blue-l);text-decoration:none;border-bottom:1px solid rgba(61,123,255,.35);}
+  .foot .disc{margin-top:10px;font-size:10.5px;color:#4C5B70;}
+
+  @media (max-width:980px){
+    .page{padding:24px 20px 60px;}
+    .hero{grid-template-columns:1fr;gap:28px;padding-bottom:30px;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(3,1fr);}
+    .metric:nth-child(3n){border-right:none;}
+    .metric:nth-child(-n+3){border-bottom:1px solid var(--line);}
+    .jgrid{grid-template-columns:1fr;}
+    .risk-row{grid-template-columns:22px 1fr 56px;gap:10px;}
+    .risk-row .d{grid-column:2 / span 2;font-size:12px;}
+    .tbl{min-width:560px;}
+    .sec-en{display:none;}
+    .db{width:290px;}
+  }
+  @media (max-width:560px){
+    h1{font-size:31px;}
+    .metrics{grid-template-columns:1fr 1fr;}
+    .metric:nth-child(3n){border-right:1px solid var(--line);}
+    .metric:nth-child(2n){border-right:none;}
+    .metric:nth-child(-n+4){border-bottom:1px solid var(--line);}
+    .metric:nth-child(n+5){border-bottom:none;}
+    .hud .hide-s{display:none;}
+    .tbl-wrap{overflow-x:visible;}
+    .tbl{min-width:0;font-size:11px;}
+    .tbl th,.tbl td{padding:8px 6px;}
+    .judgments{padding:22px 18px;}
+    .db{width:262px;}
+    .st{font-size:9px;padding:5px 8px;}
+    .st b{font-size:11px;}
+    .s1{left:0;} .s2{top:-18px;right:0;} .s3{left:0;}
+  }
+  @media print{
+    html,body{background:#fff !important;color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .page{max-width:100%;padding:0;}
+    .sec{margin-bottom:32px;}
+    .card,.judgments{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hud">
+    <span class="dot"></span>
+    <span><b>AD ANALYSIS</b> / 044</span>
+    <span class="sp"></span>
+    <span>2026-12-24</span>
+    <span class="hide-s">· 亚马逊卖家 SaaS</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">044 / 180 · Helium 10</div>
+      <div class="kicker">THE SELLER'S OPERATING SYSTEM</div>
+      <h1>亚马逊卖家的<br>「<span class="mark">操作系统</span>」</h1>
+      <p class="subtitle">Helium 10<br><em>从「卖数据」到「替你干活」</em></p>
+      <p class="lede">
+        400 万+ 注册、30+ 工具、4 档订阅;ARR 第三方估算 <strong>$1.12–1.8 亿</strong>;
+        但 AI 与亚马逊官方工具,正在抽走「数据」的地基——它的答案是 <strong>Helium Agent + 多平台</strong>。
+      </p>
+      <div class="hero-tags">
+        <span>4M+ 注册用户</span>
+        <span>ARR $112–180M</span>
+        <span>30+ 工具</span>
+        <span>4 档订阅</span>
+      </div>
+    </div>
+
+    <div class="db-wrap">
+      <div class="db">
+        <div class="db-top"><i></i><i></i><i></i><span class="n">HELIUM 10</span><span class="b">DIAMOND</span></div>
+        <div class="db-body">
+          <div class="db-side">
+            <div class="t">RESEARCH</div>
+            <div>Black Box</div>
+            <div>Cerebro</div>
+            <div>Magnet</div>
+            <div class="t">OPERATE</div>
+            <div class="on">Helium Agent</div>
+            <div>Ads</div>
+            <div>Inventory</div>
+          </div>
+          <div class="db-main">
+            <div class="ttl">ASK HELIUM AGENT</div>
+            <div class="q">为什么这周的 ROAS 掉了?</div>
+            <div class="bubble"><b>诊断:</b>3 个活动 ACoS 超阈值;关键词错配占浪费的 62%。<b>建议:</b>降 2 个词竞价、暂停 1 个活动。</div>
+            <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="st s1"><b>4M+</b>注册用户</div>
+      <div class="st s2"><b>$397/月</b>Elite 社群</div>
+      <div class="st s3"><b>#6</b>Marketplace 100</div>
+    </div>
+  </header>
+
+  <!-- METRICS -->
+  <section class="metrics">
+    <div class="metric"><div class="v"><span class="am">4M+</span></div><div class="k">注册用户</div></div>
+    <div class="metric"><div class="v"><span class="bl">$112–180M</span></div><div class="k">ARR(第三方估算)</div></div>
+    <div class="metric"><div class="v"><span class="am">30+</span></div><div class="k">工具/功能</div></div>
+    <div class="metric"><div class="v"><span class="bl">4</span><small>档</small></div><div class="k">订阅层级</div></div>
+    <div class="metric"><div class="v"><span class="am">$49</span><small>/月起</small></div><div class="k">Starter 月付</div></div>
+    <div class="metric"><div class="v"><span class="bl">#6</span></div><div class="k">Marketplace 100</div></div>
+  </section>
+
+  <!-- 01 它是什么 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">从「播客实验」到「操作系统」</h2><span class="sec-en">Company</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>项</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>成立</td><td>2015 年,尔湾(加州)</td></tr>
+          <tr><td>创始人</td><td><b>Manny Coats</b>、<b>Guillermo Puyol</b></td></tr>
+          <tr><td>起点</td><td>一边做自营品牌 + 录播客,一边做卖家工具</td></tr>
+          <tr><td>母公司</td><td>2019 年被 <b>Assembly</b> 收购;Assembly 后更名/整合为 <b>Pacvue</b></td></tr>
+          <tr><td>分工</td><td>Pacvue 做企业/零售媒体;Helium 10 做 SMB</td></tr>
+          <tr><td>中国</td><td>深圳、上海办公室;h10.com.cn</td></tr>
+          <tr><td>用户</td><td><b>400 万+ 注册</b>(公司口径)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">它的起点不是「软件」,是<b>「内容」</b>——先有播客和社群,才有工具。</div>
+  </section>
+
+  <!-- 02 产品矩阵 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">30+ 功能,六条产品线</h2><span class="sec-en">Product</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Research</span><h3>产品研究</h3><p>Black Box、Xray、Launchpad、Chrome 扩展。</p></div>
+      <div class="card"><span class="tag">Keywords</span><h3>关键词</h3><p>Cerebro、Magnet、Keyword Tracker。</p></div>
+      <div class="card"><span class="tag">Listing</span><h3>Listing</h3><p>Analyzer、Builder、TikTok 转换器。</p></div>
+      <div class="card"><span class="tag">Operate</span><h3>运营</h3><p>Profits、库存、Alerts、退款、评论。</p></div>
+      <div class="card"><span class="tag">Analytics</span><h3>分析</h3><p>Insights、Market Tracker、SQP。</p></div>
+      <div class="card"><span class="tag">Ads</span><h3>广告</h3><p>Helium 10 Ads、Influencer Finder。</p></div>
+    </div>
+    <div class="warn"><b>2026 年的三个新关键词:</b>① <b>Helium Agent</b>(含在 Diamond,能诊断 ROAS、做反查;未经批准不写入);② <b>Helium MCP</b>(接入 Claude 等 AI 工具);③ <b>多平台</b>(Amazon + Walmart + TikTok Shop 一个登录)。</div>
+  </section>
+
+  <!-- 03 定价 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">定价:四档,靠 add-on 抬 ARPU</h2><span class="sec-en">Pricing</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>档位</th><th>月付</th><th>年付(折合)</th><th>定位</th></tr></thead>
+        <tbody>
+          <tr><td>Free</td><td>$0</td><td>—</td><td>试用</td></tr>
+          <tr><td>Starter</td><td class="hl">$49</td><td>$39/月</td><td>新手</td></tr>
+          <tr><td>Platinum</td><td class="hl">$129</td><td>$99/月</td><td>成长卖家</td></tr>
+          <tr><td>Diamond</td><td class="hl">$359</td><td>$279/月</td><td>团队/品牌</td></tr>
+          <tr><td>Enterprise</td><td>定制</td><td>定制</td><td>大品牌/聚合商</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-4" style="margin-top:15px">
+      <div class="card"><span class="tag">Add-on</span><h3>Elite</h3><p><b>$397/月</b> 社群/私享会。</p></div>
+      <div class="card"><span class="tag">Add-on</span><h3>Market Tracker 360</h3><p>5 个市场 $500/月;10 个 $775/月。</p></div>
+      <div class="card"><span class="tag">Add-on</span><h3>附加用户</h3><p>按人头加购;Diamond 含 5 个。</p></div>
+      <div class="card"><span class="tag">Service</span><h3>管理退款</h3><p>按单/按比例(未公开)。</p></div>
+    </div>
+    <div class="quote">订阅只是门票,<b>add-on 和企业版才是利润</b>。</div>
+  </section>
+
+  <!-- 04 收入矛盾 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">收入:ARR 的「三个版本」</h2><span class="sec-en">Revenue</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>来源</th><th>ARR 估计</th></tr></thead>
+        <tbody>
+          <tr><td>Latka(2026 初)</td><td>约 <b>$1.12 亿</b></td></tr>
+          <tr><td>Ecommerce Times</td><td>约 <b>$1.2 亿</b></td></tr>
+          <tr><td>Marketplace Pulse / Practical Ecommerce</td><td class="hl">$1.8 亿+</td></tr>
+          <tr><td>eMarketer(Assembly 合并口径)</td><td>约 $2.2 亿</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="econ" style="margin-top:15px">
+<div><span class="c">// 一个必须指出的数字矛盾</span></div>
+<div><span class="k">媒体说</span>  1.2M 付费 × ARR $180M</div>
+<div><span class="k">则 ARPU</span>  $180M ÷ 1.2M ÷ 12 ≈ $12.5/月</div>
+<div><span class="k">但最低档</span>  $49/月</div>
+<div><span class="v">→ 两者不可能同时成立</span></div>
+    </div>
+    <div class="quote">更可能:<b>「120 万」是活跃用户(含免费/试用),真实付费约 15–25 万</b>——引用时务必标注口径。</div>
+  </section>
+
+  <!-- 05 市场 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">市场:亚马逊卖家的「铲子生意」</h2><span class="sec-en">Market</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">Sellers</span><div style="font-size:22px;font-weight:900;color:var(--blue-l)">250 万</div><p style="margin-top:5px">亚马逊全球活跃卖家(2026)。</p></div>
+      <div class="card"><span class="tag">3P Share</span><div style="font-size:22px;font-weight:900;color:var(--amber)">60%</div><p style="margin-top:5px">第三方付费销量(Q1 2026)。</p></div>
+      <div class="card"><span class="tag">Fee</span><div style="font-size:22px;font-weight:900;color:var(--amber)">36.6%</div><p style="margin-top:5px">$25 的货,FBA 先拿走 $9.15。</p></div>
+      <div class="card"><span class="tag">TAM</span><div style="font-size:22px;font-weight:900;color:var(--blue-l)">50–100 亿</div><p style="margin-top:5px">卖家工具市场(元/年,估算)。</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:15px">
+      <div class="card"><span class="tag">逆风</span><h3>卖家变少、费用变贵</h3><p>2025 全球新增卖家十年新低;3P 份额从 62% 降到 60%;官方工具越来越强。</p></div>
+      <div class="card"><span class="tag">顺风</span><h3>多平台 + AI</h3><p>Walmart +49%、TikTok Shop 增长;卖家需要「一个后台」和「替你干活的 AI」。</p></div>
+    </div>
+    <div class="quote">铲子还在卖,但挖矿的人变少了,<b>而且矿主开始自己发铲子</b>。</div>
+  </section>
+
+  <!-- 06 竞争 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">竞争:三面受敌</h2><span class="sec-en">Competition</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>对手</th><th>定位</th><th>数据</th></tr></thead>
+        <tbody>
+          <tr><td>Jungle Scout</td><td>最直接对手</td><td>约 80 万活跃用户;ARR 约 $6,800–9,000 万;$49 起</td></tr>
+          <tr><td>Seller.Tools</td><td>PPC / 关键词精度</td><td>$97/月</td></tr>
+          <tr><td>卖家精灵</td><td>中国卖家中文工具</td><td>中文反查、性价比</td></tr>
+          <tr><td>AMZScout / Keepa / DataDive</td><td>细分</td><td>单品 / 历史价格 / 竞品</td></tr>
+          <tr><td class="bl">Pacvue(兄弟品牌)</td><td>企业级零售媒体</td><td>70,000 品牌、100+ 网络</td></tr>
+          <tr><td>Perpetua / Stackline / Profitero</td><td>企业级广告分析</td><td>AMC 更深</td></tr>
+          <tr><td class="hl">亚马逊官方</td><td>SQP / Brand Analytics / Rufus</td><td>免费、且最权威</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">Helium 10 的对手不是某一个工具,<b>是「用户的预算」和「免费的替代品」</b>。</div>
+  </section>
+
+  <!-- 07 护城河 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">护城河:数据、工作流、学校、社群</h2><span class="sec-en">Moat</span></div>
+    <div class="grid-4">
+      <div class="card"><span class="tag">Data</span><h3>数据</h3><p>历史长、覆盖广;但近期滞后 4–6 周。</p></div>
+      <div class="card"><span class="tag">Workflow</span><h3>工作流</h3><p>研究→关键词→Listing→广告→库存,切换成本高。</p></div>
+      <div class="card"><span class="tag">Education</span><h3>学校</h3><p>Freedom Ticket、Academy;播客单集 4 万+ 下载。</p></div>
+      <div class="card"><span class="tag">Community</span><h3>社群</h3><p>Elite($397/月)、私享会、联盟分销。</p></div>
+    </div>
+    <div class="warn"><b>裂缝:</b>数据滞后(卖家 Q1 2026 反馈 4–6 周);UX 重(首次完整选品需 <b>4.3 小时</b>教程 vs Jungle Scout 1.8 小时);库存不契合入库配置费;AMC/DSP 不如 Pacvue/Perpetua;2025–26 教育者推广退潮。</div>
+    <div class="quote">它的真正护城河,是<b>「每天必须打开它」的工作流</b>和<b>「在这里学会做生意」的社群</b>。</div>
+  </section>
+
+  <!-- 08 人群 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">人群:五类人,五种「为什么续费」</h2><span class="sec-en">Audience</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">01</span><h3>新手卖家</h3><p>要选品、学、少踩坑。</p><p><b>「先买工具,再学怎么做。」</b></p></div>
+      <div class="card"><span class="tag">02</span><h3>成长卖家</h3><p>$100K–$10M;要关键词、广告、利润、库存。</p><p><b>「一个后台,搞定每天。」</b></p></div>
+      <div class="card"><span class="tag">03</span><h3>品牌/团队</h3><p>多用户、市场追踪、权限。</p><p><b>Diamond / Enterprise。</b></p></div>
+      <div class="card"><span class="tag">04</span><h3>聚合商</h3><p>Market Tracker 360、竞品份额。</p><p><b>组合品牌管理。</b></p></div>
+      <div class="card"><span class="tag">05</span><h3>中国跨境卖家</h3><p>反查、广告、英文 Listing。</p><p><b>常与卖家精灵交叉验证。</b></p></div>
+      <div class="card"><span class="tag">Insight</span><h3>共同点</h3><p>他们买的不是「软件」,是「少犯错的确定性」。</p><p><b>确定性,值得订阅。</b></p></div>
+    </div>
+  </section>
+
+  <!-- 09 需求 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">需求:五层金字塔</h2><span class="sec-en">Needs</span></div>
+    <div class="pyr">
+      <div class="l1">学习<span>课程、播客、社群</span></div>
+      <div class="l2">数据<span>销量、排名、搜索量</span></div>
+      <div class="l3">判断<span>选品、关键词、竞品</span></div>
+      <div class="l4">执行<span>广告、库存、退款</span></div>
+      <div class="l5">本质:不出局的确定性<span>「从不会到会」</span></div>
+    </div>
+    <div class="quote">Helium 10 卖的是<b>「从不会到会」</b>的那条路。</div>
+  </section>
+
+  <!-- 10 风险 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">10</span><h2 class="sec-title">隐忧:六个可能死掉的地方</h2><span class="sec-en">Risks</span></div>
+    <div class="risk-row"><div class="i">01</div><div class="n">数据滞后</div><div class="d">搜索量滞后 4–6 周,被 Jungle Scout 追上。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">02</div><div class="n">AI 免费化</div><div class="d">官方工具 + AI 原生工具压低数据溢价。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">03</div><div class="n">卖家大盘收缩</div><div class="d">新增卖家十年新低、3P 份额 60%。</div><div class="lv h">高</div></div>
+    <div class="risk-row"><div class="i">04</div><div class="n">UX / 功能膨胀</div><div class="d">首次流程 4.3 小时;30+ 功能。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">05</div><div class="n">联盟退潮</div><div class="d">教育者减少推广;课程与盟友竞争。</div><div class="lv m">中</div></div>
+    <div class="risk-row"><div class="i">06</div><div class="n">母公司战略</div><div class="d">Pacvue 企业优先;Helium 10 或被边缘化。</div><div class="lv m">中</div></div>
+    <div class="quote">最危险的不是「工具不好用」,是<b>「卖家不再需要为『数据』付钱」</b>。</div>
+  </section>
+
+  <!-- JUDGMENTS -->
+  <section class="judgments">
+    <div class="jh"><h2>六个判断</h2><span>JUDGMENTS</span></div>
+    <div class="jgrid">
+      <div class="jitem"><div class="jn">01</div><div><h4>它卖的是「操作系统 + 学校」,不是「数据」</h4><p>数据只是入口;真正锁住用户的是工作流、课程、播客、社群。</p></div></div>
+      <div class="jitem"><div class="jn">02</div><div><h4>「1.2M 付费」大概率是口径问题</h4><p>ARR 估算与「120 万付费」在数学上对不上——引用时必须保留怀疑。</p></div></div>
+      <div class="jitem"><div class="jn">03</div><div><h4>它最大的威胁是「免费」</h4><p>亚马逊官方 SQP/Brand Analytics/Rufus,加上 AI 原生工具——数据越便宜,订阅越难涨。</p></div></div>
+      <div class="jitem"><div class="jn">04</div><div><h4>它的答案是 AI Agent + 跨平台</h4><p>Helium Agent、MCP、Walmart/TikTok Shop——从「给你数据」转向「替你干活」。</p></div></div>
+      <div class="jitem"><div class="jn">05</div><div><h4>企业端要靠 Pacvue,不能靠 Helium 10</h4><p>Market Tracker 360($500–775/月)打不过 Stackline/Profitero 的 AMC 深度——Pacvue 才是企业牌。</p></div></div>
+      <div class="jitem"><div class="jn">06</div><div><h4>终局:从「卖铲子」到「卖结果」</h4><p>当 AI 能自动选品、投广告、管库存,Helium 10 要么按结果收费,要么被亚马逊的免费助理取代。</p></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="src">
+      <span><b>Helium 10 官网/定价/博客 2026-12</b> · 产品矩阵、定价、Helium Agent、MCP</span>
+      <span><b>Ecommerce Times 2026-07</b> · 4M 用户、1.2M 付费(估)、ARR $120M、UX/数据滞后</span>
+      <span><b>Latka / Marketplace Pulse / Practical Ecommerce / eMarketer</b> · ARR $112–180M 及合并口径</span>
+      <span><b>Helium 10 历程 / GlobeNewswire / AdExchanger</b> · 2015 创立、Assembly 收购、Pacvue 更名</span>
+      <span><b>RevenueGeeks / OMR</b> · Elite $397/月、Market Tracker 360 $500–775/月</span>
+      <span><b>Amazon Q1 2026 / NielsenIQ</b> · 3P 份额 60%、2.5M 活跃卖家、FBA 费用</span>
+    </div>
+    配套长文:<a href="analysis.md">analysis.md</a> · 完整拆解(产品 / 定价 / 收入 / 市场 / 竞争 / 判断)
+    <span style="margin-left:12px">系列:<a href="../README.md">180 个广告 / 产品拆解</a></span>
+    <div class="disc">Helium 10 不披露收入与付费用户;「400 万注册」为公司口径;「1.2M 付费」「ARR」均为第三方估算且互相矛盾;卖家数量存在 250 万与 190 万两个口径;工具市场 50–100 亿元为一级市场项目方测算。个人研究记录,不构成投资建议。</div>
+  </footer>
+
+</div>
+</body>
+</html>
