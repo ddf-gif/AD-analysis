@@ -7,7 +7,7 @@
 
 ## 进度
 
-**44 / 180**
+**45 / 180**
 
 | # | 对象 | 赛道 | 日期 | 可视化 | 长文 |
 |:--:|---|---|---|:--:|:--:|
@@ -55,6 +55,7 @@
 | 042 | **日丰管** | 家装管道 / 渠道 | 2026-12-22 | [HTML](042-rifeng/index.html) · [预览图](042-rifeng/preview.png) | [analysis.md](042-rifeng/analysis.md) |
 | 043 | **OiiOii** | AI 动画 Agent | 2026-12-23 | [HTML](043-oiioii/index.html) · [预览图](043-oiioii/preview.png) | [analysis.md](043-oiioii/analysis.md) |
 | 044 | **Helium 10** | 亚马逊卖家 SaaS | 2026-12-24 | [HTML](044-helium10/index.html) · [预览图](044-helium10/preview.png) | [analysis.md](044-helium10/analysis.md) |
+| 045 | **递四方 4PX** | 跨境电商物流 | 2026-12-25 | [HTML](045-4px/index.html) · [预览图](045-4px/preview.png) | [analysis.md](045-4px/analysis.md) |
 
 ## 每篇包含什么
 
